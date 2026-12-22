@@ -1,0 +1,12 @@
+pnpm-lock.yaml
+dist
+.output
+.netlify
+.tanstack
+.sanity
+coverage
+playwright-report
+test-results
+routeTree.gen.ts
+sanity.types.ts
+schema.json
