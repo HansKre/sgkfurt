@@ -15,6 +15,8 @@ import { Route as DatenschutzRouteImport } from './routes/datenschutz'
 import { Route as ImpressumRouteImport } from './routes/impressum'
 import { Route as JugendRouteImport } from './routes/jugend'
 import { Route as MitmachenRouteImport } from './routes/mitmachen'
+import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SpendenRouteImport } from './routes/spenden'
 import { Route as TermineRouteImport } from './routes/termine'
 import { Route as TermineDoticsRouteImport } from './routes/termine[.]ics'
@@ -55,6 +57,16 @@ const JugendRoute = JugendRouteImport.update({
 const MitmachenRoute = MitmachenRouteImport.update({
   id: '/mitmachen',
   path: '/mitmachen',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
+  id: '/robots.txt',
+  path: '/robots.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SpendenRoute = SpendenRouteImport.update({
@@ -120,6 +132,8 @@ export interface FileRoutesByFullPath {
   '/impressum': typeof ImpressumRoute
   '/jugend': typeof JugendRoute
   '/mitmachen': typeof MitmachenRoute
+  '/robots.txt': typeof RobotsDottxtRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/spenden': typeof SpendenRoute
   '/termine': typeof TermineRoute
   '/termine.ics': typeof TermineDoticsRoute
@@ -139,6 +153,8 @@ export interface FileRoutesByTo {
   '/impressum': typeof ImpressumRoute
   '/jugend': typeof JugendRoute
   '/mitmachen': typeof MitmachenRoute
+  '/robots.txt': typeof RobotsDottxtRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/spenden': typeof SpendenRoute
   '/termine': typeof TermineRoute
   '/termine.ics': typeof TermineDoticsRoute
@@ -159,6 +175,8 @@ export interface FileRoutesById {
   '/impressum': typeof ImpressumRoute
   '/jugend': typeof JugendRoute
   '/mitmachen': typeof MitmachenRoute
+  '/robots.txt': typeof RobotsDottxtRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/spenden': typeof SpendenRoute
   '/termine': typeof TermineRoute
   '/termine.ics': typeof TermineDoticsRoute
@@ -180,6 +198,8 @@ export interface FileRouteTypes {
     | '/impressum'
     | '/jugend'
     | '/mitmachen'
+    | '/robots.txt'
+    | '/sitemap.xml'
     | '/spenden'
     | '/termine'
     | '/termine.ics'
@@ -199,6 +219,8 @@ export interface FileRouteTypes {
     | '/impressum'
     | '/jugend'
     | '/mitmachen'
+    | '/robots.txt'
+    | '/sitemap.xml'
     | '/spenden'
     | '/termine'
     | '/termine.ics'
@@ -218,6 +240,8 @@ export interface FileRouteTypes {
     | '/impressum'
     | '/jugend'
     | '/mitmachen'
+    | '/robots.txt'
+    | '/sitemap.xml'
     | '/spenden'
     | '/termine'
     | '/termine.ics'
@@ -238,6 +262,8 @@ export interface RootRouteChildren {
   ImpressumRoute: typeof ImpressumRoute
   JugendRoute: typeof JugendRoute
   MitmachenRoute: typeof MitmachenRoute
+  RobotsDottxtRoute: typeof RobotsDottxtRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SpendenRoute: typeof SpendenRoute
   TermineRoute: typeof TermineRoute
   TermineDoticsRoute: typeof TermineDoticsRoute
@@ -293,6 +319,20 @@ declare module '@tanstack/react-router' {
       path: '/mitmachen'
       fullPath: '/mitmachen'
       preLoaderRoute: typeof MitmachenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/robots.txt': {
+      id: '/robots.txt'
+      path: '/robots.txt'
+      fullPath: '/robots.txt'
+      preLoaderRoute: typeof RobotsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/spenden': {
@@ -382,6 +422,8 @@ const rootRouteChildren: RootRouteChildren = {
   ImpressumRoute: ImpressumRoute,
   JugendRoute: JugendRoute,
   MitmachenRoute: MitmachenRoute,
+  RobotsDottxtRoute: RobotsDottxtRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   SpendenRoute: SpendenRoute,
   TermineRoute: TermineRoute,
   TermineDoticsRoute: TermineDoticsRoute,
