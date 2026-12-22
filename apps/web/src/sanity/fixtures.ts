@@ -87,17 +87,19 @@ const events: ALL_EVENTS_QUERY_RESULT = [
   ['e4', 'Ferienprogramm', '2027-08-02T07:00:00Z', 'sonstiges', false, null],
   ['e5', 'Absegelregatta', '2027-10-17T08:00:00Z', 'regatta', false, 'Erster Start 11 Uhr'],
   ['e6', 'Jahreshauptversammlung', '2027-11-18T18:00:00Z', 'versammlung', false, null],
-].map(([id, title, start, category, allDay, note]) => ({
-  _id: String(id),
-  _updatedAt: '2026-12-01T00:00:00Z',
-  title: String(title),
-  start: String(start),
-  end: null,
-  allDay: Boolean(allDay),
-  location: 'SGK-Gelände, Baggersee Kirchentellinsfurt',
-  category: category as ALL_EVENTS_QUERY_RESULT[number]['category'],
-  note: note === null ? null : String(note),
-}))
+]
+  .map(([id, title, start, category, allDay, note]) => ({
+    _id: String(id),
+    _updatedAt: '2026-12-01T00:00:00Z',
+    title: String(title),
+    start: String(start),
+    end: null,
+    allDay: Boolean(allDay),
+    location: 'SGK-Gelände, Baggersee Kirchentellinsfurt',
+    category: category as ALL_EVENTS_QUERY_RESULT[number]['category'],
+    note: note === null ? null : String(note),
+  }))
+  .sort((a, b) => a.start.localeCompare(b.start))
 
 const regattas: NonNullable<REGATTA_DETAIL_QUERY_RESULT>[] = [
   {
