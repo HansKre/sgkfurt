@@ -13,10 +13,10 @@ export function Wordmark({ tone = 'dark', className }: Props) {
       data-testid="wordmark"
       className={cn('font-display leading-none font-bold tracking-tight', textColor, className)}
     >
-      <Initial letter="S" />
+      <Initial letter="S" tone={tone} />
       egler-
-      <Initial letter="G" />
-      emeinschaft <Initial letter="K" />
+      <Initial letter="G" tone={tone} />
+      emeinschaft <Initial letter="K" tone={tone} />
       irchentellinsfurt
     </span>
   )
@@ -24,11 +24,16 @@ export function Wordmark({ tone = 'dark', className }: Props) {
 
 type InitialProps = {
   letter: string
+  tone: 'light' | 'dark'
 }
 
-function Initial({ letter }: InitialProps) {
+/** Auf dunklem Grund ein helleres Rot, damit die Initialen lesbar bleiben (≥ 3:1). */
+function Initial({ letter, tone }: InitialProps) {
   return (
-    <span data-testid="wordmark-initial" className="text-startflagge">
+    <span
+      data-testid="wordmark-initial"
+      className={tone === 'dark' ? 'text-startflagge' : 'text-startflagge-hell'}
+    >
       {letter}
     </span>
   )
