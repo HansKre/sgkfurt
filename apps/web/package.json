@@ -12,12 +12,26 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
+    "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.1",
+    "@fontsource/barlow-condensed": "^5.3.1",
+    "@portabletext/react": "^8.0.2",
+    "@sanity/client": "^8.18.0",
+    "@sanity/image-url": "^2.2.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@tanstack/react-form": "^1.33.6",
     "@tanstack/react-query": "^5.108.9",
     "@tanstack/react-router": "^1.171.0",
     "@tanstack/react-router-ssr-query": "^1.167.3",
     "@tanstack/react-start": "^1.170.1",
+    "groq": "^7.1.0",
+    "ics": "^3.13.3",
+    "jotai": "^3.1.0",
+    "lucide-react": "^1.94.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "resend": "^6.50.0",
+    "tailwindcss": "^4.3.5",
+    "yet-another-react-lightbox": "^3.33.2",
     "zod": "^4.6.7"
   },
   "devDependencies": {
