@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AnleitungenRouteImport } from './routes/anleitungen'
 import { Route as DatenschutzRouteImport } from './routes/datenschutz'
 import { Route as ImpressumRouteImport } from './routes/impressum'
+import { Route as JugendRouteImport } from './routes/jugend'
 import { Route as MitmachenRouteImport } from './routes/mitmachen'
 import { Route as SpendenRouteImport } from './routes/spenden'
 import { Route as TermineRouteImport } from './routes/termine'
@@ -44,6 +45,11 @@ const DatenschutzRoute = DatenschutzRouteImport.update({
 const ImpressumRoute = ImpressumRouteImport.update({
   id: '/impressum',
   path: '/impressum',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JugendRoute = JugendRouteImport.update({
+  id: '/jugend',
+  path: '/jugend',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MitmachenRoute = MitmachenRouteImport.update({
@@ -112,6 +118,7 @@ export interface FileRoutesByFullPath {
   '/anleitungen': typeof AnleitungenRoute
   '/datenschutz': typeof DatenschutzRoute
   '/impressum': typeof ImpressumRoute
+  '/jugend': typeof JugendRoute
   '/mitmachen': typeof MitmachenRoute
   '/spenden': typeof SpendenRoute
   '/termine': typeof TermineRoute
@@ -130,6 +137,7 @@ export interface FileRoutesByTo {
   '/anleitungen': typeof AnleitungenRoute
   '/datenschutz': typeof DatenschutzRoute
   '/impressum': typeof ImpressumRoute
+  '/jugend': typeof JugendRoute
   '/mitmachen': typeof MitmachenRoute
   '/spenden': typeof SpendenRoute
   '/termine': typeof TermineRoute
@@ -149,6 +157,7 @@ export interface FileRoutesById {
   '/anleitungen': typeof AnleitungenRoute
   '/datenschutz': typeof DatenschutzRoute
   '/impressum': typeof ImpressumRoute
+  '/jugend': typeof JugendRoute
   '/mitmachen': typeof MitmachenRoute
   '/spenden': typeof SpendenRoute
   '/termine': typeof TermineRoute
@@ -169,6 +178,7 @@ export interface FileRouteTypes {
     | '/anleitungen'
     | '/datenschutz'
     | '/impressum'
+    | '/jugend'
     | '/mitmachen'
     | '/spenden'
     | '/termine'
@@ -187,6 +197,7 @@ export interface FileRouteTypes {
     | '/anleitungen'
     | '/datenschutz'
     | '/impressum'
+    | '/jugend'
     | '/mitmachen'
     | '/spenden'
     | '/termine'
@@ -205,6 +216,7 @@ export interface FileRouteTypes {
     | '/anleitungen'
     | '/datenschutz'
     | '/impressum'
+    | '/jugend'
     | '/mitmachen'
     | '/spenden'
     | '/termine'
@@ -224,6 +236,7 @@ export interface RootRouteChildren {
   AnleitungenRoute: typeof AnleitungenRoute
   DatenschutzRoute: typeof DatenschutzRoute
   ImpressumRoute: typeof ImpressumRoute
+  JugendRoute: typeof JugendRoute
   MitmachenRoute: typeof MitmachenRoute
   SpendenRoute: typeof SpendenRoute
   TermineRoute: typeof TermineRoute
@@ -266,6 +279,13 @@ declare module '@tanstack/react-router' {
       path: '/impressum'
       fullPath: '/impressum'
       preLoaderRoute: typeof ImpressumRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/jugend': {
+      id: '/jugend'
+      path: '/jugend'
+      fullPath: '/jugend'
+      preLoaderRoute: typeof JugendRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/mitmachen': {
@@ -360,6 +380,7 @@ const rootRouteChildren: RootRouteChildren = {
   AnleitungenRoute: AnleitungenRoute,
   DatenschutzRoute: DatenschutzRoute,
   ImpressumRoute: ImpressumRoute,
+  JugendRoute: JugendRoute,
   MitmachenRoute: MitmachenRoute,
   SpendenRoute: SpendenRoute,
   TermineRoute: TermineRoute,
