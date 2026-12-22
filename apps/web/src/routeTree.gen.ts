@@ -18,6 +18,7 @@ import { Route as MitmachenRouteImport } from './routes/mitmachen'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SpendenRouteImport } from './routes/spenden'
+import { Route as StyleguideRouteImport } from './routes/styleguide'
 import { Route as TermineRouteImport } from './routes/termine'
 import { Route as TermineDoticsRouteImport } from './routes/termine[.]ics'
 import { Route as GalerieIndexRouteImport } from './routes/galerie/index'
@@ -72,6 +73,11 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
 const SpendenRoute = SpendenRouteImport.update({
   id: '/spenden',
   path: '/spenden',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StyleguideRoute = StyleguideRouteImport.update({
+  id: '/styleguide',
+  path: '/styleguide',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TermineRoute = TermineRouteImport.update({
@@ -135,6 +141,7 @@ export interface FileRoutesByFullPath {
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/spenden': typeof SpendenRoute
+  '/styleguide': typeof StyleguideRoute
   '/termine': typeof TermineRoute
   '/termine.ics': typeof TermineDoticsRoute
   '/galerie/$slug': typeof GalerieSlugRoute
@@ -156,6 +163,7 @@ export interface FileRoutesByTo {
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/spenden': typeof SpendenRoute
+  '/styleguide': typeof StyleguideRoute
   '/termine': typeof TermineRoute
   '/termine.ics': typeof TermineDoticsRoute
   '/galerie/$slug': typeof GalerieSlugRoute
@@ -178,6 +186,7 @@ export interface FileRoutesById {
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/spenden': typeof SpendenRoute
+  '/styleguide': typeof StyleguideRoute
   '/termine': typeof TermineRoute
   '/termine.ics': typeof TermineDoticsRoute
   '/galerie/$slug': typeof GalerieSlugRoute
@@ -201,6 +210,7 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/sitemap.xml'
     | '/spenden'
+    | '/styleguide'
     | '/termine'
     | '/termine.ics'
     | '/galerie/$slug'
@@ -222,6 +232,7 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/sitemap.xml'
     | '/spenden'
+    | '/styleguide'
     | '/termine'
     | '/termine.ics'
     | '/galerie/$slug'
@@ -243,6 +254,7 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/sitemap.xml'
     | '/spenden'
+    | '/styleguide'
     | '/termine'
     | '/termine.ics'
     | '/galerie/$slug'
@@ -265,6 +277,7 @@ export interface RootRouteChildren {
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SpendenRoute: typeof SpendenRoute
+  StyleguideRoute: typeof StyleguideRoute
   TermineRoute: typeof TermineRoute
   TermineDoticsRoute: typeof TermineDoticsRoute
   GalerieSlugRoute: typeof GalerieSlugRoute
@@ -340,6 +353,13 @@ declare module '@tanstack/react-router' {
       path: '/spenden'
       fullPath: '/spenden'
       preLoaderRoute: typeof SpendenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/styleguide': {
+      id: '/styleguide'
+      path: '/styleguide'
+      fullPath: '/styleguide'
+      preLoaderRoute: typeof StyleguideRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/termine': {
@@ -425,6 +445,7 @@ const rootRouteChildren: RootRouteChildren = {
   RobotsDottxtRoute: RobotsDottxtRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SpendenRoute: SpendenRoute,
+  StyleguideRoute: StyleguideRoute,
   TermineRoute: TermineRoute,
   TermineDoticsRoute: TermineDoticsRoute,
   GalerieSlugRoute: GalerieSlugRoute,
