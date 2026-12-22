@@ -19,6 +19,7 @@ import { Route as NeuigkeitenSlugRouteImport } from './routes/neuigkeiten/$slug'
 import { Route as RegattenIndexRouteImport } from './routes/regatten/index'
 import { Route as RegattenSlugRouteImport } from './routes/regatten/$slug'
 import { Route as VereinIndexRouteImport } from './routes/verein/index'
+import { Route as VereinVorstandRouteImport } from './routes/verein/vorstand'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -70,6 +71,11 @@ const VereinIndexRoute = VereinIndexRouteImport.update({
   path: '/verein/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const VereinVorstandRoute = VereinVorstandRouteImport.update({
+  id: '/verein/vorstand',
+  path: '/verein/vorstand',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -78,6 +84,7 @@ export interface FileRoutesByFullPath {
   '/galerie/$slug': typeof GalerieSlugRoute
   '/neuigkeiten/$slug': typeof NeuigkeitenSlugRoute
   '/regatten/$slug': typeof RegattenSlugRoute
+  '/verein/vorstand': typeof VereinVorstandRoute
   '/galerie/': typeof GalerieIndexRoute
   '/neuigkeiten/': typeof NeuigkeitenIndexRoute
   '/regatten/': typeof RegattenIndexRoute
@@ -90,6 +97,7 @@ export interface FileRoutesByTo {
   '/galerie/$slug': typeof GalerieSlugRoute
   '/neuigkeiten/$slug': typeof NeuigkeitenSlugRoute
   '/regatten/$slug': typeof RegattenSlugRoute
+  '/verein/vorstand': typeof VereinVorstandRoute
   '/galerie': typeof GalerieIndexRoute
   '/neuigkeiten': typeof NeuigkeitenIndexRoute
   '/regatten': typeof RegattenIndexRoute
@@ -103,6 +111,7 @@ export interface FileRoutesById {
   '/galerie/$slug': typeof GalerieSlugRoute
   '/neuigkeiten/$slug': typeof NeuigkeitenSlugRoute
   '/regatten/$slug': typeof RegattenSlugRoute
+  '/verein/vorstand': typeof VereinVorstandRoute
   '/galerie/': typeof GalerieIndexRoute
   '/neuigkeiten/': typeof NeuigkeitenIndexRoute
   '/regatten/': typeof RegattenIndexRoute
@@ -117,6 +126,7 @@ export interface FileRouteTypes {
     | '/galerie/$slug'
     | '/neuigkeiten/$slug'
     | '/regatten/$slug'
+    | '/verein/vorstand'
     | '/galerie/'
     | '/neuigkeiten/'
     | '/regatten/'
@@ -129,6 +139,7 @@ export interface FileRouteTypes {
     | '/galerie/$slug'
     | '/neuigkeiten/$slug'
     | '/regatten/$slug'
+    | '/verein/vorstand'
     | '/galerie'
     | '/neuigkeiten'
     | '/regatten'
@@ -141,6 +152,7 @@ export interface FileRouteTypes {
     | '/galerie/$slug'
     | '/neuigkeiten/$slug'
     | '/regatten/$slug'
+    | '/verein/vorstand'
     | '/galerie/'
     | '/neuigkeiten/'
     | '/regatten/'
@@ -154,6 +166,7 @@ export interface RootRouteChildren {
   GalerieSlugRoute: typeof GalerieSlugRoute
   NeuigkeitenSlugRoute: typeof NeuigkeitenSlugRoute
   RegattenSlugRoute: typeof RegattenSlugRoute
+  VereinVorstandRoute: typeof VereinVorstandRoute
   GalerieIndexRoute: typeof GalerieIndexRoute
   NeuigkeitenIndexRoute: typeof NeuigkeitenIndexRoute
   RegattenIndexRoute: typeof RegattenIndexRoute
@@ -232,6 +245,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VereinIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/verein/vorstand': {
+      id: '/verein/vorstand'
+      path: '/verein/vorstand'
+      fullPath: '/verein/vorstand'
+      preLoaderRoute: typeof VereinVorstandRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -242,6 +262,7 @@ const rootRouteChildren: RootRouteChildren = {
   GalerieSlugRoute: GalerieSlugRoute,
   NeuigkeitenSlugRoute: NeuigkeitenSlugRoute,
   RegattenSlugRoute: RegattenSlugRoute,
+  VereinVorstandRoute: VereinVorstandRoute,
   GalerieIndexRoute: GalerieIndexRoute,
   NeuigkeitenIndexRoute: NeuigkeitenIndexRoute,
   RegattenIndexRoute: RegattenIndexRoute,
