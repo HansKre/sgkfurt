@@ -16,6 +16,8 @@ import { Route as GalerieIndexRouteImport } from './routes/galerie/index'
 import { Route as GalerieSlugRouteImport } from './routes/galerie/$slug'
 import { Route as NeuigkeitenIndexRouteImport } from './routes/neuigkeiten/index'
 import { Route as NeuigkeitenSlugRouteImport } from './routes/neuigkeiten/$slug'
+import { Route as RegattenIndexRouteImport } from './routes/regatten/index'
+import { Route as RegattenSlugRouteImport } from './routes/regatten/$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -52,6 +54,16 @@ const NeuigkeitenSlugRoute = NeuigkeitenSlugRouteImport.update({
   path: '/neuigkeiten/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RegattenIndexRoute = RegattenIndexRouteImport.update({
+  id: '/regatten/',
+  path: '/regatten/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RegattenSlugRoute = RegattenSlugRouteImport.update({
+  id: '/regatten/$slug',
+  path: '/regatten/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -59,8 +71,10 @@ export interface FileRoutesByFullPath {
   '/termine.ics': typeof TermineDoticsRoute
   '/galerie/$slug': typeof GalerieSlugRoute
   '/neuigkeiten/$slug': typeof NeuigkeitenSlugRoute
+  '/regatten/$slug': typeof RegattenSlugRoute
   '/galerie/': typeof GalerieIndexRoute
   '/neuigkeiten/': typeof NeuigkeitenIndexRoute
+  '/regatten/': typeof RegattenIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -68,8 +82,10 @@ export interface FileRoutesByTo {
   '/termine.ics': typeof TermineDoticsRoute
   '/galerie/$slug': typeof GalerieSlugRoute
   '/neuigkeiten/$slug': typeof NeuigkeitenSlugRoute
+  '/regatten/$slug': typeof RegattenSlugRoute
   '/galerie': typeof GalerieIndexRoute
   '/neuigkeiten': typeof NeuigkeitenIndexRoute
+  '/regatten': typeof RegattenIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -78,8 +94,10 @@ export interface FileRoutesById {
   '/termine.ics': typeof TermineDoticsRoute
   '/galerie/$slug': typeof GalerieSlugRoute
   '/neuigkeiten/$slug': typeof NeuigkeitenSlugRoute
+  '/regatten/$slug': typeof RegattenSlugRoute
   '/galerie/': typeof GalerieIndexRoute
   '/neuigkeiten/': typeof NeuigkeitenIndexRoute
+  '/regatten/': typeof RegattenIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -89,8 +107,10 @@ export interface FileRouteTypes {
     | '/termine.ics'
     | '/galerie/$slug'
     | '/neuigkeiten/$slug'
+    | '/regatten/$slug'
     | '/galerie/'
     | '/neuigkeiten/'
+    | '/regatten/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -98,8 +118,10 @@ export interface FileRouteTypes {
     | '/termine.ics'
     | '/galerie/$slug'
     | '/neuigkeiten/$slug'
+    | '/regatten/$slug'
     | '/galerie'
     | '/neuigkeiten'
+    | '/regatten'
   id:
     | '__root__'
     | '/'
@@ -107,8 +129,10 @@ export interface FileRouteTypes {
     | '/termine.ics'
     | '/galerie/$slug'
     | '/neuigkeiten/$slug'
+    | '/regatten/$slug'
     | '/galerie/'
     | '/neuigkeiten/'
+    | '/regatten/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -117,8 +141,10 @@ export interface RootRouteChildren {
   TermineDoticsRoute: typeof TermineDoticsRoute
   GalerieSlugRoute: typeof GalerieSlugRoute
   NeuigkeitenSlugRoute: typeof NeuigkeitenSlugRoute
+  RegattenSlugRoute: typeof RegattenSlugRoute
   GalerieIndexRoute: typeof GalerieIndexRoute
   NeuigkeitenIndexRoute: typeof NeuigkeitenIndexRoute
+  RegattenIndexRoute: typeof RegattenIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -172,6 +198,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NeuigkeitenSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/regatten/': {
+      id: '/regatten/'
+      path: '/regatten'
+      fullPath: '/regatten/'
+      preLoaderRoute: typeof RegattenIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/regatten/$slug': {
+      id: '/regatten/$slug'
+      path: '/regatten/$slug'
+      fullPath: '/regatten/$slug'
+      preLoaderRoute: typeof RegattenSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -181,8 +221,10 @@ const rootRouteChildren: RootRouteChildren = {
   TermineDoticsRoute: TermineDoticsRoute,
   GalerieSlugRoute: GalerieSlugRoute,
   NeuigkeitenSlugRoute: NeuigkeitenSlugRoute,
+  RegattenSlugRoute: RegattenSlugRoute,
   GalerieIndexRoute: GalerieIndexRoute,
   NeuigkeitenIndexRoute: NeuigkeitenIndexRoute,
+  RegattenIndexRoute: RegattenIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
