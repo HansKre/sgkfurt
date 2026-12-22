@@ -12,6 +12,8 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as TermineRouteImport } from './routes/termine'
 import { Route as TermineDoticsRouteImport } from './routes/termine[.]ics'
+import { Route as GalerieIndexRouteImport } from './routes/galerie/index'
+import { Route as GalerieSlugRouteImport } from './routes/galerie/$slug'
 import { Route as NeuigkeitenIndexRouteImport } from './routes/neuigkeiten/index'
 import { Route as NeuigkeitenSlugRouteImport } from './routes/neuigkeiten/$slug'
 
@@ -30,6 +32,16 @@ const TermineDoticsRoute = TermineDoticsRouteImport.update({
   path: '/termine.ics',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GalerieIndexRoute = GalerieIndexRouteImport.update({
+  id: '/galerie/',
+  path: '/galerie/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GalerieSlugRoute = GalerieSlugRouteImport.update({
+  id: '/galerie/$slug',
+  path: '/galerie/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const NeuigkeitenIndexRoute = NeuigkeitenIndexRouteImport.update({
   id: '/neuigkeiten/',
   path: '/neuigkeiten/',
@@ -45,14 +57,18 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/termine': typeof TermineRoute
   '/termine.ics': typeof TermineDoticsRoute
+  '/galerie/$slug': typeof GalerieSlugRoute
   '/neuigkeiten/$slug': typeof NeuigkeitenSlugRoute
+  '/galerie/': typeof GalerieIndexRoute
   '/neuigkeiten/': typeof NeuigkeitenIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/termine': typeof TermineRoute
   '/termine.ics': typeof TermineDoticsRoute
+  '/galerie/$slug': typeof GalerieSlugRoute
   '/neuigkeiten/$slug': typeof NeuigkeitenSlugRoute
+  '/galerie': typeof GalerieIndexRoute
   '/neuigkeiten': typeof NeuigkeitenIndexRoute
 }
 export interface FileRoutesById {
@@ -60,21 +76,38 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/termine': typeof TermineRoute
   '/termine.ics': typeof TermineDoticsRoute
+  '/galerie/$slug': typeof GalerieSlugRoute
   '/neuigkeiten/$slug': typeof NeuigkeitenSlugRoute
+  '/galerie/': typeof GalerieIndexRoute
   '/neuigkeiten/': typeof NeuigkeitenIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/termine' | '/termine.ics' | '/neuigkeiten/$slug' | '/neuigkeiten/'
+    | '/'
+    | '/termine'
+    | '/termine.ics'
+    | '/galerie/$slug'
+    | '/neuigkeiten/$slug'
+    | '/galerie/'
+    | '/neuigkeiten/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/termine' | '/termine.ics' | '/neuigkeiten/$slug' | '/neuigkeiten'
+  to:
+    | '/'
+    | '/termine'
+    | '/termine.ics'
+    | '/galerie/$slug'
+    | '/neuigkeiten/$slug'
+    | '/galerie'
+    | '/neuigkeiten'
   id:
     | '__root__'
     | '/'
     | '/termine'
     | '/termine.ics'
+    | '/galerie/$slug'
     | '/neuigkeiten/$slug'
+    | '/galerie/'
     | '/neuigkeiten/'
   fileRoutesById: FileRoutesById
 }
@@ -82,7 +115,9 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   TermineRoute: typeof TermineRoute
   TermineDoticsRoute: typeof TermineDoticsRoute
+  GalerieSlugRoute: typeof GalerieSlugRoute
   NeuigkeitenSlugRoute: typeof NeuigkeitenSlugRoute
+  GalerieIndexRoute: typeof GalerieIndexRoute
   NeuigkeitenIndexRoute: typeof NeuigkeitenIndexRoute
 }
 
@@ -109,6 +144,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermineDoticsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/galerie/': {
+      id: '/galerie/'
+      path: '/galerie'
+      fullPath: '/galerie/'
+      preLoaderRoute: typeof GalerieIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/galerie/$slug': {
+      id: '/galerie/$slug'
+      path: '/galerie/$slug'
+      fullPath: '/galerie/$slug'
+      preLoaderRoute: typeof GalerieSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/neuigkeiten/': {
       id: '/neuigkeiten/'
       path: '/neuigkeiten'
@@ -130,7 +179,9 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   TermineRoute: TermineRoute,
   TermineDoticsRoute: TermineDoticsRoute,
+  GalerieSlugRoute: GalerieSlugRoute,
   NeuigkeitenSlugRoute: NeuigkeitenSlugRoute,
+  GalerieIndexRoute: GalerieIndexRoute,
   NeuigkeitenIndexRoute: NeuigkeitenIndexRoute,
 }
 export const routeTree = rootRouteImport
