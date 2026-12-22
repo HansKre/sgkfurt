@@ -11,7 +11,7 @@
     "dev:studio": "pnpm --filter studio dev",
     "build": "pnpm --filter web build",
     "preview": "pnpm --filter web preview",
-    "lint": "pnpm -r lint",
+    "lint": "eslint eslint.config.ts types && pnpm -r lint",
     "typecheck": "pnpm -r typecheck",
     "test": "pnpm -r test",
     "test:e2e": "pnpm --filter web test:e2e",
@@ -19,7 +19,19 @@
     "format:check": "prettier --check ."
   },
   "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@tanstack/eslint-plugin-query": "^5.108.9",
+    "@tanstack/eslint-plugin-router": "^1.163.0",
+    "@types/node": "^26.6.12",
+    "eslint": "^9.39.5",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
+    "jiti": "^2.7.0",
     "prettier": "^3.10.3",
-    "prettier-plugin-tailwindcss": "^0.8.1"
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.76.0"
   }
 }
