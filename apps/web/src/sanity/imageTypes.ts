@@ -12,6 +12,8 @@ export type ProjectedImage = {
 
 export type ImageWithAsset = ProjectedImage & { asset: SanityImageAssetReference }
 
-export function hasAsset(image: ProjectedImage | null | undefined): image is ImageWithAsset {
+export function hasAsset<T extends ProjectedImage>(
+  image: T | null | undefined,
+): image is T & ImageWithAsset {
   return Boolean(image?.asset)
 }
