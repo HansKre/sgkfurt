@@ -34,7 +34,7 @@ function SeasonStatus({ now }: SeasonProps) {
       {status.kind === 'open' ? (
         <span>
           <strong className="text-wimpel">Saison läuft.</strong> Segeln erlaubt bis{' '}
-          {formatDate(new Date(status.closesOn.getTime() - 1))}.
+          {formatDate(status.lastDay)}.
         </span>
       ) : (
         <span>
