@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as TermineRouteImport } from './routes/termine'
+import { Route as TermineDoticsRouteImport } from './routes/termine[.]ics'
 import { Route as NeuigkeitenIndexRouteImport } from './routes/neuigkeiten/index'
 import { Route as NeuigkeitenSlugRouteImport } from './routes/neuigkeiten/$slug'
 
@@ -22,6 +23,11 @@ const IndexRoute = IndexRouteImport.update({
 const TermineRoute = TermineRouteImport.update({
   id: '/termine',
   path: '/termine',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermineDoticsRoute = TermineDoticsRouteImport.update({
+  id: '/termine.ics',
+  path: '/termine.ics',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NeuigkeitenIndexRoute = NeuigkeitenIndexRouteImport.update({
@@ -38,12 +44,14 @@ const NeuigkeitenSlugRoute = NeuigkeitenSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/termine': typeof TermineRoute
+  '/termine.ics': typeof TermineDoticsRoute
   '/neuigkeiten/$slug': typeof NeuigkeitenSlugRoute
   '/neuigkeiten/': typeof NeuigkeitenIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/termine': typeof TermineRoute
+  '/termine.ics': typeof TermineDoticsRoute
   '/neuigkeiten/$slug': typeof NeuigkeitenSlugRoute
   '/neuigkeiten': typeof NeuigkeitenIndexRoute
 }
@@ -51,20 +59,29 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/termine': typeof TermineRoute
+  '/termine.ics': typeof TermineDoticsRoute
   '/neuigkeiten/$slug': typeof NeuigkeitenSlugRoute
   '/neuigkeiten/': typeof NeuigkeitenIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/termine' | '/neuigkeiten/$slug' | '/neuigkeiten/'
+  fullPaths:
+    '/' | '/termine' | '/termine.ics' | '/neuigkeiten/$slug' | '/neuigkeiten/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/termine' | '/neuigkeiten/$slug' | '/neuigkeiten'
-  id: '__root__' | '/' | '/termine' | '/neuigkeiten/$slug' | '/neuigkeiten/'
+  to: '/' | '/termine' | '/termine.ics' | '/neuigkeiten/$slug' | '/neuigkeiten'
+  id:
+    | '__root__'
+    | '/'
+    | '/termine'
+    | '/termine.ics'
+    | '/neuigkeiten/$slug'
+    | '/neuigkeiten/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   TermineRoute: typeof TermineRoute
+  TermineDoticsRoute: typeof TermineDoticsRoute
   NeuigkeitenSlugRoute: typeof NeuigkeitenSlugRoute
   NeuigkeitenIndexRoute: typeof NeuigkeitenIndexRoute
 }
@@ -83,6 +100,13 @@ declare module '@tanstack/react-router' {
       path: '/termine'
       fullPath: '/termine'
       preLoaderRoute: typeof TermineRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/termine.ics': {
+      id: '/termine.ics'
+      path: '/termine.ics'
+      fullPath: '/termine.ics'
+      preLoaderRoute: typeof TermineDoticsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/neuigkeiten/': {
@@ -105,6 +129,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   TermineRoute: TermineRoute,
+  TermineDoticsRoute: TermineDoticsRoute,
   NeuigkeitenSlugRoute: NeuigkeitenSlugRoute,
   NeuigkeitenIndexRoute: NeuigkeitenIndexRoute,
 }
