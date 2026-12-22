@@ -14,6 +14,7 @@ export default defineConfig({
     tanstackStart(),
     react(),
     babel({ presets: [reactCompilerPreset()] }),
-    netlify(),
+    // Keine Edge Functions im Projekt; lokale Deno-Emulation bricht mit Deno ≥ 2.9 ab
+    netlify({ dev: { edgeFunctions: { enabled: false } } }),
   ],
 })

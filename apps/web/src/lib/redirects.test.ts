@@ -3,7 +3,7 @@ import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { STATIC_PATHS } from './sitemap'
 
-const toml = readFileSync(resolve(import.meta.dirname, '../../../../netlify.toml'), 'utf8')
+const toml = readFileSync(resolve(import.meta.dirname, '../../netlify.toml'), 'utf8')
 const redirects = [...toml.matchAll(/from = "([^"]+)"\s+to = "([^"]+)"\s+status = (\d+)/g)].map(
   ([, from, to, status]) => ({ from: from ?? '', to: to ?? '', status: Number(status) }),
 )

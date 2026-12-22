@@ -48,8 +48,8 @@ pnpm exec sanity dataset import ../migration-output/legacy.ndjson production --r
 
 ## 3. Netlify
 
-1. Neue Site aus dem GitHub-Repo. `netlify.toml` setzt Basisverzeichnis, Build-Befehl und
-   Publish-Ordner; nichts im UI überschreiben.
+1. Neue Site aus dem GitHub-Repo. Im UI **Base directory = `apps/web`** setzen (dort liegt
+   `netlify.toml` mit Build-Befehl und Publish-Ordner); sonst nichts überschreiben.
 2. Umgebungsvariablen (Site configuration → Environment variables):
 
    | Variable                 | Wert                                  | Scope           |
