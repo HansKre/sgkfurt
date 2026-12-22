@@ -18,6 +18,7 @@ import { Route as NeuigkeitenIndexRouteImport } from './routes/neuigkeiten/index
 import { Route as NeuigkeitenSlugRouteImport } from './routes/neuigkeiten/$slug'
 import { Route as RegattenIndexRouteImport } from './routes/regatten/index'
 import { Route as RegattenSlugRouteImport } from './routes/regatten/$slug'
+import { Route as VereinIndexRouteImport } from './routes/verein/index'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -64,6 +65,11 @@ const RegattenSlugRoute = RegattenSlugRouteImport.update({
   path: '/regatten/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const VereinIndexRoute = VereinIndexRouteImport.update({
+  id: '/verein/',
+  path: '/verein/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -75,6 +81,7 @@ export interface FileRoutesByFullPath {
   '/galerie/': typeof GalerieIndexRoute
   '/neuigkeiten/': typeof NeuigkeitenIndexRoute
   '/regatten/': typeof RegattenIndexRoute
+  '/verein/': typeof VereinIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -86,6 +93,7 @@ export interface FileRoutesByTo {
   '/galerie': typeof GalerieIndexRoute
   '/neuigkeiten': typeof NeuigkeitenIndexRoute
   '/regatten': typeof RegattenIndexRoute
+  '/verein': typeof VereinIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -98,6 +106,7 @@ export interface FileRoutesById {
   '/galerie/': typeof GalerieIndexRoute
   '/neuigkeiten/': typeof NeuigkeitenIndexRoute
   '/regatten/': typeof RegattenIndexRoute
+  '/verein/': typeof VereinIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -111,6 +120,7 @@ export interface FileRouteTypes {
     | '/galerie/'
     | '/neuigkeiten/'
     | '/regatten/'
+    | '/verein/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -122,6 +132,7 @@ export interface FileRouteTypes {
     | '/galerie'
     | '/neuigkeiten'
     | '/regatten'
+    | '/verein'
   id:
     | '__root__'
     | '/'
@@ -133,6 +144,7 @@ export interface FileRouteTypes {
     | '/galerie/'
     | '/neuigkeiten/'
     | '/regatten/'
+    | '/verein/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -145,6 +157,7 @@ export interface RootRouteChildren {
   GalerieIndexRoute: typeof GalerieIndexRoute
   NeuigkeitenIndexRoute: typeof NeuigkeitenIndexRoute
   RegattenIndexRoute: typeof RegattenIndexRoute
+  VereinIndexRoute: typeof VereinIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -212,6 +225,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RegattenSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/verein/': {
+      id: '/verein/'
+      path: '/verein'
+      fullPath: '/verein/'
+      preLoaderRoute: typeof VereinIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -225,6 +245,7 @@ const rootRouteChildren: RootRouteChildren = {
   GalerieIndexRoute: GalerieIndexRoute,
   NeuigkeitenIndexRoute: NeuigkeitenIndexRoute,
   RegattenIndexRoute: RegattenIndexRoute,
+  VereinIndexRoute: VereinIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
