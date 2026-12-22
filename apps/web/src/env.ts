@@ -10,6 +10,8 @@ const publicSchema = z.object({
 const serverSchema = z.object({
   RESEND_API_KEY: z.optional(z.string()),
   MAIL_FROM: z._default(z.string(), 'SGK Website <website@sgkfurt.de>'),
+  /** Mails nur protokollieren (lokal, E2E). */
+  MAIL_DRY_RUN: z._default(z.stringbool(), false),
 })
 
 export const publicEnv = publicSchema.parse(import.meta.env)

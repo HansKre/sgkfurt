@@ -18,13 +18,12 @@ async function getRecipient(): Promise<string> {
 
 async function sendMail(message: MailMessage): Promise<void> {
   const env = getServerEnv()
-  if (!env.RESEND_API_KEY) {
-    if (process.env.NODE_ENV === 'production') {
-      throw new Error('RESEND_API_KEY fehlt')
-    }
-    console.info('[dev] Mail nicht versendet:', message.subject, '\n', message.text)
+  const isDev = process.env.NODE_ENV !== 'production'
+  if (env.MAIL_DRY_RUN || (isDev && !env.RESEND_API_KEY)) {
+    console.info('[Testmodus] Mail nicht versendet:', message.subject)
     return
   }
+  if (!env.RESEND_API_KEY) throw new Error('RESEND_API_KEY fehlt')
   const resend = new Resend(env.RESEND_API_KEY)
   const { error } = await resend.emails.send({
     from: env.MAIL_FROM,
