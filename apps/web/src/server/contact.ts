@@ -3,7 +3,7 @@ import { getRequestIP } from '@tanstack/react-start/server'
 import { Resend } from 'resend'
 import { getServerEnv } from '~/env'
 import { contactSubmissionSchema } from '~/lib/contactSchema'
-import { sanityClient } from '~/sanity/client'
+import { sanityFetch } from '~/sanity/fetch'
 import { FORM_RECIPIENT_QUERY } from '~/sanity/queries'
 import { type MailMessage, handleContactSubmission } from './contactHandler'
 import { createRateLimiter } from './rateLimit'
@@ -12,7 +12,7 @@ const DEFAULT_RECIPIENT = 'vorstand@sgkfurt.de'
 const isAllowed = createRateLimiter(5, 60 * 60 * 1000)
 
 async function getRecipient(): Promise<string> {
-  const recipient = await sanityClient.fetch(FORM_RECIPIENT_QUERY)
+  const recipient = await sanityFetch(FORM_RECIPIENT_QUERY)
   return recipient ?? DEFAULT_RECIPIENT
 }
 

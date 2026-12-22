@@ -1,7 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { publicEnv } from '~/env'
 import { buildCalendar } from '~/lib/calendar'
-import { sanityClient } from '~/sanity/client'
+import { sanityFetch } from '~/sanity/fetch'
 import { ALL_EVENTS_QUERY } from '~/sanity/queries'
 import { PUBLIC_CACHE_CONTROL } from '~/server/cache'
 
@@ -9,7 +9,7 @@ export const Route = createFileRoute('/termine.ics')({
   server: {
     handlers: {
       GET: async () => {
-        const events = await sanityClient.fetch(ALL_EVENTS_QUERY)
+        const events = await sanityFetch(ALL_EVENTS_QUERY)
         const body = buildCalendar(events, publicEnv.VITE_SITE_URL)
         return new Response(body, {
           headers: {
