@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AnleitungenRouteImport } from './routes/anleitungen'
 import { Route as DatenschutzRouteImport } from './routes/datenschutz'
 import { Route as ImpressumRouteImport } from './routes/impressum'
+import { Route as SpendenRouteImport } from './routes/spenden'
 import { Route as TermineRouteImport } from './routes/termine'
 import { Route as TermineDoticsRouteImport } from './routes/termine[.]ics'
 import { Route as GalerieIndexRouteImport } from './routes/galerie/index'
@@ -42,6 +43,11 @@ const DatenschutzRoute = DatenschutzRouteImport.update({
 const ImpressumRoute = ImpressumRouteImport.update({
   id: '/impressum',
   path: '/impressum',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SpendenRoute = SpendenRouteImport.update({
+  id: '/spenden',
+  path: '/spenden',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TermineRoute = TermineRouteImport.update({
@@ -100,6 +106,7 @@ export interface FileRoutesByFullPath {
   '/anleitungen': typeof AnleitungenRoute
   '/datenschutz': typeof DatenschutzRoute
   '/impressum': typeof ImpressumRoute
+  '/spenden': typeof SpendenRoute
   '/termine': typeof TermineRoute
   '/termine.ics': typeof TermineDoticsRoute
   '/galerie/$slug': typeof GalerieSlugRoute
@@ -116,6 +123,7 @@ export interface FileRoutesByTo {
   '/anleitungen': typeof AnleitungenRoute
   '/datenschutz': typeof DatenschutzRoute
   '/impressum': typeof ImpressumRoute
+  '/spenden': typeof SpendenRoute
   '/termine': typeof TermineRoute
   '/termine.ics': typeof TermineDoticsRoute
   '/galerie/$slug': typeof GalerieSlugRoute
@@ -133,6 +141,7 @@ export interface FileRoutesById {
   '/anleitungen': typeof AnleitungenRoute
   '/datenschutz': typeof DatenschutzRoute
   '/impressum': typeof ImpressumRoute
+  '/spenden': typeof SpendenRoute
   '/termine': typeof TermineRoute
   '/termine.ics': typeof TermineDoticsRoute
   '/galerie/$slug': typeof GalerieSlugRoute
@@ -151,6 +160,7 @@ export interface FileRouteTypes {
     | '/anleitungen'
     | '/datenschutz'
     | '/impressum'
+    | '/spenden'
     | '/termine'
     | '/termine.ics'
     | '/galerie/$slug'
@@ -167,6 +177,7 @@ export interface FileRouteTypes {
     | '/anleitungen'
     | '/datenschutz'
     | '/impressum'
+    | '/spenden'
     | '/termine'
     | '/termine.ics'
     | '/galerie/$slug'
@@ -183,6 +194,7 @@ export interface FileRouteTypes {
     | '/anleitungen'
     | '/datenschutz'
     | '/impressum'
+    | '/spenden'
     | '/termine'
     | '/termine.ics'
     | '/galerie/$slug'
@@ -200,6 +212,7 @@ export interface RootRouteChildren {
   AnleitungenRoute: typeof AnleitungenRoute
   DatenschutzRoute: typeof DatenschutzRoute
   ImpressumRoute: typeof ImpressumRoute
+  SpendenRoute: typeof SpendenRoute
   TermineRoute: typeof TermineRoute
   TermineDoticsRoute: typeof TermineDoticsRoute
   GalerieSlugRoute: typeof GalerieSlugRoute
@@ -240,6 +253,13 @@ declare module '@tanstack/react-router' {
       path: '/impressum'
       fullPath: '/impressum'
       preLoaderRoute: typeof ImpressumRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/spenden': {
+      id: '/spenden'
+      path: '/spenden'
+      fullPath: '/spenden'
+      preLoaderRoute: typeof SpendenRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/termine': {
@@ -320,6 +340,7 @@ const rootRouteChildren: RootRouteChildren = {
   AnleitungenRoute: AnleitungenRoute,
   DatenschutzRoute: DatenschutzRoute,
   ImpressumRoute: ImpressumRoute,
+  SpendenRoute: SpendenRoute,
   TermineRoute: TermineRoute,
   TermineDoticsRoute: TermineDoticsRoute,
   GalerieSlugRoute: GalerieSlugRoute,
