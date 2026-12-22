@@ -1,0 +1,78 @@
+@import 'tailwindcss';
+@import '@fontsource/barlow-condensed/600.css';
+@import '@fontsource/barlow-condensed/700.css';
+@import '@fontsource-variable/atkinson-hyperlegible-next';
+
+@theme {
+  /* Farben „Baggersee-Regatta“ */
+  --color-seegrund: #0f3657;
+  --color-wassertiefe: #1d5a80;
+  --color-kiesgrau: #e6ecef;
+  --color-kiesgrau-dunkel: #c9d4da;
+  --color-signal: #e8830c;
+  --color-signal-dunkel: #9a4f00; /* Links auf hellem Grund, AA 5.0:1 auf Kiesgrau */
+  --color-startflagge: #d7261e;
+  --color-wimpel: #fef3a0;
+  --color-tinte: #14202b;
+  --color-tinte-leise: #4a5a68;
+
+  /* Typografie */
+  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font-sans: 'Atkinson Hyperlegible Next Variable', Verdana, system-ui, sans-serif;
+
+  /* Skala 1.25 */
+  --text-sm: 0.875rem;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.6;
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 1.5;
+  --text-xl: 1.5625rem;
+  --text-xl--line-height: 1.3;
+  --text-2xl: 1.9375rem;
+  --text-2xl--line-height: 1.2;
+  --text-3xl: 2.4375rem;
+  --text-3xl--line-height: 1.1;
+  --text-4xl: 3.0625rem;
+  --text-4xl--line-height: 1.05;
+  --text-5xl: 3.8125rem;
+  --text-5xl--line-height: 1;
+
+  /* Radien */
+  --radius-image: 4px;
+  --radius-control: 6px;
+
+  /* Layout */
+  --container-content: 72rem;
+  --container-prose: 68ch;
+}
+
+@layer base {
+  html {
+    @apply bg-kiesgrau font-sans text-base text-tinte antialiased;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-semibold text-balance text-seegrund;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-signal;
+  }
+
+  ::selection {
+    @apply bg-wimpel text-seegrund;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
