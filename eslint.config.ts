@@ -79,7 +79,7 @@ export default defineConfig(
   },
   {
     // Config files and framework entry points that require default exports
-    files: ['*.config.ts', '**/*.config.ts', 'studio/sanity.cli.ts', 'apps/web/src/server.ts'],
+    files: ['**/*.config.{ts,js}', 'studio/sanity.cli.ts', 'apps/web/src/server.ts'],
     rules: { 'no-restricted-syntax': 'off' },
   },
   prettier,
