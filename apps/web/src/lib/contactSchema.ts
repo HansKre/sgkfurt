@@ -1,28 +1,20 @@
 import { z } from 'zod'
+import {
+  MEMBERSHIP_TYPE_KEYS,
+  MEMBERSHIP_TYPES,
+  REQUEST_TYPE_KEYS,
+  REQUEST_TYPES,
+  type MembershipType,
+  type RequestType,
+} from './requestTypes'
 
-export const REQUEST_TYPES = {
-  mitgliedschaft: 'Mitgliedsantrag',
-  schnuppersegeln: 'Schnuppersegeln',
-  frage: 'Allgemeine Frage',
-} as const
-
-export const MEMBERSHIP_TYPES = {
-  ordentlich: 'Ordentliches Mitglied',
-  ermaessigt: 'Schüler / Student',
-  kind: 'Kind unter 18',
-} as const
-
-export type RequestType = keyof typeof REQUEST_TYPES
-export type MembershipType = keyof typeof MEMBERSHIP_TYPES
-
-const requestTypeKeys = Object.keys(REQUEST_TYPES) as [RequestType, ...RequestType[]]
-const membershipTypeKeys = Object.keys(MEMBERSHIP_TYPES) as [MembershipType, ...MembershipType[]]
+export { MEMBERSHIP_TYPES, REQUEST_TYPES, type MembershipType, type RequestType }
 
 /** Mindestzeit zwischen Laden und Absenden – Bots sind schneller. */
 export const MIN_FILL_TIME_MS = 3000
 
 export const contactFields = z.object({
-  type: z.enum(requestTypeKeys),
+  type: z.enum(REQUEST_TYPE_KEYS),
   name: z.string().trim().min(2, 'Bitte gib deinen Namen an.').max(100),
   email: z.email('Bitte gib eine gültige E-Mail-Adresse an.').max(200),
   phone: z
@@ -30,7 +22,7 @@ export const contactFields = z.object({
     .trim()
     .max(40)
     .regex(/^[\d\s+()/-]*$/, 'Bitte nur Ziffern und + ( ) / - verwenden.'),
-  membershipType: z.enum(membershipTypeKeys).or(z.literal('')),
+  membershipType: z.enum(MEMBERSHIP_TYPE_KEYS).or(z.literal('')),
   birthDate: z.string().trim().max(10),
   address: z.string().trim().max(300),
   message: z.string().trim().max(3000, 'Die Nachricht ist zu lang.'),

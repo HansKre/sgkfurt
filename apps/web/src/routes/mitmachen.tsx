@@ -1,18 +1,16 @@
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { createFileRoute } from '@tanstack/react-router'
-import { z } from 'zod'
+import { z } from 'zod/mini'
 import { ContactForm } from '~/components/contact/ContactForm'
 import { FeeTable } from '~/components/membership/FeeTable'
 import { Container } from '~/components/ui/Container'
 import { PageHeader } from '~/components/ui/PageHeader'
-import { REQUEST_TYPES, type RequestType } from '~/lib/contactSchema'
+import { REQUEST_TYPE_KEYS } from '~/lib/requestTypes'
 import { pageHead } from '~/lib/head'
 import { siteSettingsQuery } from '~/queries/content'
 
-const requestTypeKeys = Object.keys(REQUEST_TYPES) as [RequestType, ...RequestType[]]
-
 const searchSchema = z.object({
-  anliegen: z.enum(requestTypeKeys).optional().catch(undefined),
+  anliegen: z.catch(z.optional(z.enum(REQUEST_TYPE_KEYS)), undefined),
 })
 
 export const Route = createFileRoute('/mitmachen')({

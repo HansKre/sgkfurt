@@ -1,5 +1,5 @@
 import { createServerFn } from '@tanstack/react-start'
-import { z } from 'zod'
+import { z } from 'zod/mini'
 import { sanityFetch } from '~/sanity/fetch'
 import {
   ALL_EVENTS_QUERY,
@@ -19,7 +19,7 @@ import {
 } from '~/sanity/queries'
 import { setPublicCache } from './cache'
 
-const slugInput = z.object({ slug: z.string().min(1).max(200) })
+const slugInput = z.object({ slug: z.string().check(z.minLength(1), z.maxLength(200)) })
 
 export const fetchSiteSettings = createServerFn({ method: 'GET' }).handler(async () => {
   setPublicCache()
@@ -29,7 +29,7 @@ export const fetchSiteSettings = createServerFn({ method: 'GET' }).handler(async
 export const NEWS_PAGE_SIZE = 12
 
 export const fetchNewsList = createServerFn({ method: 'GET' })
-  .validator(z.object({ page: z.number().int().min(1).max(500) }))
+  .validator(z.object({ page: z.int().check(z.minimum(1), z.maximum(500)) }))
   .handler(async ({ data }) => {
     setPublicCache()
     const start = (data.page - 1) * NEWS_PAGE_SIZE
@@ -48,7 +48,7 @@ export const fetchNewsDetail = createServerFn({ method: 'GET' })
   })
 
 export const fetchUpcomingEvents = createServerFn({ method: 'GET' })
-  .validator(z.object({ limit: z.number().int().min(1).max(200) }))
+  .validator(z.object({ limit: z.int().check(z.minimum(1), z.maximum(200)) }))
   .handler(async ({ data }) => {
     setPublicCache()
     return sanityFetch(UPCOMING_EVENTS_QUERY, {
@@ -96,7 +96,7 @@ export const fetchBoats = createServerFn({ method: 'GET' }).handler(async () => 
   return sanityFetch(BOATS_QUERY)
 })
 
-const downloadCategory = z.enum(['anleitung', 'jugend', 'verein']).nullable()
+const downloadCategory = z.nullable(z.enum(['anleitung', 'jugend', 'verein']))
 
 export const fetchDownloads = createServerFn({ method: 'GET' })
   .validator(z.object({ category: downloadCategory }))

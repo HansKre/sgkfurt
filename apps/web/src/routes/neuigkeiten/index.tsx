@@ -1,6 +1,6 @@
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { createFileRoute } from '@tanstack/react-router'
-import { z } from 'zod'
+import { z } from 'zod/mini'
 import { EmptyState } from '~/components/common/EmptyState'
 import { Pagination } from '~/components/common/Pagination'
 import { NewsGrid } from '~/components/news/NewsGrid'
@@ -10,7 +10,7 @@ import { pageHead } from '~/lib/head'
 import { newsListQuery } from '~/queries/content'
 
 const searchSchema = z.object({
-  seite: z.number().int().min(1).optional().catch(undefined),
+  seite: z.catch(z.optional(z.int().check(z.minimum(1))), undefined),
 })
 
 export const Route = createFileRoute('/neuigkeiten/')({
