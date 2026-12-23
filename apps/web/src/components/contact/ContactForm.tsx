@@ -84,7 +84,7 @@ export function ContactForm({ initialType = 'mitgliedschaft' }: Props) {
           />
         )}
       </form.Field>
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <form.Field name="name">
           {(field) => (
             <TextField

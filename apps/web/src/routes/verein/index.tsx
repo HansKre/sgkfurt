@@ -66,7 +66,7 @@ function ClubPage() {
         </Section>
       ) : null}
       <Section title="Lageplan" titleId="lageplan">
-        <div className="grid gap-10 lg:grid-cols-[2fr_1fr]">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[2fr_1fr]">
           <SiteMap />
           {settings?.externalLinks && settings.externalLinks.length > 0 ? (
             <div>

@@ -37,7 +37,7 @@ function JoinPage() {
         title="Mitmachen"
         intro="Ob Mitgliedschaft, Schnuppersegeln oder eine Frage: Schreib uns, wir melden uns."
       />
-      <Container className="grid gap-12 py-12 lg:grid-cols-[1fr_24rem]">
+      <Container className="grid grid-cols-1 gap-12 py-12 lg:grid-cols-[1fr_24rem]">
         <section aria-labelledby="anfrage">
           <h2 id="anfrage" className="mb-6 text-3xl">
             Anfrage & Mitgliedsantrag

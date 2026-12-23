@@ -41,7 +41,7 @@ function EventsPage() {
   return (
     <div data-testid="events-page">
       <PageHeader title="Termine" intro="Alles, was am Baggersee ansteht." />
-      <Container className="grid gap-10 py-12 lg:grid-cols-[1fr_22rem]">
+      <Container className="grid grid-cols-1 gap-10 py-12 lg:grid-cols-[1fr_22rem]">
         {events.length > 0 ? (
           <EventMonthGroups events={events} />
         ) : (
