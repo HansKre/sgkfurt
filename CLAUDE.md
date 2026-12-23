@@ -82,6 +82,17 @@ Workflow for code changes:
 
 Locally before pushing: `pnpm format:check && pnpm lint && pnpm typecheck && pnpm test`.
 
+Git remote access goes over **HTTPS with the GitHub CLI login**, not SSH (no SSH key available,
+`git push` via `git@github.com` fails with `Permission denied (publickey)`). Push and fetch like
+this:
+
+```sh
+git -c credential.helper= -c credential.helper='!gh auth git-credential' \
+  push https://github.com/HansKre/sgkfurt.git <branch>
+```
+
+Same pattern for `fetch`/`pull`. `gh` commands themselves already use HTTPS.
+
 ## Responsiveness
 
 Correct, polished responsiveness is a top priority: most visitors use phones. Every UI change
