@@ -14,12 +14,5 @@ export const seo = defineType({
       rows: 3,
       validation: (rule) => rule.max(160),
     }),
-    defineField({
-      name: 'image',
-      title: 'Vorschaubild',
-      description: 'Optional. Wird als Vorschau beim Teilen verwendet (ideal 1200×630).',
-      type: 'image',
-      options: { hotspot: true },
-    }),
   ],
 })

@@ -29,7 +29,6 @@ export const download = defineType({
         list: [
           { title: 'Anleitungen', value: 'anleitung' },
           { title: 'Jugend', value: 'jugend' },
-          { title: 'Verein', value: 'verein' },
         ],
       },
       initialValue: 'anleitung',

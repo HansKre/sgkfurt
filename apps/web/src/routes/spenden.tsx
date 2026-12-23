@@ -1,6 +1,7 @@
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { createFileRoute } from '@tanstack/react-router'
 import { CmsPageBody } from '~/components/content/CmsPageBody'
+import { CmsSections } from '~/components/content/CmsSections'
 import { IbanCard } from '~/components/donation/IbanCard'
 import { Container } from '~/components/ui/Container'
 import { PageHeader } from '~/components/ui/PageHeader'
@@ -41,6 +42,7 @@ function DonationPage() {
         ) : null}
         <CmsPageBody page={page} />
       </Container>
+      <CmsSections page={page} />
     </div>
   )
 }

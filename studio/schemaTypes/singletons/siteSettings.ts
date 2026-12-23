@@ -36,7 +36,6 @@ export const siteSettings = defineType({
       group: 'contact',
       validation: (rule) => rule.required(),
     }),
-    defineField({ name: 'phone', title: 'Telefon', type: 'string', group: 'contact' }),
     defineField({
       name: 'formRecipient',
       title: 'Empfänger Mitgliedsantrag',
@@ -77,14 +76,6 @@ export const siteSettings = defineType({
     defineField({ name: 'bic', title: 'BIC', type: 'string', group: 'donation' }),
     defineField({ name: 'bankName', title: 'Bank', type: 'string', group: 'donation' }),
     defineField({
-      name: 'defaultOgImage',
-      title: 'Standard-Vorschaubild',
-      description: 'Wird beim Teilen verwendet, wenn eine Seite kein eigenes Bild hat (1200×630).',
-      type: 'image',
-      options: { hotspot: true },
-      group: 'seo',
-    }),
-    defineField({
       name: 'heroImage',
       title: 'Startseiten-Foto',
       type: 'imageWithAlt',
@@ -101,13 +92,6 @@ export const siteSettings = defineType({
     defineField({
       name: 'externalLinks',
       title: 'Nützliche Links (Wetter, Pegel …)',
-      type: 'array',
-      of: [defineArrayMember({ type: 'socialLink' })],
-      group: 'seo',
-    }),
-    defineField({
-      name: 'social',
-      title: 'Social Media',
       type: 'array',
       of: [defineArrayMember({ type: 'socialLink' })],
       group: 'seo',
