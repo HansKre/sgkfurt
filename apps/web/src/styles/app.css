@@ -86,6 +86,20 @@
   }
 }
 
+/*
+ * Kennzahlen (Verein & Revier): Schrift wächst mit der Kachelbreite, damit der längste Wert
+ * („1200 × 250 m“, 4,64 em) nie umbricht. Benötigt `@container` und `--fact-cols` am Raster.
+ * Kachel-Innenbreite = (Rasterbreite − Lücken) / Spalten − Innenabstand (2 × 1 rem); geteilt durch 5 em.
+ */
+@utility text-fact {
+  font-size: clamp(
+    1rem,
+    calc(((100cqi - (var(--fact-cols) - 1) * 1rem) / var(--fact-cols) - 2rem) / 5),
+    2.4375rem
+  );
+  line-height: 1.1;
+}
+
 /* Datumsauswahl (react-day-picker) im Vereinslook; doppelte Klasse schlägt das Bibliotheks-CSS */
 .rdp-root.rdp-root {
   --rdp-accent-color: var(--color-seegrund);
