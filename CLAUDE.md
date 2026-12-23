@@ -82,6 +82,26 @@ Workflow for code changes:
 
 Locally before pushing: `pnpm format:check && pnpm lint && pnpm typecheck && pnpm test`.
 
+## Responsiveness
+
+Correct, polished responsiveness is a top priority: most visitors use phones. Every UI change
+must be verified on mobile before committing.
+
+- Check with Playwright MCP against the local dev server on **iPhone SE (375×667)**,
+  **iPhone Pro (393×852)** and **iPhone Pro Max (430×932)**, plus one desktop width.
+- No horizontal page scrolling or overflow: `document.documentElement.scrollWidth` must equal the
+  viewport width on every route. Note: `overflow-hidden` containers clip silently, so also check
+  screenshots.
+- Grids: always set a mobile base (`grid-cols-1`), otherwise `1fr` tracks grow with wide content
+  (e.g. long `<select>` options).
+- Long German words: headings wrap/hyphenate (global `hyphens: auto`); keep brand names and the
+  wordmark unhyphenated (`hyphens-manual`, smaller mobile font size instead).
+- Touch targets ≥ 44px for buttons and nav, ≥ 24px for text links; no colliding elements in the
+  header.
+- Readability: body text ≥ 16px (`text-sm` only for meta info), no orphaned single words in short lines (`text-pretty`),
+  keep values like times together (`whitespace-nowrap`, `\u00a0`).
+- Overlays (mobile menu, lightbox) lock page scroll and close on Escape/backdrop.
+
 ## Not possible via CLI → ask the user
 
 Only involve the user here; never guess values:
