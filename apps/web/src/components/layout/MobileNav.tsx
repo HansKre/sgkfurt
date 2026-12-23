@@ -10,7 +10,7 @@ export function MobileNav() {
   const panelId = useId()
 
   return (
-    <div data-testid="mobile-nav" className="lg:hidden">
+    <div data-testid="mobile-nav" className="shrink-0 lg:hidden">
       <button
         type="button"
         aria-expanded={open}

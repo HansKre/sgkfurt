@@ -10,12 +10,19 @@ export function SiteHeader() {
       data-testid="site-header"
       className="relative z-40 border-b border-kiesgrau-dunkel bg-white"
     >
-      <Container className="flex h-18 items-center justify-between gap-6">
+      <Container className="flex h-18 items-center justify-between gap-3 sm:gap-6">
         <Link to="/" aria-label="Startseite" className="flex min-w-0 items-center gap-2 sm:gap-3">
-          <img src="/logo.png" alt="" width={201} height={80} className="h-8 w-auto sm:h-10" />
+          <img
+            src="/logo.png"
+            alt=""
+            width={201}
+            height={80}
+            className="h-7 w-auto shrink-0 sm:h-10"
+          />
           <Wordmark className="hidden text-xl sm:inline xl:text-2xl" />
-          <span className="font-display text-xl font-bold whitespace-nowrap text-seegrund sm:hidden">
-            <span className="text-startflagge">SGK</span> Kirchentellinsfurt
+          <span className="font-display text-lg font-bold whitespace-nowrap text-seegrund min-[400px]:text-xl sm:hidden">
+            <span className="text-startflagge">SGK</span>
+            <span className="hidden min-[360px]:inline"> Kirchentellinsfurt</span>
           </span>
         </Link>
         <MainNav />
