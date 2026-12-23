@@ -9,7 +9,7 @@ type Props = {
 export function ManualsSection({ manuals }: Props) {
   if (manuals.length === 0) return null
   return (
-    <Section title="Anleitungen" titleId="anleitungen">
+    <Section title="Anleitungen" titleId="anleitungen" tone="white">
       <p className="mb-6 max-w-prose">Aufbauanleitungen für unsere Vereinsboote.</p>
       <DownloadList downloads={manuals} />
     </Section>

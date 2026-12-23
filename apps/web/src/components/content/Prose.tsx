@@ -60,8 +60,8 @@ const components: PortableTextComponents = {
     imageWithAlt: ProseFigure,
   },
   block: {
-    h2: ({ children }) => <h2 className="pt-4 text-2xl">{children}</h2>,
-    h3: ({ children }) => <h3 className="pt-2 text-xl">{children}</h3>,
+    h2: ({ children }) => <h2 className="mb-2 pt-6 text-2xl first:pt-0 sm:text-3xl">{children}</h2>,
+    h3: ({ children }) => <h3 className="mb-2 pt-4 text-xl first:pt-0 sm:text-2xl">{children}</h3>,
     blockquote: ({ children }) => (
       <blockquote className="border-l-4 border-signal pl-4 text-lg text-tinte-leise italic">
         {children}

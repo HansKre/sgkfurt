@@ -56,14 +56,17 @@ function ClubPage() {
       />
       <Section>
         <div className="space-y-10">
-          <ClubFacts />
+          <ClubFacts memberCount={settings?.memberCount} />
           <CmsPageBody page={page} />
         </div>
       </Section>
       <CmsSections page={page} />
-      <BoatsSection boats={boats} />
       <BoardSection members={members} />
-      <SiteMapSection links={settings?.externalLinks ?? null} />
+      <SiteMapSection
+        links={settings?.externalLinks ?? null}
+        mapLinks={settings?.mapLinks ?? null}
+      />
+      <BoatsSection boats={boats} />
       <ManualsSection manuals={manuals} />
     </div>
   )

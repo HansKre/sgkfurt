@@ -38,7 +38,12 @@ export const SITE_SETTINGS_QUERY = defineQuery(`
     bankName,
     heroImage{${imageFields}},
     description,
-    externalLinks[]{_key, label, url}
+    externalLinks[]{_key, label, url},
+    mapLinks[]{_key, label, url},
+    memberCount,
+    seasonStatusEnabled,
+    seasonStatusTitle,
+    seasonStatusText
   }
 `)
 

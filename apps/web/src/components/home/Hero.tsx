@@ -24,7 +24,7 @@ export function Hero({ image, description }: Props) {
           </h1>
           <p className="mt-4 max-w-prose text-lg">{description}</p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <LinkButton to="/mitmachen">Mitsegeln</LinkButton>
+            <LinkButton to="/mitmachen">Mitmachen</LinkButton>
             <LinkButton to="/termine" variant="secondary">
               Termine
             </LinkButton>

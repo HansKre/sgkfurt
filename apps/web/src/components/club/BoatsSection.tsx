@@ -9,7 +9,7 @@ type Props = {
 export function BoatsSection({ boats }: Props) {
   if (boats.length === 0) return null
   return (
-    <Section title="Vereinsboote" titleId="vereinsboote" tone="white">
+    <Section title="Vereinsboote" titleId="vereinsboote">
       <p className="mb-6 max-w-prose">
         Für Mitglieder stehen auf dem SGK-Gelände vereinseigene Boote zur Verfügung. Außerdem haben
         wir einen zugelassenen Trailer, der bei Bedarf geliehen werden kann.

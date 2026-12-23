@@ -25,6 +25,7 @@ export type SiteSettings = {
   address?: string
   email: string
   formRecipient: string
+  memberCount?: number
   fees?: Array<
     {
       _key: string
@@ -36,6 +37,9 @@ export type SiteSettings = {
       _key: string
     } & SocialLink
   >
+  seasonStatusEnabled?: boolean
+  seasonStatusTitle?: string
+  seasonStatusText?: string
   bankAccountHolder?: string
   iban?: string
   bic?: string
@@ -43,6 +47,11 @@ export type SiteSettings = {
   heroImage?: ImageWithAlt
   description?: string
   externalLinks?: Array<
+    {
+      _key: string
+    } & SocialLink
+  >
+  mapLinks?: Array<
     {
       _key: string
     } & SocialLink
@@ -485,7 +494,7 @@ export type AllSanitySchemaTypes =
 
 // Source: ../apps/web/src/sanity/queries.ts
 // Variable: SITE_SETTINGS_QUERY
-// Query: *[_type == "siteSettings" && _id == "siteSettings"][0]{    clubName,    address,    email,    fees[]{_key, label, annual, admission, note},    feesNote,    associations[]{_key, label, url},    bankAccountHolder,    iban,    bic,    bankName,    heroImage{  asset,  hotspot,  crop,  alt,  "lqip": asset->metadata.lqip,  "dimensions": asset->metadata.dimensions{width, height}},    description,    externalLinks[]{_key, label, url}  }
+// Query: *[_type == "siteSettings" && _id == "siteSettings"][0]{    clubName,    address,    email,    fees[]{_key, label, annual, admission, note},    feesNote,    associations[]{_key, label, url},    bankAccountHolder,    iban,    bic,    bankName,    heroImage{  asset,  hotspot,  crop,  alt,  "lqip": asset->metadata.lqip,  "dimensions": asset->metadata.dimensions{width, height}},    description,    externalLinks[]{_key, label, url},    mapLinks[]{_key, label, url},    memberCount,    seasonStatusEnabled,    seasonStatusTitle,    seasonStatusText  }
 export type SITE_SETTINGS_QUERY_RESULT = {
   clubName: string
   address: string | null
@@ -524,6 +533,15 @@ export type SITE_SETTINGS_QUERY_RESULT = {
     label: string
     url: string
   }> | null
+  mapLinks: Array<{
+    _key: string
+    label: string
+    url: string
+  }> | null
+  memberCount: number | null
+  seasonStatusEnabled: boolean | null
+  seasonStatusTitle: string | null
+  seasonStatusText: string | null
 } | null
 
 // Source: ../apps/web/src/sanity/queries.ts
@@ -993,7 +1011,7 @@ export type FORM_RECIPIENT_QUERY_RESULT = string | null
 // Query TypeMap
 declare global {
   interface SanityQueries {
-    '\n  *[_type == "siteSettings" && _id == "siteSettings"][0]{\n    clubName,\n    address,\n    email,\n    fees[]{_key, label, annual, admission, note},\n    feesNote,\n    associations[]{_key, label, url},\n    bankAccountHolder,\n    iban,\n    bic,\n    bankName,\n    heroImage{\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions{width, height}\n},\n    description,\n    externalLinks[]{_key, label, url}\n  }\n': SITE_SETTINGS_QUERY_RESULT
+    '\n  *[_type == "siteSettings" && _id == "siteSettings"][0]{\n    clubName,\n    address,\n    email,\n    fees[]{_key, label, annual, admission, note},\n    feesNote,\n    associations[]{_key, label, url},\n    bankAccountHolder,\n    iban,\n    bic,\n    bankName,\n    heroImage{\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions{width, height}\n},\n    description,\n    externalLinks[]{_key, label, url},\n    mapLinks[]{_key, label, url},\n    memberCount,\n    seasonStatusEnabled,\n    seasonStatusTitle,\n    seasonStatusText\n  }\n': SITE_SETTINGS_QUERY_RESULT
     '\n  *[_type == "news" && defined(slug.current)] | order(publishedAt desc) [$start...$end]{\n    _id,\n    title,\n    "slug": slug.current,\n    publishedAt,\n    excerpt,\n    coverImage{\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions{width, height}\n}\n  }\n': NEWS_LIST_QUERY_RESULT
     'count(*[_type == "news" && defined(slug.current)])': NEWS_COUNT_QUERY_RESULT
     '\n  *[_type == "news" && slug.current == $slug][0]{\n    _id,\n    title,\n    "slug": slug.current,\n    publishedAt,\n    excerpt,\n    coverImage{\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions{width, height}\n},\n    body[]{\n  _key,\n  _type,\n  _type == "block" => {\n    children, style, listItem, level,\n    markDefs[]{\n      _key,\n      _type,\n      _type == "link" => {href},\n      _type == "downloadLink" => {"href": download->file.asset->url}\n    }\n  },\n  _type == "imageWithAlt" => {\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions{width, height}\n, caption}\n}\n  }\n': NEWS_DETAIL_QUERY_RESULT
