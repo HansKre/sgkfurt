@@ -3,6 +3,8 @@
 Website (`apps/web`, TanStack Start) läuft auf **Netlify**, Inhalte kommen aus **Sanity**
 (`studio`), Formular-Mails über **Resend**, Statistik über **Umami Cloud**.
 
+> Der Agent führt diese Schritte selbst per CLI aus (netlify, sanity, gh) – siehe `CLAUDE.md`.
+
 ## 1. Sanity
 
 1. Login, dann Projekt mit Dataset `production` unter sanity.io/manage anlegen:
