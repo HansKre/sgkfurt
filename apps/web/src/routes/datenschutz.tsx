@@ -13,5 +13,5 @@ export const Route = createFileRoute('/datenschutz')({
 
 function PrivacyPage() {
   const { data: page } = useSuspenseQuery(pageQuery('datenschutz'))
-  return <LegalPage page={page} fallbackTitle="Datenschutzerklärung" />
+  return <LegalPage page={page} />
 }

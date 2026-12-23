@@ -6,13 +6,12 @@ import { Prose } from './Prose'
 
 type Props = {
   page: PAGE_QUERY_RESULT
-  fallbackTitle: string
 }
 
-export function LegalPage({ page, fallbackTitle }: Props) {
+export function LegalPage({ page }: Props) {
   return (
     <div data-testid="legal-page">
-      <PageHeader title={page?.title ?? fallbackTitle} intro={page?.intro} />
+      <PageHeader title={page?.title} intro={page?.intro} />
       <Container className="py-12">
         {page?.body ? (
           <Prose value={page.body} />

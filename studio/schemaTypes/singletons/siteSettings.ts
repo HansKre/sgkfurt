@@ -18,6 +18,7 @@ export const siteSettings = defineType({
     { name: 'contact', title: 'Kontakt', default: true },
     { name: 'home', title: 'Startseite' },
     { name: 'membership', title: 'Mitgliedschaft' },
+    { name: 'club', title: 'Verein' },
     { name: 'donation', title: 'Spenden' },
     { name: 'seo', title: 'Vorschau & Links' },
   ],
@@ -85,6 +86,13 @@ export const siteSettings = defineType({
       group: 'membership',
     }),
     defineField({
+      name: 'heroImage',
+      title: 'Startseiten-Foto',
+      type: 'imageWithAlt',
+      group: 'home',
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
       name: 'seasonStatusEnabled',
       title: 'Seestatus anzeigen',
       description:
@@ -113,6 +121,24 @@ export const siteSettings = defineType({
       hidden: isSeasonStatusOff,
     }),
     defineField({
+      name: 'siteMap',
+      title: 'Lageplan',
+      description: 'Erscheint auf der Seite „Verein & Revier“. Am besten als SVG hochladen.',
+      type: 'image',
+      group: 'club',
+      validation: (rule) => rule.required(),
+      fields: [
+        defineField({
+          name: 'alt',
+          title: 'Alternativtext',
+          description: 'Kurze Beschreibung des Plans (für Screenreader).',
+          type: 'string',
+          validation: (rule) => rule.required().max(160),
+        }),
+        defineField({ name: 'caption', title: 'Bildunterschrift', type: 'string' }),
+      ],
+    }),
+    defineField({
       name: 'bankAccountHolder',
       title: 'Kontoinhaber',
       type: 'string',
@@ -122,25 +148,19 @@ export const siteSettings = defineType({
     defineField({ name: 'bic', title: 'BIC', type: 'string', group: 'donation' }),
     defineField({ name: 'bankName', title: 'Bank', type: 'string', group: 'donation' }),
     defineField({
-      name: 'heroImage',
-      title: 'Startseiten-Foto',
-      type: 'imageWithAlt',
-      group: 'seo',
-    }),
-    defineField({
       name: 'description',
       title: 'Kurzbeschreibung des Vereins',
       type: 'text',
       rows: 3,
       group: 'seo',
-      validation: (rule) => rule.max(160),
+      validation: (rule) => rule.required().max(160),
     }),
     defineField({
       name: 'externalLinks',
       title: 'Nützliche Links (Wetter, Pegel …)',
       type: 'array',
       of: [defineArrayMember({ type: 'socialLink' })],
-      group: 'seo',
+      group: 'club',
     }),
     defineField({
       name: 'mapLinks',
@@ -148,7 +168,7 @@ export const siteSettings = defineType({
       description: 'Erscheinen unter dem Lageplan auf der Seite „Verein & Revier“.',
       type: 'array',
       of: [defineArrayMember({ type: 'socialLink' })],
-      group: 'seo',
+      group: 'club',
     }),
   ],
   preview: { prepare: () => ({ title: 'Einstellungen' }) },

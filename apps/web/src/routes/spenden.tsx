@@ -27,10 +27,7 @@ function DonationPage() {
   const { data: settings } = useSuspenseQuery(siteSettingsQuery())
   return (
     <div data-testid="donation-page">
-      <PageHeader
-        title={page?.title ?? 'Spenden'}
-        intro={page?.intro ?? 'Jede Spende hilft unserer Jugendarbeit und den Vereinsbooten.'}
-      />
+      <PageHeader title={page?.title} intro={page?.intro} />
       <Container className="space-y-10 py-12">
         {settings?.iban ? (
           <IbanCard

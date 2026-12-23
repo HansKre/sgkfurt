@@ -8,12 +8,12 @@ import { FORM_RECIPIENT_QUERY } from '~/sanity/queries'
 import { type MailMessage, handleContactSubmission } from './contactHandler'
 import { createRateLimiter } from './rateLimit'
 
-const DEFAULT_RECIPIENT = 'vorstand@sgkfurt.de'
 const isAllowed = createRateLimiter(5, 60 * 60 * 1000)
 
 async function getRecipient(): Promise<string> {
   const recipient = await sanityFetch(FORM_RECIPIENT_QUERY)
-  return recipient ?? DEFAULT_RECIPIENT
+  if (!recipient) throw new Error('Empfänger Mitgliedsantrag fehlt in den Sanity-Einstellungen')
+  return recipient
 }
 
 async function sendMail(message: MailMessage): Promise<void> {

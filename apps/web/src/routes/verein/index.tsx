@@ -48,12 +48,7 @@ function ClubPage() {
   const { data: settings } = useSuspenseQuery(siteSettingsQuery())
   return (
     <div data-testid="club-page">
-      <PageHeader
-        title={page?.title ?? 'Verein & Revier'}
-        intro={
-          page?.intro ?? 'Die Segler-Gemeinschaft Kirchentellinsfurt e. V. wurde 1969 gegründet.'
-        }
-      />
+      <PageHeader title={page?.title} intro={page?.intro} />
       <Section>
         <div className="space-y-10">
           <ClubFacts memberCount={settings?.memberCount} />
@@ -68,6 +63,7 @@ function ClubPage() {
           (tone) => (
             <SiteMapSection
               key="site-map"
+              siteMap={settings?.siteMap ?? null}
               links={settings?.externalLinks ?? null}
               mapLinks={settings?.mapLinks ?? null}
               tone={tone}

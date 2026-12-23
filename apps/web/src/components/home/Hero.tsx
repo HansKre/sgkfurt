@@ -6,7 +6,7 @@ import type { ProjectedImage } from '~/sanity/imageTypes'
 
 type Props = {
   image: ProjectedImage | null | undefined
-  description: string
+  description: string | null | undefined
 }
 
 export function Hero({ image, description }: Props) {
@@ -22,7 +22,7 @@ export function Hero({ image, description }: Props) {
           <h1 className="text-3xl hyphens-manual min-[400px]:text-4xl sm:text-5xl lg:text-6xl">
             <Wordmark />
           </h1>
-          <p className="mt-4 max-w-prose text-lg">{description}</p>
+          {description ? <p className="mt-4 max-w-prose text-lg">{description}</p> : null}
           <div className="mt-6 flex flex-wrap gap-3">
             <LinkButton to="/mitmachen">Mitmachen</LinkButton>
             <LinkButton to="/termine" variant="secondary">
@@ -40,25 +40,13 @@ type HeroImageProps = {
 }
 
 function HeroImage({ image }: HeroImageProps) {
-  if (image?.asset) {
-    return (
-      <SanityImage
-        image={image}
-        sizes="100vw"
-        priority
-        className="absolute inset-0 -z-20 h-full object-cover"
-      />
-    )
-  }
+  if (!image?.asset) return null
   return (
-    <img
-      data-testid="hero-fallback-image"
-      src="/hero.jpg"
-      alt="Jollen mit gesetzten Segeln auf der Wiese am Baggersee vor dem Absegeln"
-      width={1024}
-      height={768}
-      fetchPriority="high"
-      className="absolute inset-0 -z-20 h-full w-full object-cover"
+    <SanityImage
+      image={image}
+      sizes="100vw"
+      priority
+      className="absolute inset-0 -z-20 h-full object-cover"
     />
   )
 }

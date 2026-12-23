@@ -41,7 +41,18 @@ export const page = defineType({
     }),
     // Interne Kennung (vom Studio gesetzt): verbindet das Dokument mit seiner Route.
     defineField({ name: 'key', type: 'string', hidden: true, readOnly: true }),
-    defineField({ name: 'intro', title: 'Einleitung', type: 'text', rows: 3 }),
+    defineField({
+      name: 'intro',
+      title: 'Einleitung',
+      type: 'text',
+      rows: 3,
+      validation: (rule) =>
+        rule.custom((intro: string | undefined, { document }) =>
+          intro || (typeof document?.key === 'string' && LEGAL_KEYS.has(document.key))
+            ? true
+            : 'Bitte eine Einleitung eingeben.',
+        ),
+    }),
     defineField({
       name: 'heroImage',
       title: 'Titelbild',
