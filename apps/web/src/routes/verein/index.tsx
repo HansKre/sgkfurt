@@ -8,7 +8,7 @@ import { SiteMapSection } from '~/components/club/SiteMapSection'
 import { CmsPageBody } from '~/components/content/CmsPageBody'
 import { CmsSections } from '~/components/content/CmsSections'
 import { PageHeader } from '~/components/ui/PageHeader'
-import { Section } from '~/components/ui/Section'
+import { Section, alternatingTone, type SectionTone } from '~/components/ui/Section'
 import { pageHead } from '~/lib/head'
 import {
   boardMembersQuery,
@@ -61,13 +61,41 @@ function ClubPage() {
         </div>
       </Section>
       <CmsSections page={page} />
-      <BoardSection members={members} />
-      <SiteMapSection
-        links={settings?.externalLinks ?? null}
-        mapLinks={settings?.mapLinks ?? null}
+      <ClubSections
+        firstIndex={1 + (page?.sections?.length ?? 0)}
+        sections={[
+          (tone) => <BoardSection key="board" members={members} tone={tone} />,
+          (tone) => (
+            <SiteMapSection
+              key="site-map"
+              links={settings?.externalLinks ?? null}
+              mapLinks={settings?.mapLinks ?? null}
+              tone={tone}
+            />
+          ),
+          boats.length > 0
+            ? (tone) => <BoatsSection key="boats" boats={boats} tone={tone} />
+            : null,
+          manuals.length > 0
+            ? (tone) => <ManualsSection key="manuals" manuals={manuals} tone={tone} />
+            : null,
+        ]}
       />
-      <BoatsSection boats={boats} />
-      <ManualsSection manuals={manuals} />
     </div>
   )
+}
+
+type RenderSection = (tone: SectionTone) => React.ReactNode
+
+type ClubSectionsProps = {
+  /** Position des ersten Abschnitts auf der Seite (Einleitung = 0, dann CMS-Abschnitte). */
+  firstIndex: number
+  sections: (RenderSection | null)[]
+}
+
+/** Feste Vereins-Abschnitte; leere werden übersprungen, damit die Hinterlegung sauber abwechselt. */
+function ClubSections({ firstIndex, sections }: ClubSectionsProps) {
+  return sections
+    .filter((render): render is RenderSection => render !== null)
+    .map((render, index) => render(alternatingTone(firstIndex + index)))
 }

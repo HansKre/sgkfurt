@@ -2,12 +2,17 @@ import type { ReactNode } from 'react'
 import { cn } from '~/lib/cn'
 import { Container } from './Container'
 
+export type SectionTone = 'plain' | 'white' | 'navy'
+
+/** Abwechselnde Hinterlegung: gerade Positionen schlicht, ungerade weiß. */
+export const alternatingTone = (index: number): SectionTone => (index % 2 === 0 ? 'plain' : 'white')
+
 type Props = {
   title?: string
   titleId?: string
   action?: ReactNode
   children: ReactNode
-  tone?: 'plain' | 'white' | 'navy'
+  tone?: SectionTone
   className?: string
 }
 

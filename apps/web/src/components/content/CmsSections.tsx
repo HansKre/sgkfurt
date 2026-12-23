@@ -1,5 +1,5 @@
 import { SanityImage } from '~/components/media/SanityImage'
-import { Section } from '~/components/ui/Section'
+import { Section, alternatingTone, type SectionTone } from '~/components/ui/Section'
 import type { PAGE_QUERY_RESULT } from '~/sanity/sanity.types'
 import { Prose } from './Prose'
 
@@ -9,18 +9,14 @@ type Props = {
   page: PAGE_QUERY_RESULT
 }
 
-/** Im Studio gepflegte Abschnitte einer Seite, abwechselnd hinterlegt. */
+/** Im Studio gepflegte Abschnitte einer Seite, abwechselnd hinterlegt (beginnend mit weiß). */
 export function CmsSections({ page }: Props) {
   const sections = page?.sections ?? []
   if (sections.length === 0) return null
   return (
     <div data-testid="cms-sections">
       {sections.map((section, index) => (
-        <CmsSection
-          key={section._key}
-          section={section}
-          tone={index % 2 === 0 ? 'white' : 'plain'}
-        />
+        <CmsSection key={section._key} section={section} tone={alternatingTone(index + 1)} />
       ))}
     </div>
   )
@@ -28,7 +24,7 @@ export function CmsSections({ page }: Props) {
 
 type SectionProps = {
   section: PageSection
-  tone: 'white' | 'plain'
+  tone: SectionTone
 }
 
 function CmsSection({ section, tone }: SectionProps) {

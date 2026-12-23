@@ -1,15 +1,18 @@
 import { Sailboat, Users } from 'lucide-react'
+import { cn } from '~/lib/cn'
 import type { BOATS_QUERY_RESULT } from '~/sanity/sanity.types'
 
 type Props = {
   boats: BOATS_QUERY_RESULT
+  /** Karten heben sich auf weißem Abschnitt grau ab, sonst weiß. */
+  onWhite: boolean
 }
 
-export function BoatList({ boats }: Props) {
+export function BoatList({ boats, onWhite }: Props) {
   return (
     <ul data-testid="boat-list" className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {boats.map((boat) => (
-        <BoatItem key={boat._id} boat={boat} />
+        <BoatItem key={boat._id} boat={boat} onWhite={onWhite} />
       ))}
     </ul>
   )
@@ -17,13 +20,17 @@ export function BoatList({ boats }: Props) {
 
 type ItemProps = {
   boat: BOATS_QUERY_RESULT[number]
+  onWhite: boolean
 }
 
-function BoatItem({ boat }: ItemProps) {
+function BoatItem({ boat, onWhite }: ItemProps) {
   return (
     <li
       data-testid="boat-item"
-      className="flex items-start gap-3 rounded-image bg-white p-5 ring-1 ring-kiesgrau-dunkel/60"
+      className={cn(
+        'flex items-start gap-3 rounded-image p-5 ring-1 ring-kiesgrau-dunkel/60',
+        onWhite ? 'bg-kiesgrau/50' : 'bg-white',
+      )}
     >
       <Sailboat aria-hidden className="mt-1 size-6 shrink-0 text-wassertiefe" />
       <div className="min-w-0">
@@ -37,7 +44,7 @@ function BoatItem({ boat }: ItemProps) {
           ) : null}
         </h3>
         {boat.nickname ? <p className="text-sm text-tinte-leise">„{boat.nickname}“</p> : null}
-        <BoatFacts crew={boat.crew} suitableFor={boat.suitableFor} />
+        <BoatFacts crew={boat.crew} suitableFor={boat.suitableFor} onWhite={onWhite} />
         {boat.description ? <p className="mt-2 text-pretty">{boat.description}</p> : null}
       </div>
     </li>
@@ -47,14 +54,20 @@ function BoatItem({ boat }: ItemProps) {
 type FactsProps = {
   crew: string | null
   suitableFor: string | null
+  onWhite: boolean
 }
 
-function BoatFacts({ crew, suitableFor }: FactsProps) {
+function BoatFacts({ crew, suitableFor, onWhite }: FactsProps) {
   if (!crew && !suitableFor) return null
   return (
     <ul data-testid="boat-facts" className="mt-2 flex flex-wrap gap-2 text-sm">
       {crew ? (
-        <li className="inline-flex items-center gap-1 rounded-full bg-kiesgrau px-2.5 py-0.5 font-semibold text-seegrund">
+        <li
+          className={cn(
+            'inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-semibold text-seegrund',
+            onWhite ? 'bg-white' : 'bg-kiesgrau',
+          )}
+        >
           <Users aria-hidden className="size-3.5" /> {crew}
         </li>
       ) : null}
