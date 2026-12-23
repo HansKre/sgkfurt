@@ -53,6 +53,7 @@ Einladung durch einen Admin.
 | Galerien          | `/galerie`                                                               |
 | Verein → Vorstand | `/verein/vorstand`                                                       |
 | Verein → Boote    | `/verein`                                                                |
+| Downloads         | `/anleitungen` (Bereich Anleitungen), `/jugend` (Bereich Jugend)         |
 | Seiten            | Verein, Jugend, Ferienprogramm, Spenden, Impressum, Datenschutz          |
 | Einstellungen     | Kontaktdaten, Beiträge, Bankverbindung, Formular-Empfänger, Vorschaubild |
 
@@ -62,7 +63,12 @@ So geht's:
 2. Spätestens nach **5 Minuten** ist die Änderung auf der Website sichtbar.
 3. Bilder immer mit **Alternativtext** versehen – wichtig für blinde Menschen und für die
    Google-Bildersuche.
-4. Viele Inhalte haben ein Feld **SEO** (Kurzbeschreibung, Vorschaubild). Das bestimmt,
+4. **PDFs** (Aufbauanleitungen, Flyer …) sind eigene Einträge unter **Downloads**. Datei
+   austauschen: Eintrag öffnen, neue Datei hochladen, „Publish". Neue Anleitung: neuen Eintrag
+   mit Bereich „Anleitungen" anlegen – sie erscheint automatisch auf der Seite.
+5. Im Text einer Neuigkeit oder Seite lässt sich ein Download über die Schaltfläche
+   **„Download"** (neben „Link") verlinken. Der Link zeigt immer auf die aktuelle Datei.
+6. Viele Inhalte haben ein Feld **SEO** (Kurzbeschreibung, Vorschaubild). Das bestimmt,
    wie die Seite bei Google und beim Teilen (z. B. in WhatsApp) aussieht.
 
 Für Inhaltsänderungen ist **kein Entwickler und kein neues Release** nötig.
@@ -142,6 +148,8 @@ Welche Weiterleitungen es gibt:
 | `/ferienprogramm.html`                                                       | `/jugend#ferienprogramm`                         |
 | `/anleitungen.html`, `/spenden.html`, `/impressum.html`, `/datenschutz.html` | gleicher Name ohne `.html`                       |
 | `/bilder.html`                                                               | `/galerie`                                       |
+| `/schnuppersegeln.pdf`                                                       | `/jugend`                                        |
+| `/Aufbauanleitung_Laser_V2.pdf`, `/Aufbauanleitung_TigerEnte.pdf`            | `/anleitungen`                                   |
 | alte Fotoordner, z. B. `/Bilder_06_04_2025/…`                                | passende Galerie, z. B. `/galerie/ansegeln-2025` |
 | alle übrigen alten Fotoordner `/Bilder_*`                                    | `/galerie`                                       |
 | `https://sgkfurt.de/…`                                                       | `https://www.sgkfurt.de/…`                       |
