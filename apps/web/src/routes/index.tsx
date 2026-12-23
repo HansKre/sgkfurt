@@ -36,7 +36,7 @@ function HomePage() {
   return (
     <div data-testid="home-page">
       <Hero image={settings?.heroImage} description={settings?.description ?? SITE_DESCRIPTION} />
-      <LakeStatusBar nextEvent={events[0]} now={new Date()} />
+      <LakeStatusBar nextEvent={events[0]} now={new Date()} season={settings} />
       <Section
         title="Neuigkeiten"
         titleId="neuigkeiten"

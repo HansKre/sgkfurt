@@ -1,4 +1,4 @@
-import { ExternalLink } from 'lucide-react'
+import { ExternalLink, type LucideIcon } from 'lucide-react'
 
 type LinkItem = {
   _key: string
@@ -8,9 +8,10 @@ type LinkItem = {
 
 type Props = {
   links: LinkItem[]
+  icon?: LucideIcon
 }
 
-export function LinkList({ links }: Props) {
+export function LinkList({ links, icon: Icon = ExternalLink }: Props) {
   return (
     <ul data-testid="link-list" className="space-y-2">
       {links.map((link) => (
@@ -22,7 +23,7 @@ export function LinkList({ links }: Props) {
             className="flex min-h-6 items-start justify-between gap-3 font-semibold text-signal-dunkel underline decoration-signal/50 underline-offset-4 hover:decoration-signal"
           >
             <span className="text-pretty">{link.label}</span>
-            <ExternalLink aria-hidden className="mt-1 size-4 shrink-0" />
+            <Icon aria-hidden className="mt-1 size-4 shrink-0" />
             <span className="sr-only">(öffnet neues Fenster)</span>
           </a>
         </li>

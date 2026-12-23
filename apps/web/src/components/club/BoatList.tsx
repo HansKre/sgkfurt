@@ -23,7 +23,7 @@ function BoatItem({ boat }: ItemProps) {
   return (
     <li
       data-testid="boat-item"
-      className="flex items-start gap-3 rounded-image bg-kiesgrau/50 p-5 ring-1 ring-kiesgrau-dunkel/60"
+      className="flex items-start gap-3 rounded-image bg-white p-5 ring-1 ring-kiesgrau-dunkel/60"
     >
       <Sailboat aria-hidden className="mt-1 size-6 shrink-0 text-wassertiefe" />
       <div className="min-w-0">
@@ -54,12 +54,12 @@ function BoatFacts({ crew, suitableFor }: FactsProps) {
   return (
     <ul data-testid="boat-facts" className="mt-2 flex flex-wrap gap-2 text-sm">
       {crew ? (
-        <li className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-0.5 font-semibold text-seegrund">
+        <li className="inline-flex items-center gap-1 rounded-full bg-kiesgrau px-2.5 py-0.5 font-semibold text-seegrund">
           <Users aria-hidden className="size-3.5" /> {crew}
         </li>
       ) : null}
       {suitableFor ? (
-        <li className="rounded-full bg-wimpel px-2.5 py-0.5 font-semibold text-seegrund">
+        <li className="rounded-full bg-wassertiefe px-2.5 py-0.5 font-semibold text-white">
           {suitableFor}
         </li>
       ) : null}

@@ -68,6 +68,19 @@ const settings: NonNullable<SITE_SETTINGS_QUERY_RESULT> = {
       url: 'https://www.hvz.baden-wuerttemberg.de',
     },
   ],
+  mapLinks: [
+    { _key: 'm1', label: 'Fischerparkplatz', url: 'https://maps.app.goo.gl/jFhSvuXQpSpGhVR68' },
+    {
+      _key: 'm2',
+      label: 'Offizieller Parkplatz',
+      url: 'https://maps.app.goo.gl/a8ugFMN6dACFqeLYA',
+    },
+    { _key: 'm3', label: 'SGK-Gelände', url: 'https://maps.app.goo.gl/9mnR8akXDiGDyvt9A' },
+  ],
+  memberCount: 125,
+  seasonStatusEnabled: true,
+  seasonStatusTitle: null,
+  seasonStatusText: null,
 }
 
 const events: ALL_EVENTS_QUERY_RESULT = [

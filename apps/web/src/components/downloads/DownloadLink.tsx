@@ -17,7 +17,7 @@ export function DownloadLink({ download }: Props) {
         href={`${download.url}?dl=`}
         data-umami-event="download"
         data-umami-event-file={download.title}
-        className="group flex items-start gap-4 rounded-image bg-white p-4 shadow-sm hover:bg-kiesgrau/40"
+        className="group flex items-start gap-4 rounded-image bg-white p-4 shadow-sm ring-1 ring-kiesgrau-dunkel/60 hover:bg-kiesgrau/40"
       >
         <FileDown aria-hidden className="mt-1 size-7 shrink-0 text-signal-dunkel" />
         <span>
