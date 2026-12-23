@@ -67,6 +67,16 @@ So geht's:
 
 Für Inhaltsänderungen ist **kein Entwickler und kein neues Release** nötig.
 
+### Andere einladen
+
+- [sanity.io/manage](https://www.sanity.io/manage) → Projekt auswählen → **Members** →
+  **Invite members**: E-Mail eingeben und Rolle wählen.
+  - **Editor** für den Vorstand: Inhalte bearbeiten und veröffentlichen.
+  - **Administrator** nur für 1–2 Personen: Mitglieder, API und Einstellungen verwalten.
+- Alternativ über die CLI: `pnpm --filter studio exec sanity users invite <email> --role editor`
+- Die eingeladene Person nimmt die Einladung per Mail an und meldet sich dann unter
+  **https://sgkfurt.sanity.studio** an.
+
 ## Bei Google gefunden werden (SEO)
 
 > **SEO** (Suchmaschinenoptimierung) heißt: kostenlos gut bei Google gefunden werden.
