@@ -10,7 +10,7 @@ Website (`apps/web`, TanStack Start) läuft auf **Netlify**, Inhalte kommen aus 
    pnpm dlx sanity login
    ```
 2. `studio/.env` aus `studio/.env.example` anlegen (`SANITY_STUDIO_PROJECT_ID`, `SANITY_STUDIO_DATASET=production`).
-3. Studio veröffentlichen (Hostname `sgk` → `https://sgk.sanity.studio`):
+3. Studio veröffentlichen (Hostname `sgkfurt` → `https://sgkfurt.sanity.studio`, `appId` steht in `studio/sanity.cli.ts`):
    ```sh
    pnpm --filter studio exec sanity deploy
    ```

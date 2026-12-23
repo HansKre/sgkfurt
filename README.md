@@ -42,7 +42,7 @@ musste. Die neue Seite trennt zwei Dinge:
 
 ## Inhalte pflegen (Sanity Studio)
 
-Das Studio ist unter **https://sgk.sanity.studio** erreichbar. Zugang erhält man über eine
+Das Studio ist unter **https://sgkfurt.sanity.studio** erreichbar. Zugang erhält man über eine
 Einladung durch einen Admin.
 
 | Bereich im Studio | Erscheint auf der Website                                                |
