@@ -1,3 +1,4 @@
+import { DownloadIcon } from '@sanity/icons/Download'
 import { defineArrayMember, defineType } from 'sanity'
 
 export const richText = defineType({
@@ -36,6 +37,22 @@ export const richText = defineType({
                   rule
                     .required()
                     .uri({ scheme: ['http', 'https', 'mailto', 'tel'], allowRelative: true }),
+              },
+            ],
+          },
+          {
+            name: 'downloadLink',
+            title: 'Download',
+            type: 'object',
+            icon: DownloadIcon,
+            description: 'Verlinkt immer die aktuelle Datei des gewählten Downloads.',
+            fields: [
+              {
+                name: 'download',
+                title: 'Download',
+                type: 'reference',
+                to: [{ type: 'download' }],
+                validation: (rule) => rule.required(),
               },
             ],
           },

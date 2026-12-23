@@ -35,6 +35,26 @@ function ProseFigure({ value }: FigureProps) {
 
 const isExternal = (href: string) => /^https?:\/\//.test(href)
 
+type ProseLinkProps = {
+  children: React.ReactNode
+  value?: { href?: string | null }
+}
+
+function ProseLink({ children, value }: ProseLinkProps) {
+  if (!value?.href) return <>{children}</>
+  const { href } = value
+  return (
+    <a
+      data-testid="prose-link"
+      href={href}
+      className="font-semibold text-signal-dunkel underline decoration-signal/50 underline-offset-4 hover:decoration-signal"
+      {...(isExternal(href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+    >
+      {children}
+    </a>
+  )
+}
+
 const components: PortableTextComponents = {
   types: {
     imageWithAlt: ProseFigure,
@@ -56,17 +76,7 @@ const components: PortableTextComponents = {
   marks: {
     strong: ({ children }) => <strong className="font-bold">{children}</strong>,
     em: ({ children }) => <em>{children}</em>,
-    link: ({ children, value }: { children: React.ReactNode; value?: { href?: string } }) => {
-      const href = value?.href ?? '#'
-      return (
-        <a
-          href={href}
-          className="font-semibold text-signal-dunkel underline decoration-signal/50 underline-offset-4 hover:decoration-signal"
-          {...(isExternal(href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-        >
-          {children}
-        </a>
-      )
-    },
+    link: ProseLink,
+    downloadLink: ProseLink,
   },
 }

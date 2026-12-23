@@ -2,7 +2,8 @@ import type { PortableTextBlock } from '@portabletext/react'
 import type { ProjectedImage } from '~/sanity/imageTypes'
 
 type Span = { _key: string; _type: 'span'; text?: string; marks?: string[] }
-type LinkDef = { _key: string; _type: 'link'; href: string }
+/** `downloadLink` verweist auf ein Download-Dokument; GROQ löst es zur aktuellen Datei-URL auf. */
+type LinkDef = { _key: string; _type: 'link' | 'downloadLink'; href?: string | null }
 
 export type RichTextInput = (
   | {

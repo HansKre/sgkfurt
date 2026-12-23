@@ -12,7 +12,15 @@ const imageFields = /* groq */ `
 const richTextFields = /* groq */ `
   _key,
   _type,
-  _type == "block" => {children, style, listItem, level, markDefs},
+  _type == "block" => {
+    children, style, listItem, level,
+    markDefs[]{
+      _key,
+      _type,
+      _type == "link" => {href},
+      _type == "downloadLink" => {"href": download->file.asset->url}
+    }
+  },
   _type == "imageWithAlt" => {${imageFields}, caption}
 `
 
@@ -171,10 +179,6 @@ export const DOWNLOADS_QUERY = defineQuery(`
     "size": file.asset->size,
     "extension": file.asset->extension
   }
-`)
-
-export const DOWNLOAD_URL_QUERY = defineQuery(`
-  *[_type == "download" && _id == $id][0].file.asset->url
 `)
 
 export const PAGE_QUERY = defineQuery(`

@@ -4,7 +4,6 @@ import {
   BOARD_MEMBERS_QUERY,
   BOATS_QUERY,
   DOWNLOADS_QUERY,
-  DOWNLOAD_URL_QUERY,
   FORM_RECIPIENT_QUERY,
   GALLERY_DETAIL_QUERY,
   GALLERY_LIST_QUERY,
@@ -360,7 +359,6 @@ const fixtures: FixtureMap = {
       photo: null,
     })),
   [DOWNLOADS_QUERY]: () => [],
-  [DOWNLOAD_URL_QUERY]: () => null,
   [PAGE_QUERY]: (params) => pages[str(params, 'key') ?? ''] ?? null,
   [SITEMAP_QUERY]: () => ({
     news: news.map((item) => ({ slug: item.slug, _updatedAt: item.publishedAt })),

@@ -71,6 +71,25 @@
   status = 301
   force = true
 
+# PDFs der alten Seite → Seite, die den Download listet (Dateien pflegt der Vorstand in Sanity)
+[[redirects]]
+  from = "/schnuppersegeln.pdf"
+  to = "/jugend"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/Aufbauanleitung_Laser_V2.pdf"
+  to = "/anleitungen"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/Aufbauanleitung_TigerEnte.pdf"
+  to = "/anleitungen"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/spenden.html"
   to = "/spenden"

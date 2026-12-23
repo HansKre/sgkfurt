@@ -10,15 +10,12 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as Aufbauanleitung_Laser_V2DotpdfRouteImport } from './routes/Aufbauanleitung_Laser_V2[.]pdf'
-import { Route as Aufbauanleitung_TigerEnteDotpdfRouteImport } from './routes/Aufbauanleitung_TigerEnte[.]pdf'
 import { Route as AnleitungenRouteImport } from './routes/anleitungen'
 import { Route as DatenschutzRouteImport } from './routes/datenschutz'
 import { Route as ImpressumRouteImport } from './routes/impressum'
 import { Route as JugendRouteImport } from './routes/jugend'
 import { Route as MitmachenRouteImport } from './routes/mitmachen'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
-import { Route as SchnuppersegelnDotpdfRouteImport } from './routes/schnuppersegeln[.]pdf'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SpendenRouteImport } from './routes/spenden'
 import { Route as StyleguideRouteImport } from './routes/styleguide'
@@ -38,18 +35,6 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const Aufbauanleitung_Laser_V2DotpdfRoute =
-  Aufbauanleitung_Laser_V2DotpdfRouteImport.update({
-    id: '/Aufbauanleitung_Laser_V2.pdf',
-    path: '/Aufbauanleitung_Laser_V2.pdf',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const Aufbauanleitung_TigerEnteDotpdfRoute =
-  Aufbauanleitung_TigerEnteDotpdfRouteImport.update({
-    id: '/Aufbauanleitung_TigerEnte.pdf',
-    path: '/Aufbauanleitung_TigerEnte.pdf',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 const AnleitungenRoute = AnleitungenRouteImport.update({
   id: '/anleitungen',
   path: '/anleitungen',
@@ -78,11 +63,6 @@ const MitmachenRoute = MitmachenRouteImport.update({
 const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
   id: '/robots.txt',
   path: '/robots.txt',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SchnuppersegelnDotpdfRoute = SchnuppersegelnDotpdfRouteImport.update({
-  id: '/schnuppersegeln.pdf',
-  path: '/schnuppersegeln.pdf',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -153,15 +133,12 @@ const VereinVorstandRoute = VereinVorstandRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/Aufbauanleitung_Laser_V2.pdf': typeof Aufbauanleitung_Laser_V2DotpdfRoute
-  '/Aufbauanleitung_TigerEnte.pdf': typeof Aufbauanleitung_TigerEnteDotpdfRoute
   '/anleitungen': typeof AnleitungenRoute
   '/datenschutz': typeof DatenschutzRoute
   '/impressum': typeof ImpressumRoute
   '/jugend': typeof JugendRoute
   '/mitmachen': typeof MitmachenRoute
   '/robots.txt': typeof RobotsDottxtRoute
-  '/schnuppersegeln.pdf': typeof SchnuppersegelnDotpdfRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/spenden': typeof SpendenRoute
   '/styleguide': typeof StyleguideRoute
@@ -178,15 +155,12 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/Aufbauanleitung_Laser_V2.pdf': typeof Aufbauanleitung_Laser_V2DotpdfRoute
-  '/Aufbauanleitung_TigerEnte.pdf': typeof Aufbauanleitung_TigerEnteDotpdfRoute
   '/anleitungen': typeof AnleitungenRoute
   '/datenschutz': typeof DatenschutzRoute
   '/impressum': typeof ImpressumRoute
   '/jugend': typeof JugendRoute
   '/mitmachen': typeof MitmachenRoute
   '/robots.txt': typeof RobotsDottxtRoute
-  '/schnuppersegeln.pdf': typeof SchnuppersegelnDotpdfRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/spenden': typeof SpendenRoute
   '/styleguide': typeof StyleguideRoute
@@ -204,15 +178,12 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/Aufbauanleitung_Laser_V2.pdf': typeof Aufbauanleitung_Laser_V2DotpdfRoute
-  '/Aufbauanleitung_TigerEnte.pdf': typeof Aufbauanleitung_TigerEnteDotpdfRoute
   '/anleitungen': typeof AnleitungenRoute
   '/datenschutz': typeof DatenschutzRoute
   '/impressum': typeof ImpressumRoute
   '/jugend': typeof JugendRoute
   '/mitmachen': typeof MitmachenRoute
   '/robots.txt': typeof RobotsDottxtRoute
-  '/schnuppersegeln.pdf': typeof SchnuppersegelnDotpdfRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/spenden': typeof SpendenRoute
   '/styleguide': typeof StyleguideRoute
@@ -231,15 +202,12 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/Aufbauanleitung_Laser_V2.pdf'
-    | '/Aufbauanleitung_TigerEnte.pdf'
     | '/anleitungen'
     | '/datenschutz'
     | '/impressum'
     | '/jugend'
     | '/mitmachen'
     | '/robots.txt'
-    | '/schnuppersegeln.pdf'
     | '/sitemap.xml'
     | '/spenden'
     | '/styleguide'
@@ -256,15 +224,12 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/Aufbauanleitung_Laser_V2.pdf'
-    | '/Aufbauanleitung_TigerEnte.pdf'
     | '/anleitungen'
     | '/datenschutz'
     | '/impressum'
     | '/jugend'
     | '/mitmachen'
     | '/robots.txt'
-    | '/schnuppersegeln.pdf'
     | '/sitemap.xml'
     | '/spenden'
     | '/styleguide'
@@ -281,15 +246,12 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
-    | '/Aufbauanleitung_Laser_V2.pdf'
-    | '/Aufbauanleitung_TigerEnte.pdf'
     | '/anleitungen'
     | '/datenschutz'
     | '/impressum'
     | '/jugend'
     | '/mitmachen'
     | '/robots.txt'
-    | '/schnuppersegeln.pdf'
     | '/sitemap.xml'
     | '/spenden'
     | '/styleguide'
@@ -307,15 +269,12 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  Aufbauanleitung_Laser_V2DotpdfRoute: typeof Aufbauanleitung_Laser_V2DotpdfRoute
-  Aufbauanleitung_TigerEnteDotpdfRoute: typeof Aufbauanleitung_TigerEnteDotpdfRoute
   AnleitungenRoute: typeof AnleitungenRoute
   DatenschutzRoute: typeof DatenschutzRoute
   ImpressumRoute: typeof ImpressumRoute
   JugendRoute: typeof JugendRoute
   MitmachenRoute: typeof MitmachenRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
-  SchnuppersegelnDotpdfRoute: typeof SchnuppersegelnDotpdfRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SpendenRoute: typeof SpendenRoute
   StyleguideRoute: typeof StyleguideRoute
@@ -338,20 +297,6 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/Aufbauanleitung_Laser_V2.pdf': {
-      id: '/Aufbauanleitung_Laser_V2.pdf'
-      path: '/Aufbauanleitung_Laser_V2.pdf'
-      fullPath: '/Aufbauanleitung_Laser_V2.pdf'
-      preLoaderRoute: typeof Aufbauanleitung_Laser_V2DotpdfRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/Aufbauanleitung_TigerEnte.pdf': {
-      id: '/Aufbauanleitung_TigerEnte.pdf'
-      path: '/Aufbauanleitung_TigerEnte.pdf'
-      fullPath: '/Aufbauanleitung_TigerEnte.pdf'
-      preLoaderRoute: typeof Aufbauanleitung_TigerEnteDotpdfRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/anleitungen': {
@@ -394,13 +339,6 @@ declare module '@tanstack/react-router' {
       path: '/robots.txt'
       fullPath: '/robots.txt'
       preLoaderRoute: typeof RobotsDottxtRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/schnuppersegeln.pdf': {
-      id: '/schnuppersegeln.pdf'
-      path: '/schnuppersegeln.pdf'
-      fullPath: '/schnuppersegeln.pdf'
-      preLoaderRoute: typeof SchnuppersegelnDotpdfRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap.xml': {
@@ -499,15 +437,12 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  Aufbauanleitung_Laser_V2DotpdfRoute: Aufbauanleitung_Laser_V2DotpdfRoute,
-  Aufbauanleitung_TigerEnteDotpdfRoute: Aufbauanleitung_TigerEnteDotpdfRoute,
   AnleitungenRoute: AnleitungenRoute,
   DatenschutzRoute: DatenschutzRoute,
   ImpressumRoute: ImpressumRoute,
   JugendRoute: JugendRoute,
   MitmachenRoute: MitmachenRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
-  SchnuppersegelnDotpdfRoute: SchnuppersegelnDotpdfRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SpendenRoute: SpendenRoute,
   StyleguideRoute: StyleguideRoute,
