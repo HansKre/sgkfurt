@@ -101,20 +101,35 @@ function NextEvent({ event }: NextEventProps) {
     <p data-testid="next-event" className="flex items-start gap-3">
       <CalendarDays aria-hidden className="mt-0.5 size-6 shrink-0 text-wimpel" />
       {event ? (
-        <span>
+        <span className="-ml-1 overflow-x-clip pl-1">
           <strong className="text-wimpel">Nächster Termin:</strong> {event.title},{' '}
-          {formatShortDate(event.start)}
-          {event.allDay ? '' : `, ${formatTime(event.start)}\u00a0Uhr`}{' '}
           <span className="whitespace-nowrap">
-            ·{' '}
-            <Link to="/termine" className="text-signal underline underline-offset-4">
-              Alle Termine
-            </Link>
-          </span>
+            {formatShortDate(event.start)}
+            {event.allDay ? '' : `, ${formatTime(event.start)}\u00a0Uhr`}
+            <span aria-hidden className="inline-block w-[0.9em]" />
+          </span>{' '}
+          <AllEventsLink />
         </span>
       ) : (
         <span>Aktuell sind keine Termine eingetragen.</span>
       )}
     </p>
+  )
+}
+
+/**
+ * Trenner „·“ sitzt links außerhalb des Links (Platz schafft der Abstandhalter nach der Uhrzeit). Bricht der Link in eine eigene Zeile um,
+ * liegt der Trenner vor dem Zeilenanfang und wird vom `overflow-x-clip` des Elternelements abgeschnitten.
+ */
+function AllEventsLink() {
+  return (
+    <span
+      data-testid="all-events-link"
+      className="relative inline-block whitespace-nowrap before:absolute before:right-full before:pr-[0.45em] before:content-['·']"
+    >
+      <Link to="/termine" className="text-signal underline underline-offset-4">
+        Alle Termine
+      </Link>
+    </span>
   )
 }

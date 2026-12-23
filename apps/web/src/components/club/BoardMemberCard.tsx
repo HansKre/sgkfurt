@@ -8,7 +8,10 @@ type Props = {
 
 export function BoardMemberCard({ member }: Props) {
   return (
-    <li data-testid="board-member-card" className="flex gap-4 rounded-image bg-white p-5 shadow-sm">
+    <li
+      data-testid="board-member-card"
+      className="flex gap-4 rounded-image bg-white p-5 shadow-sm ring-1 ring-kiesgrau-dunkel/60"
+    >
       <BoardMemberPhoto member={member} />
       <div className="min-w-0">
         <p className="text-sm text-tinte-leise">{member.role}</p>

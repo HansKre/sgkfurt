@@ -88,7 +88,7 @@ export const siteSettings = defineType({
       name: 'seasonStatusEnabled',
       title: 'Seestatus anzeigen',
       description:
-        'Blendet den Hinweis „Saison läuft“ bzw. „Winterruhe“ unter dem Startseiten-Foto ein oder aus.',
+        'Hinweisleiste unter dem Startseiten-Foto. Bleiben Überschrift und Text leer, wechselt sie automatisch nach Datum: vom 1. März bis 31. Oktober „Saison läuft. Segeln erlaubt bis 31. Oktober …“, vom 1. November bis Ende Februar „Winterruhe. Der See ist aus Naturschutzgründen gesperrt – Saisonstart am 1. März …“ (Jahr jeweils automatisch).',
       type: 'boolean',
       initialValue: true,
       group: 'home',
@@ -97,7 +97,7 @@ export const siteSettings = defineType({
       name: 'seasonStatusTitle',
       title: 'Seestatus: eigene Überschrift',
       description:
-        'Optional, z. B. „Winterruhe.“ Leer lassen für den automatischen Text (Saison 1.3.–31.10. mit aktuellem Datum).',
+        'Optional, z. B. „Eisfläche gesperrt.“ Wird fett vor dem Text angezeigt. Leer lassen = automatischer Wechsel Saison/Winterruhe nach Datum.',
       type: 'string',
       group: 'home',
       hidden: isSeasonStatusOff,
@@ -106,7 +106,7 @@ export const siteSettings = defineType({
       name: 'seasonStatusText',
       title: 'Seestatus: eigener Text',
       description:
-        'Optional. Ist Überschrift oder Text gesetzt, ersetzt das den automatischen Hinweis vollständig.',
+        'Optional. Sobald Überschrift oder Text ausgefüllt ist, wird nur dieser Inhalt angezeigt und der automatische Wechsel nach Datum ist abgeschaltet. Zum Zurückkehren zur Automatik beide Felder leeren.',
       type: 'text',
       rows: 2,
       group: 'home',
