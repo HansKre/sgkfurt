@@ -13,9 +13,9 @@ export function SiteHeader() {
       <Container className="flex h-18 items-center justify-between gap-3 sm:gap-6">
         <Link to="/" aria-label="Startseite" className="flex min-w-0 items-center gap-2 sm:gap-3">
           <img
-            src="/logo.png"
+            src="/logo.svg"
             alt=""
-            width={201}
+            width={200}
             height={80}
             className="h-7 w-auto shrink-0 sm:h-10"
           />
