@@ -26,19 +26,18 @@ musste. Die neue Seite trennt zwei Dinge:
 
 ## Was die Website bietet
 
-| Seite                         | Inhalt                                               |
-| ----------------------------- | ---------------------------------------------------- |
-| Startseite `/`                | Begrüßung, nächste Termine, aktuelle Neuigkeiten     |
-| `/neuigkeiten`                | Berichte und Neuigkeiten aus dem Verein              |
-| `/termine`                    | Alle Termine, auch als Kalender-Abo (`/termine.ics`) |
-| `/regatten`                   | Regatten mit Ergebnissen                             |
-| `/galerie`                    | Fotogalerien                                         |
-| `/verein`, `/verein/vorstand` | Über den Verein, Vereinsboote, Vorstand              |
-| `/jugend`                     | Kindersegeln und Ferienprogramm                      |
-| `/mitmachen`                  | Mitgliedschaft, Beiträge, Kontaktformular            |
-| `/anleitungen`                | Downloads (PDFs)                                     |
-| `/spenden`                    | Spendeninformationen und Bankverbindung              |
-| `/impressum`, `/datenschutz`  | Rechtliches                                          |
+| Seite                        | Inhalt                                                |
+| ---------------------------- | ----------------------------------------------------- |
+| Startseite `/`               | Begrüßung, nächste Termine, aktuelle Neuigkeiten      |
+| `/neuigkeiten`               | Berichte und Neuigkeiten aus dem Verein               |
+| `/termine`                   | Alle Termine, auch als Kalender-Abo (`/termine.ics`)  |
+| `/regatten`                  | Regatten mit Ergebnissen                              |
+| `/galerie`                   | Fotogalerien                                          |
+| `/verein`                    | Verein, Vereinsboote, Vorstand, Lageplan, Anleitungen |
+| `/jugend`                    | Kindersegeln und Ferienprogramm                       |
+| `/mitmachen`                 | Mitgliedschaft, Beiträge, Kontaktformular             |
+| `/spenden`                   | Spendeninformationen und Bankverbindung               |
+| `/impressum`, `/datenschutz` | Rechtliches                                           |
 
 ## Inhalte pflegen (Sanity Studio)
 
@@ -51,9 +50,9 @@ Einladung durch einen Admin.
 | Termine           | `/termine`, Startseite, Kalender-Abo                                     |
 | Regatten          | `/regatten`                                                              |
 | Galerien          | `/galerie`                                                               |
-| Verein → Vorstand | `/verein/vorstand`                                                       |
+| Verein → Vorstand | `/verein` (Abschnitt Vorstand)                                           |
 | Verein → Boote    | `/verein`                                                                |
-| Downloads         | `/anleitungen` (Bereich Anleitungen), `/jugend` (Bereich Jugend)         |
+| Downloads         | `/verein` (Bereich Anleitungen), `/jugend` (Bereich Jugend)              |
 | Seiten            | Verein, Jugend, Ferienprogramm, Spenden, Impressum, Datenschutz          |
 | Einstellungen     | Kontaktdaten, Beiträge, Bankverbindung, Formular-Empfänger, Vorschaubild |
 
@@ -65,7 +64,7 @@ So geht's:
    Google-Bildersuche.
 4. **PDFs** (Aufbauanleitungen, Flyer …) sind eigene Einträge unter **Downloads**. Datei
    austauschen: Eintrag öffnen, neue Datei hochladen, „Publish". Neue Anleitung: neuen Eintrag
-   mit Bereich „Anleitungen" anlegen – sie erscheint automatisch auf der Seite.
+   mit Bereich „Anleitungen" anlegen – sie erscheint automatisch auf `/verein`.
 5. Im Text einer Neuigkeit oder Seite lässt sich ein Download über die Schaltfläche
    **„Download"** (neben „Link") verlinken. Der Link zeigt immer auf die aktuelle Datei.
 6. Viele Inhalte haben ein Feld **SEO** (Kurzbeschreibung, Vorschaubild). Das bestimmt,
@@ -136,23 +135,24 @@ flowchart LR
 
 Welche Weiterleitungen es gibt:
 
-| Alte Adresse                                                                 | Neue Adresse                                     |
-| ---------------------------------------------------------------------------- | ------------------------------------------------ |
-| `/index.html`                                                                | `/`                                              |
-| `/verein.html`                                                               | `/verein`                                        |
-| `/vorstand.html`                                                             | `/verein/vorstand`                               |
-| `/beitraege.html`, `/kontakt.html`                                           | `/mitmachen`                                     |
-| `/events.html`                                                               | `/termine`                                       |
-| `/regatta.html`, `/absegeln17.html`, `/ansegeln17.html`                      | `/regatten`                                      |
-| `/kindersegeln.html`                                                         | `/jugend`                                        |
-| `/ferienprogramm.html`                                                       | `/jugend#ferienprogramm`                         |
-| `/anleitungen.html`, `/spenden.html`, `/impressum.html`, `/datenschutz.html` | gleicher Name ohne `.html`                       |
-| `/bilder.html`                                                               | `/galerie`                                       |
-| `/schnuppersegeln.pdf`                                                       | `/jugend`                                        |
-| `/Aufbauanleitung_Laser_V2.pdf`, `/Aufbauanleitung_TigerEnte.pdf`            | `/anleitungen`                                   |
-| alte Fotoordner, z. B. `/Bilder_06_04_2025/…`                                | passende Galerie, z. B. `/galerie/ansegeln-2025` |
-| alle übrigen alten Fotoordner `/Bilder_*`                                    | `/galerie`                                       |
-| `https://sgkfurt.de/…`                                                       | `https://www.sgkfurt.de/…`                       |
+| Alte Adresse                                                      | Neue Adresse                                     |
+| ----------------------------------------------------------------- | ------------------------------------------------ |
+| `/index.html`                                                     | `/`                                              |
+| `/verein.html`                                                    | `/verein`                                        |
+| `/vorstand.html`, `/verein/vorstand`                              | `/verein#vorstand`                               |
+| `/beitraege.html`, `/kontakt.html`                                | `/mitmachen`                                     |
+| `/events.html`                                                    | `/termine`                                       |
+| `/regatta.html`, `/absegeln17.html`, `/ansegeln17.html`           | `/regatten`                                      |
+| `/kindersegeln.html`                                              | `/jugend`                                        |
+| `/ferienprogramm.html`                                            | `/jugend#ferienprogramm`                         |
+| `/anleitungen.html`, `/anleitungen`                               | `/verein#anleitungen`                            |
+| `/spenden.html`, `/impressum.html`, `/datenschutz.html`           | gleicher Name ohne `.html`                       |
+| `/bilder.html`                                                    | `/galerie`                                       |
+| `/schnuppersegeln.pdf`                                            | `/jugend`                                        |
+| `/Aufbauanleitung_Laser_V2.pdf`, `/Aufbauanleitung_TigerEnte.pdf` | `/verein#anleitungen`                            |
+| alte Fotoordner, z. B. `/Bilder_06_04_2025/…`                     | passende Galerie, z. B. `/galerie/ansegeln-2025` |
+| alle übrigen alten Fotoordner `/Bilder_*`                         | `/galerie`                                       |
+| `https://sgkfurt.de/…`                                            | `https://www.sgkfurt.de/…`                       |
 
 Gut zu wissen:
 
