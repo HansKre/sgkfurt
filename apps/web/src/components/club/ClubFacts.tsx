@@ -24,8 +24,8 @@ export function ClubFacts({ memberCount }: Props) {
     <dl
       data-testid="club-facts"
       className={cn(
-        'grid grid-cols-2 gap-4',
-        isOdd ? 'sm:grid-cols-3 lg:grid-cols-5' : 'lg:grid-cols-4',
+        '@container grid grid-cols-[repeat(var(--fact-cols),minmax(0,1fr))] gap-4 [--fact-cols:2]',
+        isOdd ? 'sm:[--fact-cols:3] lg:[--fact-cols:5]' : 'lg:[--fact-cols:4]',
       )}
     >
       {facts.map((fact) => (
@@ -37,12 +37,7 @@ export function ClubFacts({ memberCount }: Props) {
           )}
         >
           <dt className="text-sm text-kiesgrau">{fact.label}</dt>
-          <dd
-            className={cn(
-              'font-display text-2xl font-bold text-balance text-wimpel sm:text-3xl',
-              isOdd && 'lg:text-2xl',
-            )}
-          >
+          <dd className="mt-1 font-display text-fact font-bold whitespace-nowrap text-wimpel">
             {fact.value}
           </dd>
         </div>
