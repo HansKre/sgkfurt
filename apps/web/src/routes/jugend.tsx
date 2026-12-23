@@ -1,6 +1,7 @@
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { createFileRoute } from '@tanstack/react-router'
 import { CmsPageBody } from '~/components/content/CmsPageBody'
+import { CmsSections } from '~/components/content/CmsSections'
 import { DownloadList } from '~/components/downloads/DownloadList'
 import { PageHeader } from '~/components/ui/PageHeader'
 import { LinkButton } from '~/components/ui/LinkButton'
@@ -12,7 +13,6 @@ export const Route = createFileRoute('/jugend')({
   loader: async ({ context }) => {
     const [page] = await Promise.all([
       context.queryClient.query({ ...pageQuery('jugend'), staleTime: 'static' }),
-      context.queryClient.query({ ...pageQuery('ferienprogramm'), staleTime: 'static' }),
       context.queryClient.query({ ...downloadsQuery('jugend'), staleTime: 'static' }),
     ])
     return page
@@ -31,7 +31,6 @@ export const Route = createFileRoute('/jugend')({
 
 function YouthPage() {
   const { data: page } = useSuspenseQuery(pageQuery('jugend'))
-  const { data: holidayPage } = useSuspenseQuery(pageQuery('ferienprogramm'))
   const { data: downloads } = useSuspenseQuery(downloadsQuery('jugend'))
   return (
     <div data-testid="youth-page">
@@ -48,14 +47,7 @@ function YouthPage() {
       <Section>
         <CmsPageBody page={page} />
       </Section>
-      {holidayPage ? (
-        <Section title={holidayPage.title} titleId="ferienprogramm" tone="white">
-          {holidayPage.intro ? (
-            <p className="mb-6 max-w-prose text-lg">{holidayPage.intro}</p>
-          ) : null}
-          <CmsPageBody page={holidayPage} />
-        </Section>
-      ) : null}
+      <CmsSections page={page} />
       {downloads.length > 0 ? (
         <Section title="Zum Herunterladen" titleId="downloads">
           <DownloadList downloads={downloads} />

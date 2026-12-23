@@ -44,17 +44,17 @@ musste. Die neue Seite trennt zwei Dinge:
 Das Studio ist unter **https://sgkfurt.sanity.studio** erreichbar. Zugang erhält man über eine
 Einladung durch einen Admin.
 
-| Bereich im Studio | Erscheint auf der Website                                                |
-| ----------------- | ------------------------------------------------------------------------ |
-| Neuigkeiten       | `/neuigkeiten` und Startseite                                            |
-| Termine           | `/termine`, Startseite, Kalender-Abo                                     |
-| Regatten          | `/regatten`                                                              |
-| Galerien          | `/galerie`                                                               |
-| Verein → Vorstand | `/verein` (Abschnitt Vorstand)                                           |
-| Verein → Boote    | `/verein`                                                                |
-| Downloads         | `/verein` (Bereich Anleitungen), `/jugend` (Bereich Jugend)              |
-| Seiten            | Verein, Jugend, Ferienprogramm, Spenden, Impressum, Datenschutz          |
-| Einstellungen     | Kontaktdaten, Beiträge, Bankverbindung, Formular-Empfänger, Vorschaubild |
+| Bereich im Studio | Erscheint auf der Website                                              |
+| ----------------- | ---------------------------------------------------------------------- |
+| Neuigkeiten       | `/neuigkeiten` und Startseite                                          |
+| Termine           | `/termine`, Startseite, Kalender-Abo                                   |
+| Regatten          | `/regatten`                                                            |
+| Galerien          | `/galerie`                                                             |
+| Verein → Vorstand | `/verein` (Abschnitt Vorstand)                                         |
+| Verein → Boote    | `/verein`                                                              |
+| Downloads         | `/verein` (Bereich Anleitungen), `/jugend` (Bereich Jugend)            |
+| Seiten            | Verein, Jugend, Spenden, Impressum, Datenschutz (inkl. Abschnitten)    |
+| Einstellungen     | Kontaktdaten, Beiträge, Bankverbindung, Formular-Empfänger, Startseite |
 
 So geht's:
 
@@ -67,8 +67,14 @@ So geht's:
    mit Bereich „Anleitungen" anlegen – sie erscheint automatisch auf `/verein`.
 5. Im Text einer Neuigkeit oder Seite lässt sich ein Download über die Schaltfläche
    **„Download"** (neben „Link") verlinken. Der Link zeigt immer auf die aktuelle Datei.
-6. Viele Inhalte haben ein Feld **SEO** (Kurzbeschreibung, Vorschaubild). Das bestimmt,
-   wie die Seite bei Google und beim Teilen (z. B. in WhatsApp) aussieht.
+6. **Abschnitte**: Jede Seite (außer Impressum/Datenschutz) hat eine Liste **„Abschnitte"**.
+   Jeder Abschnitt erscheint mit eigener Überschrift unter dem Seiteninhalt, in der Reihenfolge
+   im Studio (per Ziehen sortierbar). Beispiel: „Ferienprogramm" ist ein Abschnitt der Seite
+   Jugend. Die **Sprungmarke** ergibt den Direktlink (`/jugend#ferienprogramm`) – bestehende
+   Sprungmarken nicht ändern, sonst laufen Links ins Leere.
+7. Seiten haben ein Feld **Suchmaschinen & Vorschau** (Kurzbeschreibung). Das bestimmt, wie
+   die Seite bei Google und beim Teilen (z. B. in WhatsApp) aussieht; als Vorschaubild dient
+   das Titelbild.
 
 Für Inhaltsänderungen ist **kein Entwickler und kein neues Release** nötig.
 

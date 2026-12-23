@@ -8,6 +8,7 @@ import { page } from './documents/page'
 import { regatta } from './documents/regatta'
 import { feeRow } from './objects/feeRow'
 import { imageWithAlt } from './objects/imageWithAlt'
+import { pageSection } from './objects/pageSection'
 import { regattaResult } from './objects/regattaResult'
 import { richText } from './objects/richText'
 import { seo } from './objects/seo'
@@ -22,6 +23,7 @@ export const schemaTypes = [
   regattaResult,
   socialLink,
   seo,
+  pageSection,
   // documents
   news,
   event,

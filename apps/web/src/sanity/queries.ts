@@ -29,7 +29,6 @@ export const SITE_SETTINGS_QUERY = defineQuery(`
     clubName,
     address,
     email,
-    phone,
     fees[]{_key, label, annual, admission, note},
     feesNote,
     associations[]{_key, label, url},
@@ -37,11 +36,9 @@ export const SITE_SETTINGS_QUERY = defineQuery(`
     iban,
     bic,
     bankName,
-    defaultOgImage{asset, hotspot, crop},
     heroImage{${imageFields}},
     description,
-    externalLinks[]{_key, label, url},
-    social[]{_key, label, url}
+    externalLinks[]{_key, label, url}
   }
 `)
 
@@ -190,7 +187,15 @@ export const PAGE_QUERY = defineQuery(`
     intro,
     heroImage{${imageFields}},
     body[]{${richTextFields}},
-    seo{description, image{asset, hotspot, crop}}
+    sections[]{
+      _key,
+      title,
+      "anchor": anchor.current,
+      intro,
+      image{${imageFields}},
+      body[]{${richTextFields}}
+    },
+    seo{description}
   }
 `)
 

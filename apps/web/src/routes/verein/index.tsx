@@ -6,6 +6,7 @@ import { ClubFacts } from '~/components/club/ClubFacts'
 import { ManualsSection } from '~/components/club/ManualsSection'
 import { SiteMapSection } from '~/components/club/SiteMapSection'
 import { CmsPageBody } from '~/components/content/CmsPageBody'
+import { CmsSections } from '~/components/content/CmsSections'
 import { PageHeader } from '~/components/ui/PageHeader'
 import { Section } from '~/components/ui/Section'
 import { pageHead } from '~/lib/head'
@@ -59,6 +60,7 @@ function ClubPage() {
           <CmsPageBody page={page} />
         </div>
       </Section>
+      <CmsSections page={page} />
       <BoatsSection boats={boats} />
       <BoardSection members={members} />
       <SiteMapSection links={settings?.externalLinks ?? null} />

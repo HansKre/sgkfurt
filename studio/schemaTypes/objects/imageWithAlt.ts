@@ -17,6 +17,8 @@ export const imageWithAlt = defineType({
       name: 'caption',
       title: 'Bildunterschrift',
       type: 'string',
+      // Nur Bilder im Fließtext zeigen eine Unterschrift (Array-Eintrag statt benanntes Feld).
+      hidden: ({ path }) => typeof path.at(-2) === 'string',
     }),
   ],
 })

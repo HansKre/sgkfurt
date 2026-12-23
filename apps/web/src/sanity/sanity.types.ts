@@ -15,13 +15,6 @@
 export declare const internalGroqTypeReferenceTo: unique symbol
 
 // Source: schema.json
-export type SanityImageAssetReference = {
-  _ref: string
-  _type: 'reference'
-  _weak?: boolean
-  [internalGroqTypeReferenceTo]?: 'sanity.imageAsset'
-}
-
 export type SiteSettings = {
   _id: string
   _type: 'siteSettings'
@@ -31,7 +24,6 @@ export type SiteSettings = {
   clubName: string
   address?: string
   email: string
-  phone?: string
   formRecipient: string
   fees?: Array<
     {
@@ -48,13 +40,6 @@ export type SiteSettings = {
   iban?: string
   bic?: string
   bankName?: string
-  defaultOgImage?: {
-    asset?: SanityImageAssetReference
-    media?: unknown
-    hotspot?: SanityImageHotspot
-    crop?: SanityImageCrop
-    _type: 'image'
-  }
   heroImage?: ImageWithAlt
   description?: string
   externalLinks?: Array<
@@ -62,11 +47,13 @@ export type SiteSettings = {
       _key: string
     } & SocialLink
   >
-  social?: Array<
-    {
-      _key: string
-    } & SocialLink
-  >
+}
+
+export type SanityImageAssetReference = {
+  _ref: string
+  _type: 'reference'
+  _weak?: boolean
+  [internalGroqTypeReferenceTo]?: 'sanity.imageAsset'
 }
 
 export type ImageWithAlt = {
@@ -79,22 +66,6 @@ export type ImageWithAlt = {
   caption?: string
 }
 
-export type SanityImageCrop = {
-  _type: 'sanity.imageCrop'
-  top: number
-  bottom: number
-  left: number
-  right: number
-}
-
-export type SanityImageHotspot = {
-  _type: 'sanity.imageHotspot'
-  x: number
-  y: number
-  height: number
-  width: number
-}
-
 export type Page = {
   _id: string
   _type: 'page'
@@ -102,23 +73,21 @@ export type Page = {
   _updatedAt: string
   _rev: string
   title: string
-  key: 'verein' | 'jugend' | 'ferienprogramm' | 'spenden' | 'impressum' | 'datenschutz'
+  key?: string
   intro?: string
   heroImage?: ImageWithAlt
   body?: RichText
+  sections?: Array<
+    {
+      _key: string
+    } & PageSection
+  >
   seo?: Seo
 }
 
 export type Seo = {
   _type: 'seo'
   description?: string
-  image?: {
-    asset?: SanityImageAssetReference
-    media?: unknown
-    hotspot?: SanityImageHotspot
-    crop?: SanityImageCrop
-    _type: 'image'
-  }
 }
 
 export type DownloadReference = {
@@ -239,6 +208,22 @@ export type Gallery = {
   }>
 }
 
+export type SanityImageCrop = {
+  _type: 'sanity.imageCrop'
+  top: number
+  bottom: number
+  left: number
+  right: number
+}
+
+export type SanityImageHotspot = {
+  _type: 'sanity.imageHotspot'
+  x: number
+  y: number
+  height: number
+  width: number
+}
+
 export type Slug = {
   _type: 'slug'
   current: string
@@ -271,6 +256,15 @@ export type News = {
   publishedAt: string
   coverImage?: ImageWithAlt
   excerpt: string
+  body?: RichText
+}
+
+export type PageSection = {
+  _type: 'pageSection'
+  title: string
+  anchor: Slug
+  intro?: string
+  image?: ImageWithAlt
   body?: RichText
 }
 
@@ -316,7 +310,7 @@ export type Download = {
     media?: unknown
     _type: 'file'
   }
-  category: 'anleitung' | 'jugend' | 'verein'
+  category: 'anleitung' | 'jugend'
 }
 
 export type SanityReleaseMetadata = {
@@ -455,11 +449,9 @@ export type Geopoint = {
 }
 
 export type AllSanitySchemaTypes =
-  | SanityImageAssetReference
   | SiteSettings
+  | SanityImageAssetReference
   | ImageWithAlt
-  | SanityImageCrop
-  | SanityImageHotspot
   | Page
   | Seo
   | DownloadReference
@@ -469,9 +461,12 @@ export type AllSanitySchemaTypes =
   | GalleryReference
   | Regatta
   | Gallery
+  | SanityImageCrop
+  | SanityImageHotspot
   | Slug
   | Event
   | News
+  | PageSection
   | SocialLink
   | RegattaResult
   | FeeRow
@@ -490,12 +485,11 @@ export type AllSanitySchemaTypes =
 
 // Source: ../apps/web/src/sanity/queries.ts
 // Variable: SITE_SETTINGS_QUERY
-// Query: *[_type == "siteSettings" && _id == "siteSettings"][0]{    clubName,    address,    email,    phone,    fees[]{_key, label, annual, admission, note},    feesNote,    associations[]{_key, label, url},    bankAccountHolder,    iban,    bic,    bankName,    defaultOgImage{asset, hotspot, crop},    heroImage{  asset,  hotspot,  crop,  alt,  "lqip": asset->metadata.lqip,  "dimensions": asset->metadata.dimensions{width, height}},    description,    externalLinks[]{_key, label, url},    social[]{_key, label, url}  }
+// Query: *[_type == "siteSettings" && _id == "siteSettings"][0]{    clubName,    address,    email,    fees[]{_key, label, annual, admission, note},    feesNote,    associations[]{_key, label, url},    bankAccountHolder,    iban,    bic,    bankName,    heroImage{  asset,  hotspot,  crop,  alt,  "lqip": asset->metadata.lqip,  "dimensions": asset->metadata.dimensions{width, height}},    description,    externalLinks[]{_key, label, url}  }
 export type SITE_SETTINGS_QUERY_RESULT = {
   clubName: string
   address: string | null
   email: string
-  phone: string | null
   fees: Array<{
     _key: string
     label: string
@@ -513,11 +507,6 @@ export type SITE_SETTINGS_QUERY_RESULT = {
   iban: string | null
   bic: string | null
   bankName: string | null
-  defaultOgImage: {
-    asset: SanityImageAssetReference | null
-    hotspot: SanityImageHotspot | null
-    crop: SanityImageCrop | null
-  } | null
   heroImage: {
     asset: SanityImageAssetReference | null
     hotspot: SanityImageHotspot | null
@@ -531,11 +520,6 @@ export type SITE_SETTINGS_QUERY_RESULT = {
   } | null
   description: string | null
   externalLinks: Array<{
-    _key: string
-    label: string
-    url: string
-  }> | null
-  social: Array<{
     _key: string
     label: string
     url: string
@@ -855,7 +839,7 @@ export type DOWNLOADS_QUERY_RESULT = Array<{
   _id: string
   title: string
   description: string | null
-  category: 'anleitung' | 'jugend' | 'verein'
+  category: 'anleitung' | 'jugend'
   url: string | null
   size: number | null
   extension: string | null
@@ -863,7 +847,7 @@ export type DOWNLOADS_QUERY_RESULT = Array<{
 
 // Source: ../apps/web/src/sanity/queries.ts
 // Variable: PAGE_QUERY
-// Query: *[_type == "page" && key == $key][0]{    _id,    title,    intro,    heroImage{  asset,  hotspot,  crop,  alt,  "lqip": asset->metadata.lqip,  "dimensions": asset->metadata.dimensions{width, height}},    body[]{  _key,  _type,  _type == "block" => {    children, style, listItem, level,    markDefs[]{      _key,      _type,      _type == "link" => {href},      _type == "downloadLink" => {"href": download->file.asset->url}    }  },  _type == "imageWithAlt" => {  asset,  hotspot,  crop,  alt,  "lqip": asset->metadata.lqip,  "dimensions": asset->metadata.dimensions{width, height}, caption}},    seo{description, image{asset, hotspot, crop}}  }
+// Query: *[_type == "page" && key == $key][0]{    _id,    title,    intro,    heroImage{  asset,  hotspot,  crop,  alt,  "lqip": asset->metadata.lqip,  "dimensions": asset->metadata.dimensions{width, height}},    body[]{  _key,  _type,  _type == "block" => {    children, style, listItem, level,    markDefs[]{      _key,      _type,      _type == "link" => {href},      _type == "downloadLink" => {"href": download->file.asset->url}    }  },  _type == "imageWithAlt" => {  asset,  hotspot,  crop,  alt,  "lqip": asset->metadata.lqip,  "dimensions": asset->metadata.dimensions{width, height}, caption}},    sections[]{      _key,      title,      "anchor": anchor.current,      intro,      image{  asset,  hotspot,  crop,  alt,  "lqip": asset->metadata.lqip,  "dimensions": asset->metadata.dimensions{width, height}},      body[]{  _key,  _type,  _type == "block" => {    children, style, listItem, level,    markDefs[]{      _key,      _type,      _type == "link" => {href},      _type == "downloadLink" => {"href": download->file.asset->url}    }  },  _type == "imageWithAlt" => {  asset,  hotspot,  crop,  alt,  "lqip": asset->metadata.lqip,  "dimensions": asset->metadata.dimensions{width, height}, caption}}    },    seo{description}  }
 export type PAGE_QUERY_RESULT = {
   _id: string
   title: string
@@ -920,13 +904,66 @@ export type PAGE_QUERY_RESULT = {
         caption: string | null
       }
   > | null
-  seo: {
-    description: string | null
+  sections: Array<{
+    _key: string
+    title: string
+    anchor: string
+    intro: string | null
     image: {
       asset: SanityImageAssetReference | null
       hotspot: SanityImageHotspot | null
       crop: SanityImageCrop | null
+      alt: string
+      lqip: string | null
+      dimensions: {
+        width: number
+        height: number
+      } | null
     } | null
+    body: Array<
+      | {
+          _key: string
+          _type: 'block'
+          children: Array<{
+            marks?: Array<string>
+            text?: string
+            _type: 'span'
+            _key: string
+          }> | null
+          style: 'blockquote' | 'h2' | 'h3' | 'normal' | null
+          listItem: 'bullet' | 'number' | null
+          level: number | null
+          markDefs: Array<
+            | {
+                _key: string
+                _type: 'downloadLink'
+                href: string | null
+              }
+            | {
+                _key: string
+                _type: 'link'
+                href: string
+              }
+          > | null
+        }
+      | {
+          _key: string
+          _type: 'imageWithAlt'
+          asset: SanityImageAssetReference | null
+          hotspot: SanityImageHotspot | null
+          crop: SanityImageCrop | null
+          alt: string
+          lqip: string | null
+          dimensions: {
+            width: number
+            height: number
+          } | null
+          caption: string | null
+        }
+    > | null
+  }> | null
+  seo: {
+    description: string | null
   } | null
 } | null
 
@@ -956,7 +993,7 @@ export type FORM_RECIPIENT_QUERY_RESULT = string | null
 // Query TypeMap
 declare global {
   interface SanityQueries {
-    '\n  *[_type == "siteSettings" && _id == "siteSettings"][0]{\n    clubName,\n    address,\n    email,\n    phone,\n    fees[]{_key, label, annual, admission, note},\n    feesNote,\n    associations[]{_key, label, url},\n    bankAccountHolder,\n    iban,\n    bic,\n    bankName,\n    defaultOgImage{asset, hotspot, crop},\n    heroImage{\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions{width, height}\n},\n    description,\n    externalLinks[]{_key, label, url},\n    social[]{_key, label, url}\n  }\n': SITE_SETTINGS_QUERY_RESULT
+    '\n  *[_type == "siteSettings" && _id == "siteSettings"][0]{\n    clubName,\n    address,\n    email,\n    fees[]{_key, label, annual, admission, note},\n    feesNote,\n    associations[]{_key, label, url},\n    bankAccountHolder,\n    iban,\n    bic,\n    bankName,\n    heroImage{\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions{width, height}\n},\n    description,\n    externalLinks[]{_key, label, url}\n  }\n': SITE_SETTINGS_QUERY_RESULT
     '\n  *[_type == "news" && defined(slug.current)] | order(publishedAt desc) [$start...$end]{\n    _id,\n    title,\n    "slug": slug.current,\n    publishedAt,\n    excerpt,\n    coverImage{\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions{width, height}\n}\n  }\n': NEWS_LIST_QUERY_RESULT
     'count(*[_type == "news" && defined(slug.current)])': NEWS_COUNT_QUERY_RESULT
     '\n  *[_type == "news" && slug.current == $slug][0]{\n    _id,\n    title,\n    "slug": slug.current,\n    publishedAt,\n    excerpt,\n    coverImage{\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions{width, height}\n},\n    body[]{\n  _key,\n  _type,\n  _type == "block" => {\n    children, style, listItem, level,\n    markDefs[]{\n      _key,\n      _type,\n      _type == "link" => {href},\n      _type == "downloadLink" => {"href": download->file.asset->url}\n    }\n  },\n  _type == "imageWithAlt" => {\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions{width, height}\n, caption}\n}\n  }\n': NEWS_DETAIL_QUERY_RESULT
@@ -969,7 +1006,7 @@ declare global {
     '\n  *[_type == "boardMember"] | order(order asc){\n    _id,\n    role,\n    name,\n    email,\n    phone,\n    photo{\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions{width, height}\n}\n  }\n': BOARD_MEMBERS_QUERY_RESULT
     '\n  *[_type == "boat"] | order(order asc){\n    _id,\n    name,\n    nickname,\n    count,\n    crew,\n    suitableFor,\n    description,\n    photo{\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions{width, height}\n}\n  }\n': BOATS_QUERY_RESULT
     '\n  *[_type == "download" && ($category == null || category == $category)] | order(title asc){\n    _id,\n    title,\n    description,\n    category,\n    "url": file.asset->url,\n    "size": file.asset->size,\n    "extension": file.asset->extension\n  }\n': DOWNLOADS_QUERY_RESULT
-    '\n  *[_type == "page" && key == $key][0]{\n    _id,\n    title,\n    intro,\n    heroImage{\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions{width, height}\n},\n    body[]{\n  _key,\n  _type,\n  _type == "block" => {\n    children, style, listItem, level,\n    markDefs[]{\n      _key,\n      _type,\n      _type == "link" => {href},\n      _type == "downloadLink" => {"href": download->file.asset->url}\n    }\n  },\n  _type == "imageWithAlt" => {\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions{width, height}\n, caption}\n},\n    seo{description, image{asset, hotspot, crop}}\n  }\n': PAGE_QUERY_RESULT
+    '\n  *[_type == "page" && key == $key][0]{\n    _id,\n    title,\n    intro,\n    heroImage{\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions{width, height}\n},\n    body[]{\n  _key,\n  _type,\n  _type == "block" => {\n    children, style, listItem, level,\n    markDefs[]{\n      _key,\n      _type,\n      _type == "link" => {href},\n      _type == "downloadLink" => {"href": download->file.asset->url}\n    }\n  },\n  _type == "imageWithAlt" => {\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions{width, height}\n, caption}\n},\n    sections[]{\n      _key,\n      title,\n      "anchor": anchor.current,\n      intro,\n      image{\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions{width, height}\n},\n      body[]{\n  _key,\n  _type,\n  _type == "block" => {\n    children, style, listItem, level,\n    markDefs[]{\n      _key,\n      _type,\n      _type == "link" => {href},\n      _type == "downloadLink" => {"href": download->file.asset->url}\n    }\n  },\n  _type == "imageWithAlt" => {\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions{width, height}\n, caption}\n}\n    },\n    seo{description}\n  }\n': PAGE_QUERY_RESULT
     '{\n  "news": *[_type == "news" && defined(slug.current)]{"slug": slug.current, _updatedAt},\n  "regattas": *[_type == "regatta" && defined(slug.current)]{"slug": slug.current, _updatedAt},\n  "galleries": *[_type == "gallery" && defined(slug.current)]{"slug": slug.current, _updatedAt}\n}': SITEMAP_QUERY_RESULT
     '*[_type == "siteSettings" && _id == "siteSettings"][0].formRecipient': FORM_RECIPIENT_QUERY_RESULT
   }

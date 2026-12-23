@@ -39,7 +39,6 @@ const settings: NonNullable<SITE_SETTINGS_QUERY_RESULT> = {
   clubName: 'Segler-Gemeinschaft Kirchentellinsfurt e. V.',
   address: 'Am Baggersee\n72138 Kirchentellinsfurt',
   email: 'vorstand@sgkfurt.de',
-  phone: null,
   fees: [
     { _key: 'f1', label: 'Ordentliche Mitglieder', annual: 60, admission: 50, note: null },
     { _key: 'f2', label: 'Schüler / Studenten', annual: 30, admission: 25, note: null },
@@ -54,7 +53,6 @@ const settings: NonNullable<SITE_SETTINGS_QUERY_RESULT> = {
   iban: 'DE96611616960263741001',
   bic: 'GENODES1NHB',
   bankName: 'Volksbank Filder',
-  defaultOgImage: null,
   heroImage: null,
   description:
     'Segeln auf dem Baggersee Kirchentellinsfurt: Regatten, Kindersegeln, Vereinsboote und Gemeinschaft seit 1969.',
@@ -70,7 +68,6 @@ const settings: NonNullable<SITE_SETTINGS_QUERY_RESULT> = {
       url: 'https://www.hvz.baden-wuerttemberg.de',
     },
   ],
-  social: [],
 }
 
 const events: ALL_EVENTS_QUERY_RESULT = [
@@ -194,6 +191,7 @@ const pages: Record<string, NonNullable<PAGE_QUERY_RESULT>> = {
         'Der Baggersee ist zwischen 1929 und 1984 durch Kiesabbau entstanden. Er ist rund 1200 m lang, 250 m breit und bis zu 5 m tief. Vom 1. November bis 28. Februar ist das Befahren aus Naturschutzgründen untersagt.',
       ),
     ],
+    sections: null,
     seo: null,
   },
   jugend: {
@@ -208,14 +206,16 @@ const pages: Record<string, NonNullable<PAGE_QUERY_RESULT>> = {
         'Wir treffen uns, um gemeinsam Spaß zu haben und Segeln zu lernen – vom Optimisten bis zum 420er.',
       ),
     ],
-    seo: null,
-  },
-  ferienprogramm: {
-    _id: 'page-ferienprogramm',
-    title: 'Ferienprogramm',
-    intro: 'Einmal im Jahr beteiligen wir uns am Kirchentellinsfurter Ferienprogramm.',
-    heroImage: null,
-    body: null,
+    sections: [
+      {
+        _key: 's1',
+        title: 'Ferienprogramm',
+        anchor: 'ferienprogramm',
+        intro: 'Einmal im Jahr beteiligen wir uns am Kirchentellinsfurter Ferienprogramm.',
+        image: null,
+        body: null,
+      },
+    ],
     seo: null,
   },
   spenden: {
@@ -224,6 +224,7 @@ const pages: Record<string, NonNullable<PAGE_QUERY_RESULT>> = {
     intro: 'Auf Wunsch stellen wir gerne eine Spendenbescheinigung aus.',
     heroImage: null,
     body: null,
+    sections: null,
     seo: null,
   },
   impressum: {
@@ -234,6 +235,7 @@ const pages: Record<string, NonNullable<PAGE_QUERY_RESULT>> = {
     body: [
       block('i1', 'Segler-Gemeinschaft Kirchentellinsfurt e. V. – vertreten durch den Vorstand.'),
     ],
+    sections: null,
     seo: null,
   },
   datenschutz: {
@@ -242,6 +244,7 @@ const pages: Record<string, NonNullable<PAGE_QUERY_RESULT>> = {
     intro: null,
     heroImage: null,
     body: [block('d1', 'Entwurf – wird vom Verein geprüft.')],
+    sections: null,
     seo: null,
   },
 }
