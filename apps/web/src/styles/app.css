@@ -53,6 +53,12 @@
     -webkit-text-size-adjust: 100%;
   }
 
+  /* Tailwind v4 setzt bei Buttons keinen Hand-Cursor mehr. */
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']) {
+    cursor: pointer;
+  }
+
   h1,
   h2,
   h3 {

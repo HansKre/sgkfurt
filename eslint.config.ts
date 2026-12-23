@@ -21,7 +21,6 @@ export default defineConfig(
     '**/test-results',
     '**/routeTree.gen.ts',
     '**/sanity.types.ts',
-    'migration-output',
   ]),
   js.configs.recommended,
   tseslint.configs.strictTypeChecked,

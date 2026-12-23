@@ -58,3 +58,11 @@ export function toPlainText(input: RichTextInput | null | undefined): string {
     .join(' ')
     .trim()
 }
+
+const normalize = (text: string) => text.replace(/\s+/g, ' ').replace(/\s*…$/, '').trim()
+
+/** Ob der Text mit dem Kurztext beginnt – dann wäre ein Vorspann doppelt. */
+export function startsWithText(input: RichTextInput | null | undefined, text: string): boolean {
+  const lead = normalize(text)
+  return lead !== '' && normalize(toPlainText(input)).startsWith(lead)
+}
