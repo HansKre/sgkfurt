@@ -85,3 +85,26 @@
     }
   }
 }
+
+/* Datumsauswahl (react-day-picker) im Vereinslook; doppelte Klasse schlägt das Bibliotheks-CSS */
+.rdp-root.rdp-root {
+  --rdp-accent-color: var(--color-seegrund);
+  --rdp-accent-background-color: var(--color-kiesgrau);
+  --rdp-today-color: var(--color-signal-dunkel);
+  --rdp-day-height: 40px;
+  --rdp-day-width: 40px;
+  --rdp-day_button-height: 38px;
+  --rdp-day_button-width: 38px;
+  --rdp-nav_button-height: 2.75rem;
+  --rdp-nav_button-width: 2.75rem;
+  --rdp-dropdown-gap: 0.75rem;
+}
+
+.rdp-root.rdp-root .rdp-selected .rdp-day_button {
+  background-color: var(--color-seegrund);
+  color: white;
+}
+
+.rdp-root.rdp-root .rdp-caption_label {
+  font-weight: 700;
+}

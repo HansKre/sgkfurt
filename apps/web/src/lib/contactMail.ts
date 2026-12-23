@@ -3,6 +3,9 @@ import { escapeHtml } from './escapeHtml'
 
 type Row = [label: string, value: string]
 
+const formatAddress = ({ street, postalCode, city }: ContactFormValues) =>
+  [street, `${postalCode} ${city}`.trim()].filter(Boolean).join('\n')
+
 function rows(values: ContactFormValues): Row[] {
   const all: Row[] = [
     ['Anliegen', REQUEST_TYPES[values.type]],
@@ -11,7 +14,7 @@ function rows(values: ContactFormValues): Row[] {
     ['Telefon', values.phone],
     ['Mitgliedschaft', values.membershipType ? MEMBERSHIP_TYPES[values.membershipType] : ''],
     ['Geburtsdatum', values.birthDate],
-    ['Anschrift', values.address],
+    ['Anschrift', formatAddress(values)],
     ['Nachricht', values.message],
   ]
   return all.filter(([, value]) => value.trim() !== '')

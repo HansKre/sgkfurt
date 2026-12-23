@@ -4,6 +4,7 @@ import { useServerFn } from '@tanstack/react-start'
 import { Send } from 'lucide-react'
 import { useState } from 'react'
 import { Checkbox } from '~/components/form/Checkbox'
+import { DateField } from '~/components/form/DateField'
 import { Honeypot } from '~/components/form/Honeypot'
 import { SelectField } from '~/components/form/SelectField'
 import { TextArea } from '~/components/form/TextArea'
@@ -157,27 +158,31 @@ export function ContactForm({ initialType = 'mitgliedschaft' }: Props) {
                   />
                 )}
               </form.Field>
-              <div className="grid gap-5 sm:grid-cols-[1fr_2fr]">
-                <form.Field name="birthDate">
-                  {(field) => (
-                    <TextField
+              <form.Field name="birthDate">
+                {(field) => (
+                  <div className="sm:max-w-xs">
+                    <DateField
                       id="kontakt-geburtsdatum"
                       name={field.name}
                       label="Geburtsdatum"
-                      type="date"
+                      required
                       autoComplete="bday"
                       value={field.state.value}
                       onChange={field.handleChange}
                       onBlur={field.handleBlur}
+                      error={firstError(field.state.meta.errors)}
                     />
-                  )}
-                </form.Field>
-                <form.Field name="address">
+                  </div>
+                )}
+              </form.Field>
+              <fieldset data-testid="address-fields" className="space-y-5">
+                <legend className="mb-3 font-display text-xl text-seegrund">Anschrift</legend>
+                <form.Field name="street">
                   {(field) => (
                     <TextField
-                      id="kontakt-anschrift"
+                      id="kontakt-strasse"
                       name={field.name}
-                      label="Anschrift"
+                      label="Straße und Hausnummer"
                       required
                       autoComplete="street-address"
                       value={field.state.value}
@@ -187,24 +192,68 @@ export function ContactForm({ initialType = 'mitgliedschaft' }: Props) {
                     />
                   )}
                 </form.Field>
-              </div>
+                <div className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-4 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-5">
+                  <form.Field name="postalCode">
+                    {(field) => (
+                      <TextField
+                        id="kontakt-plz"
+                        name={field.name}
+                        label="PLZ"
+                        required
+                        autoComplete="postal-code"
+                        inputMode="numeric"
+                        maxLength={5}
+                        value={field.state.value}
+                        onChange={field.handleChange}
+                        onBlur={field.handleBlur}
+                        error={firstError(field.state.meta.errors)}
+                      />
+                    )}
+                  </form.Field>
+                  <form.Field name="city">
+                    {(field) => (
+                      <TextField
+                        id="kontakt-ort"
+                        name={field.name}
+                        label="Ort"
+                        required
+                        autoComplete="address-level2"
+                        value={field.state.value}
+                        onChange={field.handleChange}
+                        onBlur={field.handleBlur}
+                        error={firstError(field.state.meta.errors)}
+                      />
+                    )}
+                  </form.Field>
+                </div>
+              </fieldset>
             </div>
           ) : null
         }
       </form.Subscribe>
-      <form.Field name="message">
-        {(field) => (
-          <TextArea
-            id="kontakt-nachricht"
-            name={field.name}
-            label="Nachricht"
-            value={field.state.value}
-            onChange={field.handleChange}
-            onBlur={field.handleBlur}
-            error={firstError(field.state.meta.errors)}
-          />
+      <form.Subscribe selector={(state) => state.values.type}>
+        {(type) => (
+          <form.Field name="message">
+            {(field) => (
+              <TextArea
+                id="kontakt-nachricht"
+                name={field.name}
+                label="Nachricht"
+                required={type !== 'mitgliedschaft'}
+                hint={
+                  type === 'mitgliedschaft'
+                    ? 'Optional – z. B. Fragen oder Segelerfahrung.'
+                    : undefined
+                }
+                value={field.state.value}
+                onChange={field.handleChange}
+                onBlur={field.handleBlur}
+                error={firstError(field.state.meta.errors)}
+              />
+            )}
+          </form.Field>
         )}
-      </form.Field>
+      </form.Subscribe>
       <form.Field name="privacy">
         {(field) => (
           <Checkbox

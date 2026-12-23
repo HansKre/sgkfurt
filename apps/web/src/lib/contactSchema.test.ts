@@ -6,7 +6,10 @@ const valid: ContactFormValues = {
   name: 'Erika Muster',
   email: 'erika@example.org',
   membershipType: 'ordentlich',
-  address: 'Seestraße 1, 72138 Kirchentellinsfurt',
+  birthDate: '05.03.2010',
+  street: 'Seestraße 1',
+  postalCode: '72138',
+  city: 'Kirchentellinsfurt',
   privacy: true,
 }
 
@@ -18,10 +21,23 @@ describe('contactFormSchema', () => {
     expect(contactFormSchema.safeParse(valid).success).toBe(true)
   })
 
-  it('requires membership type and address for membership requests', () => {
-    expect(issuePaths({ ...valid, membershipType: '', address: '' })).toEqual([
-      'membershipType',
-      'address',
+  it('requires membership type, birth date and address for membership requests', () => {
+    expect(
+      issuePaths({
+        ...valid,
+        membershipType: '',
+        birthDate: '',
+        street: '',
+        postalCode: '',
+        city: '',
+      }),
+    ).toEqual(['membershipType', 'birthDate', 'street', 'postalCode', 'city'])
+  })
+
+  it('rejects impossible birth dates and postal codes', () => {
+    expect(issuePaths({ ...valid, birthDate: '31.02.2010', postalCode: '7213' })).toEqual([
+      'birthDate',
+      'postalCode',
     ])
   })
 

@@ -23,6 +23,18 @@ describe('buildContactMail', () => {
 
   it('omits empty fields', () => {
     expect(mail.text).not.toContain('Telefon')
+    expect(mail.text).not.toContain('Anschrift')
     expect(mail.text).toContain('Nachricht: Hallo')
+  })
+
+  it('joins the address fields', () => {
+    const membership = buildContactMail({
+      ...EMPTY_CONTACT_FORM,
+      name: 'Erika Muster',
+      street: 'Seestraße 1',
+      postalCode: '72138',
+      city: 'Kirchentellinsfurt',
+    })
+    expect(membership.text).toContain('Anschrift: Seestraße 1\n72138 Kirchentellinsfurt')
   })
 })
