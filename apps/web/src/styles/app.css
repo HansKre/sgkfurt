@@ -57,6 +57,8 @@
   h2,
   h3 {
     @apply font-display font-semibold text-balance text-seegrund;
+    overflow-wrap: break-word;
+    hyphens: auto;
   }
 
   :focus-visible {

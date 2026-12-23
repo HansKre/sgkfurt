@@ -15,7 +15,10 @@ export function Breadcrumbs({ items }: Props) {
       <ol className="flex flex-wrap items-center gap-2 text-tinte-leise">
         {items.map((item) => (
           <li key={item.label} className="flex items-center gap-2">
-            <Link to={item.to} className="hover:text-seegrund hover:underline">
+            <Link
+              to={item.to}
+              className="-my-2 inline-block py-2 hover:text-seegrund hover:underline"
+            >
               {item.label}
             </Link>
             <span aria-hidden>/</span>

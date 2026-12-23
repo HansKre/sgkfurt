@@ -13,12 +13,12 @@ export function BoardMemberCard({ member }: Props) {
       <div className="min-w-0">
         <p className="text-sm text-tinte-leise">{member.role}</p>
         <p className="font-display text-2xl font-semibold text-seegrund">{member.name}</p>
-        <ul className="mt-2 space-y-1 text-sm">
+        <ul className="mt-1 text-sm">
           {member.email ? (
             <li>
               <a
                 href={`mailto:${member.email}`}
-                className="inline-flex items-center gap-2 break-all text-signal-dunkel hover:underline"
+                className="inline-flex items-center gap-2 py-1 break-all text-signal-dunkel hover:underline"
               >
                 <Mail aria-hidden className="size-4 shrink-0" /> {member.email}
               </a>
@@ -28,7 +28,7 @@ export function BoardMemberCard({ member }: Props) {
             <li>
               <a
                 href={`tel:${member.phone.replace(/[^\d+]/g, '')}`}
-                className="inline-flex items-center gap-2 text-signal-dunkel hover:underline"
+                className="inline-flex items-center gap-2 py-1 text-signal-dunkel hover:underline"
               >
                 <Phone aria-hidden className="size-4 shrink-0" /> {member.phone}
               </a>

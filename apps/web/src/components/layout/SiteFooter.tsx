@@ -19,7 +19,7 @@ export function SiteFooter({ settings }: Props) {
         <FooterNav />
       </Container>
       <div className="border-t border-white/10">
-        <Container className="py-4 text-sm">
+        <Container className="py-4 text-sm text-pretty">
           © {new Date().getFullYear()}{' '}
           {settings?.clubName ?? 'Segler-Gemeinschaft Kirchentellinsfurt e. V.'}
         </Container>
@@ -36,7 +36,7 @@ function FooterContact({ settings }: Props) {
       {settings?.address ? <p className="whitespace-pre-line">{settings.address}</p> : null}
       <a
         href={`mailto:${email}`}
-        className="inline-flex items-center gap-2 text-wimpel hover:underline"
+        className="inline-flex items-center gap-2 py-1 text-wimpel hover:underline"
       >
         <Mail aria-hidden className="size-4" /> {email}
       </a>
@@ -56,7 +56,7 @@ function FooterDonation({ settings }: Props) {
       <h2 className="font-display text-xl text-wimpel">Spendenkonto</h2>
       <p className="font-mono text-sm">{formatIban(settings.iban)}</p>
       {settings.bankName ? <p className="text-sm">{settings.bankName}</p> : null}
-      <Link to="/spenden" className="inline-block text-sm text-signal hover:underline">
+      <Link to="/spenden" className="inline-block py-1 text-sm text-signal hover:underline">
         Mehr zum Spenden
       </Link>
     </div>
@@ -66,10 +66,10 @@ function FooterDonation({ settings }: Props) {
 function FooterNav() {
   return (
     <nav data-testid="footer-nav" aria-label="Weitere Seiten">
-      <ul className="space-y-2">
+      <ul className="space-y-1">
         {FOOTER_NAV.map((item) => (
           <li key={item.label}>
-            <Link to={item.to} className="hover:text-white hover:underline">
+            <Link to={item.to} className="inline-block py-1.5 hover:text-white hover:underline">
               {item.label}
             </Link>
           </li>

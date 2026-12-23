@@ -16,7 +16,7 @@ export function EventRow({ event }: Props) {
         <p className="text-sm text-tinte-leise">
           {categoryLabel(event.category)} · <EventTime event={event} />
         </p>
-        <h3 className="font-sans text-lg font-bold text-tinte">{event.title}</h3>
+        <h3 className="font-sans text-lg font-bold text-pretty text-tinte">{event.title}</h3>
         {event.location ? (
           <p className="mt-1 flex items-center gap-1 text-sm text-tinte-leise">
             <MapPin aria-hidden className="size-4" /> {event.location}
@@ -31,11 +31,15 @@ export function EventRow({ event }: Props) {
 function EventTime({ event }: Props) {
   const date = formatShortDate(event.start)
   if (event.allDay) {
-    return <time dateTime={event.start}>{date}, ganztägig</time>
+    return (
+      <time dateTime={event.start} className="whitespace-nowrap">
+        {date}, ganztägig
+      </time>
+    )
   }
   const end = event.end ? `–${formatTime(event.end)}` : ''
   return (
-    <time dateTime={event.start}>
+    <time dateTime={event.start} className="whitespace-nowrap">
       {date}, {formatTime(event.start)}
       {end} Uhr
     </time>
