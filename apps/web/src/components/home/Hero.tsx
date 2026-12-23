@@ -19,7 +19,7 @@ export function Hero({ image, description }: Props) {
       />
       <Container className="flex min-h-[70svh] flex-col justify-end pt-40 pb-10 sm:pb-14">
         <div className="max-w-3xl rounded-image bg-white/95 p-6 shadow-lg sm:p-8">
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl">
+          <h1 className="text-3xl hyphens-manual min-[400px]:text-4xl sm:text-5xl lg:text-6xl">
             <Wordmark />
           </h1>
           <p className="mt-4 max-w-prose text-lg">{description}</p>
