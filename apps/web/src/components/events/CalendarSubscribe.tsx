@@ -27,8 +27,9 @@ export function CalendarSubscribe({ siteUrl }: Props) {
           <CalendarPlus aria-hidden className="size-5" /> Kalender abonnieren
         </ExternalLinkButton>
       </div>
-      <p className="mt-4 text-sm break-all text-kiesgrau">
-        Adresse zum manuellen Hinzufügen: <span className="font-mono">{httpsUrl}</span>
+      <p className="mt-4 text-sm text-kiesgrau">
+        Adresse zum manuellen Hinzufügen:{' '}
+        <span className="block font-mono break-all select-all">{httpsUrl}</span>
       </p>
     </aside>
   )
