@@ -9,7 +9,6 @@ const ROUTES = [
   '/regatten/absegeln-2025',
   '/galerie',
   '/verein',
-  '/verein/vorstand',
   '/jugend',
   '/mitmachen',
 ]

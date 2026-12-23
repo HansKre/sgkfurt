@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" font-family="Verdana, 'Atkinson Hyperlegible Next', system-ui, sans-serif">
+  <title>Lageplan: SGK-Gelände am Baggersee Kirchentellinsfurt zwischen B 27 und Neckar</title>
+  <defs>
+    <linearGradient id="see" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2f78a6"/>
+      <stop offset="1" stop-color="#1d5a80"/>
+    </linearGradient>
+    <pattern id="wellen" width="40" height="18" patternUnits="userSpaceOnUse">
+      <path d="M0 9 q10 -6 20 0 t20 0" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="2"/>
+    </pattern>
+    <filter id="schatten" x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f3657" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <!-- Wiese -->
+  <rect width="800" height="600" fill="#e9f0e4"/>
+
+  <!-- Wald -->
+  <g fill="#b9d3a8">
+    <path d="M0 0 H250 C230 60 200 110 150 160 C110 200 60 250 0 290 Z"/>
+    <path d="M0 470 C40 455 90 470 120 520 C135 545 140 575 150 600 H0 Z"/>
+  </g>
+  <g fill="#8fb87a">
+    <circle cx="40" cy="40" r="16"/><circle cx="90" cy="30" r="13"/><circle cx="150" cy="45" r="15"/>
+    <circle cx="200" cy="25" r="12"/><circle cx="60" cy="95" r="14"/><circle cx="115" cy="90" r="16"/>
+    <circle cx="30" cy="150" r="13"/><circle cx="85" cy="150" r="12"/><circle cx="35" cy="215" r="12"/>
+    <circle cx="160" cy="105" r="11"/><circle cx="30" cy="520" r="12"/><circle cx="75" cy="505" r="11"/>
+    <circle cx="55" cy="565" r="14"/><circle cx="110" cy="560" r="11"/>
+  </g>
+
+  <!-- Parkplatz -->
+  <path d="M130 250 L450 44 Q470 30 492 38 L580 76 Q598 86 584 102 L560 120 L250 222 L150 262 Q124 266 130 250 Z" fill="#d5dde2" stroke="#b5c2ca" stroke-width="2"/>
+  <g stroke="#ffffff" stroke-width="2" opacity="0.8">
+    <path d="M260 160 L285 190"/><path d="M310 128 L335 158"/><path d="M360 96 L385 126"/><path d="M410 64 L435 94"/>
+  </g>
+
+  <!-- B 27 -->
+  <path d="M-10 345 L810 78" stroke="#9aa6ae" stroke-width="40" stroke-linecap="butt"/>
+  <path d="M-10 345 L810 78" stroke="#6b7780" stroke-width="34"/>
+  <path d="M-10 345 L810 78" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="18 14"/>
+
+  <!-- See -->
+  <path d="M200 600 C230 570 260 548 300 530 C380 492 470 455 560 412 C640 372 720 320 800 272 V600 Z" fill="url(#see)"/>
+  <path d="M200 600 C230 570 260 548 300 530 C380 492 470 455 560 412 C640 372 720 320 800 272 V600 Z" fill="url(#wellen)"/>
+  <path d="M200 600 C230 570 260 548 300 530 C380 492 470 455 560 412 C640 372 720 320 800 272" fill="none" stroke="#e6d9b0" stroke-width="5"/>
+
+  <!-- Uferweg -->
+  <path d="M0 492 C120 488 240 500 310 494 C420 470 520 420 600 372 C680 330 740 290 800 250" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
+  <path d="M0 492 C120 488 240 500 310 494 C420 470 520 420 600 372 C680 330 740 290 800 250" fill="none" stroke="#d8c99c" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Fußwege vom Parkplatz (Unterführung B 27) -->
+  <g fill="none" stroke="#0f3657" stroke-width="3" stroke-dasharray="8 7" stroke-linecap="round">
+    <path d="M520 112 C560 190 640 250 700 315"/>
+    <path d="M520 112 C500 220 470 330 450 452"/>
+  </g>
+
+  <!-- Slipanlage -->
+  <g transform="translate(262 548) rotate(-28)">
+    <rect x="-12" y="-6" width="24" height="44" rx="3" fill="#c9d4da" stroke="#4a5a68" stroke-width="2"/>
+    <path d="M-12 6 H12 M-12 18 H12 M-12 30 H12" stroke="#4a5a68" stroke-width="1.5"/>
+  </g>
+
+  <!-- SGK-Vereinsgelände -->
+  <rect x="104" y="506" width="128" height="58" rx="12" fill="#fef3a0" stroke="#e8830c" stroke-width="3" stroke-dasharray="7 5"/>
+  <g transform="translate(168 540)">
+    <path d="M-2 -24 V8 H-20 Z" fill="#e8830c"/>
+    <path d="M2 -20 V8 H18 Z" fill="#0f3657"/>
+    <path d="M-24 12 H24 L16 22 H-16 Z" fill="#0f3657"/>
+  </g>
+
+  <!-- Grillstelle -->
+  <g transform="translate(330 478)">
+    <circle r="13" fill="#ffffff" stroke="#e8830c" stroke-width="2.5"/>
+    <path d="M0 -9 C7 -2 6 6 0 8 C-6 6 -7 -2 -2 -4 C-1 -1 1 0 0 -9 Z" fill="#e8830c"/>
+  </g>
+
+  <!-- DLRG -->
+  <g transform="translate(560 392)">
+    <circle r="15" fill="#ffffff" stroke="#d7261e" stroke-width="3"/>
+    <path d="M0 -8 V8 M-8 0 H8" stroke="#d7261e" stroke-width="4"/>
+  </g>
+
+  <!-- Beschriftungen -->
+  <g font-size="17" font-weight="700" fill="#14202b">
+    <g filter="url(#schatten)">
+      <rect x="96" y="430" width="196" height="54" rx="10" fill="#0f3657"/>
+      <path d="M150 484 L168 484 L160 500 Z" fill="#0f3657"/>
+      <rect x="430" y="18" width="200" height="44" rx="10" fill="#ffffff"/>
+      <rect x="600" y="368" width="96" height="40" rx="10" fill="#ffffff"/>
+      <rect x="300" y="560" width="130" height="34" rx="10" fill="#ffffff"/>
+      <rect x="352" y="455" width="128" height="34" rx="10" fill="#ffffff"/>
+      <rect x="360" y="184" width="76" height="34" rx="6" fill="#f7d117" stroke="#14202b" stroke-width="2"/>
+    </g>
+    <text x="194" y="454" text-anchor="middle" fill="#fef3a0" font-size="18">SGK-Gelände</text>
+    <text x="194" y="474" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="400">Segler-Gemeinschaft</text>
+
+    <rect x="442" y="27" width="26" height="26" rx="5" fill="#1d5a80"/>
+    <text x="455" y="47" text-anchor="middle" fill="#ffffff" font-size="18">P</text>
+    <text x="478" y="47">Parkplatz</text>
+
+    <text x="618" y="394">DLRG</text>
+    <text x="316" y="583" font-size="15">Slipanlage</text>
+    <text x="364" y="478" font-size="15">Grillstelle</text>
+    <text x="398" y="207" text-anchor="middle" font-size="18">B 27</text>
+
+    <text x="620" y="500" text-anchor="middle" fill="#ffffff" font-size="24">Baggersee</text>
+    <text x="620" y="526" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="400">„Epple“ · Kirchentellinsfurt</text>
+    <text x="760" y="585" text-anchor="end" fill="#ffffff" fill-opacity="0.85" font-size="13" font-weight="400">Neckar →</text>
+
+    <text x="478" y="300" font-size="13" font-weight="400" fill="#0f3657" transform="rotate(-80 478 300)">Fußweg</text>
+  </g>
+</svg>

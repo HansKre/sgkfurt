@@ -164,6 +164,8 @@ export const BOATS_QUERY = defineQuery(`
     name,
     nickname,
     count,
+    crew,
+    suitableFor,
     description,
     photo{${imageFields}}
   }

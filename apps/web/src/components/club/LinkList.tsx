@@ -19,10 +19,10 @@ export function LinkList({ links }: Props) {
             href={link.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 font-semibold text-signal-dunkel underline decoration-signal/50 underline-offset-4 hover:decoration-signal"
+            className="flex min-h-6 items-start justify-between gap-3 font-semibold text-signal-dunkel underline decoration-signal/50 underline-offset-4 hover:decoration-signal"
           >
-            {link.label}
-            <ExternalLink aria-hidden className="size-4" />
+            <span className="text-pretty">{link.label}</span>
+            <ExternalLink aria-hidden className="mt-1 size-4 shrink-0" />
             <span className="sr-only">(öffnet neues Fenster)</span>
           </a>
         </li>

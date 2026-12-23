@@ -22,7 +22,29 @@ export const boat = defineType({
       initialValue: 1,
       validation: (rule) => rule.required().integer().min(1),
     }),
-    defineField({ name: 'description', title: 'Beschreibung', type: 'text', rows: 3 }),
+    defineField({
+      name: 'crew',
+      title: 'Besatzung',
+      type: 'string',
+      description: 'Z. B. „1 Person“ oder „2 Personen“.',
+    }),
+    defineField({
+      name: 'suitableFor',
+      title: 'Geeignet für',
+      type: 'string',
+      options: {
+        list: ['Kinder', 'Jugend', 'Einsteiger', 'Fortgeschrittene'],
+        layout: 'radio',
+      },
+    }),
+    defineField({
+      name: 'description',
+      title: 'Beschreibung',
+      type: 'text',
+      rows: 3,
+      description: 'Ein bis zwei kurze Sätze.',
+      validation: (rule) => rule.max(220),
+    }),
     defineField({ name: 'photo', title: 'Foto', type: 'imageWithAlt' }),
     defineField({
       name: 'order',

@@ -16,8 +16,6 @@ export const MAIN_NAV: NavItem[] = [
 ]
 
 export const FOOTER_NAV: NavItem[] = [
-  { label: 'Vorstand', to: '/verein/vorstand' },
-  { label: 'Anleitungen', to: '/anleitungen' },
   { label: 'Spenden', to: '/spenden' },
   { label: 'Impressum', to: '/impressum' },
   { label: 'Datenschutz', to: '/datenschutz' },

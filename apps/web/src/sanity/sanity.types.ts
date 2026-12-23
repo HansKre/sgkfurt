@@ -168,6 +168,8 @@ export type Boat = {
   name: string
   nickname?: string
   count: number
+  crew?: string
+  suitableFor?: 'Kinder' | 'Jugend' | 'Einsteiger' | 'Fortgeschrittene'
   description?: string
   photo?: ImageWithAlt
   order: number
@@ -824,12 +826,14 @@ export type BOARD_MEMBERS_QUERY_RESULT = Array<{
 
 // Source: ../apps/web/src/sanity/queries.ts
 // Variable: BOATS_QUERY
-// Query: *[_type == "boat"] | order(order asc){    _id,    name,    nickname,    count,    description,    photo{  asset,  hotspot,  crop,  alt,  "lqip": asset->metadata.lqip,  "dimensions": asset->metadata.dimensions{width, height}}  }
+// Query: *[_type == "boat"] | order(order asc){    _id,    name,    nickname,    count,    crew,    suitableFor,    description,    photo{  asset,  hotspot,  crop,  alt,  "lqip": asset->metadata.lqip,  "dimensions": asset->metadata.dimensions{width, height}}  }
 export type BOATS_QUERY_RESULT = Array<{
   _id: string
   name: string
   nickname: string | null
   count: number
+  crew: string | null
+  suitableFor: 'Einsteiger' | 'Fortgeschrittene' | 'Jugend' | 'Kinder' | null
   description: string | null
   photo: {
     asset: SanityImageAssetReference | null
@@ -963,7 +967,7 @@ declare global {
     '\n  *[_type == "gallery" && defined(slug.current) && count(images) > 0] | order(date desc){\n    _id,\n    title,\n    "slug": slug.current,\n    date,\n    "imageCount": count(images),\n    "cover": coalesce(coverImage, images[0]){\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions{width, height}\n}\n  }\n': GALLERY_LIST_QUERY_RESULT
     '\n  *[_type == "gallery" && slug.current == $slug][0]{\n    _id,\n    title,\n    "slug": slug.current,\n    date,\n    images[]{_key, \n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions{width, height}\n}\n  }\n': GALLERY_DETAIL_QUERY_RESULT
     '\n  *[_type == "boardMember"] | order(order asc){\n    _id,\n    role,\n    name,\n    email,\n    phone,\n    photo{\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions{width, height}\n}\n  }\n': BOARD_MEMBERS_QUERY_RESULT
-    '\n  *[_type == "boat"] | order(order asc){\n    _id,\n    name,\n    nickname,\n    count,\n    description,\n    photo{\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions{width, height}\n}\n  }\n': BOATS_QUERY_RESULT
+    '\n  *[_type == "boat"] | order(order asc){\n    _id,\n    name,\n    nickname,\n    count,\n    crew,\n    suitableFor,\n    description,\n    photo{\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions{width, height}\n}\n  }\n': BOATS_QUERY_RESULT
     '\n  *[_type == "download" && ($category == null || category == $category)] | order(title asc){\n    _id,\n    title,\n    description,\n    category,\n    "url": file.asset->url,\n    "size": file.asset->size,\n    "extension": file.asset->extension\n  }\n': DOWNLOADS_QUERY_RESULT
     '\n  *[_type == "page" && key == $key][0]{\n    _id,\n    title,\n    intro,\n    heroImage{\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions{width, height}\n},\n    body[]{\n  _key,\n  _type,\n  _type == "block" => {\n    children, style, listItem, level,\n    markDefs[]{\n      _key,\n      _type,\n      _type == "link" => {href},\n      _type == "downloadLink" => {"href": download->file.asset->url}\n    }\n  },\n  _type == "imageWithAlt" => {\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions{width, height}\n, caption}\n},\n    seo{description, image{asset, hotspot, crop}}\n  }\n': PAGE_QUERY_RESULT
     '{\n  "news": *[_type == "news" && defined(slug.current)]{"slug": slug.current, _updatedAt},\n  "regattas": *[_type == "regatta" && defined(slug.current)]{"slug": slug.current, _updatedAt},\n  "galleries": *[_type == "gallery" && defined(slug.current)]{"slug": slug.current, _updatedAt}\n}': SITEMAP_QUERY_RESULT

@@ -10,7 +10,6 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as AnleitungenRouteImport } from './routes/anleitungen'
 import { Route as DatenschutzRouteImport } from './routes/datenschutz'
 import { Route as ImpressumRouteImport } from './routes/impressum'
 import { Route as JugendRouteImport } from './routes/jugend'
@@ -28,16 +27,10 @@ import { Route as NeuigkeitenSlugRouteImport } from './routes/neuigkeiten/$slug'
 import { Route as RegattenIndexRouteImport } from './routes/regatten/index'
 import { Route as RegattenSlugRouteImport } from './routes/regatten/$slug'
 import { Route as VereinIndexRouteImport } from './routes/verein/index'
-import { Route as VereinVorstandRouteImport } from './routes/verein/vorstand'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AnleitungenRoute = AnleitungenRouteImport.update({
-  id: '/anleitungen',
-  path: '/anleitungen',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DatenschutzRoute = DatenschutzRouteImport.update({
@@ -125,15 +118,9 @@ const VereinIndexRoute = VereinIndexRouteImport.update({
   path: '/verein/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const VereinVorstandRoute = VereinVorstandRouteImport.update({
-  id: '/verein/vorstand',
-  path: '/verein/vorstand',
-  getParentRoute: () => rootRouteImport,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/anleitungen': typeof AnleitungenRoute
   '/datenschutz': typeof DatenschutzRoute
   '/impressum': typeof ImpressumRoute
   '/jugend': typeof JugendRoute
@@ -147,7 +134,6 @@ export interface FileRoutesByFullPath {
   '/galerie/$slug': typeof GalerieSlugRoute
   '/neuigkeiten/$slug': typeof NeuigkeitenSlugRoute
   '/regatten/$slug': typeof RegattenSlugRoute
-  '/verein/vorstand': typeof VereinVorstandRoute
   '/galerie/': typeof GalerieIndexRoute
   '/neuigkeiten/': typeof NeuigkeitenIndexRoute
   '/regatten/': typeof RegattenIndexRoute
@@ -155,7 +141,6 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/anleitungen': typeof AnleitungenRoute
   '/datenschutz': typeof DatenschutzRoute
   '/impressum': typeof ImpressumRoute
   '/jugend': typeof JugendRoute
@@ -169,7 +154,6 @@ export interface FileRoutesByTo {
   '/galerie/$slug': typeof GalerieSlugRoute
   '/neuigkeiten/$slug': typeof NeuigkeitenSlugRoute
   '/regatten/$slug': typeof RegattenSlugRoute
-  '/verein/vorstand': typeof VereinVorstandRoute
   '/galerie': typeof GalerieIndexRoute
   '/neuigkeiten': typeof NeuigkeitenIndexRoute
   '/regatten': typeof RegattenIndexRoute
@@ -178,7 +162,6 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/anleitungen': typeof AnleitungenRoute
   '/datenschutz': typeof DatenschutzRoute
   '/impressum': typeof ImpressumRoute
   '/jugend': typeof JugendRoute
@@ -192,7 +175,6 @@ export interface FileRoutesById {
   '/galerie/$slug': typeof GalerieSlugRoute
   '/neuigkeiten/$slug': typeof NeuigkeitenSlugRoute
   '/regatten/$slug': typeof RegattenSlugRoute
-  '/verein/vorstand': typeof VereinVorstandRoute
   '/galerie/': typeof GalerieIndexRoute
   '/neuigkeiten/': typeof NeuigkeitenIndexRoute
   '/regatten/': typeof RegattenIndexRoute
@@ -202,7 +184,6 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/anleitungen'
     | '/datenschutz'
     | '/impressum'
     | '/jugend'
@@ -216,7 +197,6 @@ export interface FileRouteTypes {
     | '/galerie/$slug'
     | '/neuigkeiten/$slug'
     | '/regatten/$slug'
-    | '/verein/vorstand'
     | '/galerie/'
     | '/neuigkeiten/'
     | '/regatten/'
@@ -224,7 +204,6 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/anleitungen'
     | '/datenschutz'
     | '/impressum'
     | '/jugend'
@@ -238,7 +217,6 @@ export interface FileRouteTypes {
     | '/galerie/$slug'
     | '/neuigkeiten/$slug'
     | '/regatten/$slug'
-    | '/verein/vorstand'
     | '/galerie'
     | '/neuigkeiten'
     | '/regatten'
@@ -246,7 +224,6 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
-    | '/anleitungen'
     | '/datenschutz'
     | '/impressum'
     | '/jugend'
@@ -260,7 +237,6 @@ export interface FileRouteTypes {
     | '/galerie/$slug'
     | '/neuigkeiten/$slug'
     | '/regatten/$slug'
-    | '/verein/vorstand'
     | '/galerie/'
     | '/neuigkeiten/'
     | '/regatten/'
@@ -269,7 +245,6 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AnleitungenRoute: typeof AnleitungenRoute
   DatenschutzRoute: typeof DatenschutzRoute
   ImpressumRoute: typeof ImpressumRoute
   JugendRoute: typeof JugendRoute
@@ -283,7 +258,6 @@ export interface RootRouteChildren {
   GalerieSlugRoute: typeof GalerieSlugRoute
   NeuigkeitenSlugRoute: typeof NeuigkeitenSlugRoute
   RegattenSlugRoute: typeof RegattenSlugRoute
-  VereinVorstandRoute: typeof VereinVorstandRoute
   GalerieIndexRoute: typeof GalerieIndexRoute
   NeuigkeitenIndexRoute: typeof NeuigkeitenIndexRoute
   RegattenIndexRoute: typeof RegattenIndexRoute
@@ -297,13 +271,6 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/anleitungen': {
-      id: '/anleitungen'
-      path: '/anleitungen'
-      fullPath: '/anleitungen'
-      preLoaderRoute: typeof AnleitungenRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/datenschutz': {
@@ -425,19 +392,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VereinIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/verein/vorstand': {
-      id: '/verein/vorstand'
-      path: '/verein/vorstand'
-      fullPath: '/verein/vorstand'
-      preLoaderRoute: typeof VereinVorstandRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AnleitungenRoute: AnleitungenRoute,
   DatenschutzRoute: DatenschutzRoute,
   ImpressumRoute: ImpressumRoute,
   JugendRoute: JugendRoute,
@@ -451,7 +410,6 @@ const rootRouteChildren: RootRouteChildren = {
   GalerieSlugRoute: GalerieSlugRoute,
   NeuigkeitenSlugRoute: NeuigkeitenSlugRoute,
   RegattenSlugRoute: RegattenSlugRoute,
-  VereinVorstandRoute: VereinVorstandRoute,
   GalerieIndexRoute: GalerieIndexRoute,
   NeuigkeitenIndexRoute: NeuigkeitenIndexRoute,
   RegattenIndexRoute: RegattenIndexRoute,

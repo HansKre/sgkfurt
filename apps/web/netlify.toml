@@ -25,7 +25,7 @@
 
 [[redirects]]
   from = "/vorstand.html"
-  to = "/verein/vorstand"
+  to = "/verein#vorstand"
   status = 301
   force = true
 
@@ -67,7 +67,20 @@
 
 [[redirects]]
   from = "/anleitungen.html"
-  to = "/anleitungen"
+  to = "/verein#anleitungen"
+  status = 301
+  force = true
+
+# Frühere Unterseiten, jetzt Abschnitte auf /verein
+[[redirects]]
+  from = "/verein/vorstand"
+  to = "/verein#vorstand"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/anleitungen"
+  to = "/verein#anleitungen"
   status = 301
   force = true
 
@@ -80,13 +93,13 @@
 
 [[redirects]]
   from = "/Aufbauanleitung_Laser_V2.pdf"
-  to = "/anleitungen"
+  to = "/verein#anleitungen"
   status = 301
   force = true
 
 [[redirects]]
   from = "/Aufbauanleitung_TigerEnte.pdf"
-  to = "/anleitungen"
+  to = "/verein#anleitungen"
   status = 301
   force = true
 
