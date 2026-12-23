@@ -53,7 +53,15 @@ const settings: NonNullable<SITE_SETTINGS_QUERY_RESULT> = {
   iban: 'DE96611616960263741001',
   bic: 'GENODES1NHB',
   bankName: 'Volksbank Filder',
-  heroImage: null,
+  // Offline-Fixtures haben keine Sanity-Assets: der Hero zeigt dann nur den Hintergrund.
+  heroImage: {
+    asset: null,
+    hotspot: null,
+    crop: null,
+    alt: 'Jollen mit gesetzten Segeln auf der Wiese am Baggersee vor dem Absegeln',
+    lqip: null,
+    dimensions: null,
+  },
   description:
     'Segeln auf dem Baggersee Kirchentellinsfurt: Regatten, Kindersegeln, Vereinsboote und Gemeinschaft seit 1969.',
   externalLinks: [
@@ -77,6 +85,12 @@ const settings: NonNullable<SITE_SETTINGS_QUERY_RESULT> = {
     },
     { _key: 'm3', label: 'SGK-Gelände', url: 'https://maps.app.goo.gl/9mnR8akXDiGDyvt9A' },
   ],
+  siteMap: {
+    url: 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600"%3E%3Crect width="800" height="600" fill="%23cfe3ec"/%3E%3C/svg%3E',
+    alt: 'Lageplan: SGK-Gelände am Baggersee Kirchentellinsfurt zwischen B 27 und Neckar',
+    caption: 'Das Vereinsgelände liegt am Baggersee zwischen Kirchentellinsfurt und dem Neckar.',
+    dimensions: { width: 800, height: 600 },
+  },
   memberCount: 125,
   seasonStatusEnabled: true,
   seasonStatusTitle: null,

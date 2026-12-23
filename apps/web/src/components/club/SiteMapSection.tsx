@@ -8,16 +8,17 @@ type Settings = NonNullable<SITE_SETTINGS_QUERY_RESULT>
 
 type Props = {
   tone: SectionTone
+  siteMap: Settings['siteMap'] | null
   links: Settings['externalLinks']
   mapLinks: Settings['mapLinks']
 }
 
-export function SiteMapSection({ links, mapLinks, tone }: Props) {
+export function SiteMapSection({ siteMap, links, mapLinks, tone }: Props) {
   return (
     <Section title="Lageplan" titleId="lageplan" tone={tone}>
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-[2fr_1fr]">
         <div data-testid="site-map-column" className="space-y-8">
-          <SiteMap />
+          {siteMap ? <SiteMap siteMap={siteMap} /> : null}
           <MapLinks links={mapLinks} />
         </div>
         <WeatherLinks links={links} />

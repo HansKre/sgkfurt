@@ -34,10 +34,7 @@ function YouthPage() {
   const { data: downloads } = useSuspenseQuery(downloadsQuery('jugend'))
   return (
     <div data-testid="youth-page">
-      <PageHeader
-        title={page?.title ?? 'Jugend & Kindersegeln'}
-        intro={page?.intro ?? 'Kindersegeln jeden Freitag ab 15:30 Uhr während der Saison.'}
-      >
+      <PageHeader title={page?.title} intro={page?.intro}>
         <div className="mb-6">
           <LinkButton to="/mitmachen" search={{ anliegen: 'schnuppersegeln' }}>
             Schnuppersegeln anfragen

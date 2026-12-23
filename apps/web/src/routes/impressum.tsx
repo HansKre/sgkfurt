@@ -13,5 +13,5 @@ export const Route = createFileRoute('/impressum')({
 
 function ImprintPage() {
   const { data: page } = useSuspenseQuery(pageQuery('impressum'))
-  return <LegalPage page={page} fallbackTitle="Impressum" />
+  return <LegalPage page={page} />
 }

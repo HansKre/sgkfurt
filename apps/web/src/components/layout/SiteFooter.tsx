@@ -20,8 +20,7 @@ export function SiteFooter({ settings }: Props) {
       </Container>
       <div className="border-t border-white/10">
         <Container className="py-4 text-sm text-pretty">
-          © {new Date().getFullYear()}{' '}
-          {settings?.clubName ?? 'Segler-Gemeinschaft Kirchentellinsfurt e. V.'}
+          © {new Date().getFullYear()} {settings?.clubName}
         </Container>
       </div>
     </footer>
@@ -29,23 +28,33 @@ export function SiteFooter({ settings }: Props) {
 }
 
 function FooterContact({ settings }: Props) {
-  const email = settings?.email ?? 'vorstand@sgkfurt.de'
   return (
     <div data-testid="footer-contact" className="space-y-3">
       <Wordmark tone="light" className="block text-2xl" />
       {settings?.address ? <p className="whitespace-pre-line">{settings.address}</p> : null}
-      <a
-        href={`mailto:${email}`}
-        className="inline-flex items-center gap-2 py-1 text-wimpel hover:underline"
-      >
-        <Mail aria-hidden className="size-4" /> {email}
-      </a>
+      {settings?.email ? <FooterEmail email={settings.email} /> : null}
       {settings?.associations && settings.associations.length > 0 ? (
         <p className="text-sm">
           Mitglied im {settings.associations.map((association) => association.label).join(' und ')}
         </p>
       ) : null}
     </div>
+  )
+}
+
+type FooterEmailProps = {
+  email: string
+}
+
+function FooterEmail({ email }: FooterEmailProps) {
+  return (
+    <a
+      data-testid="footer-email"
+      href={`mailto:${email}`}
+      className="inline-flex items-center gap-2 py-1 text-wimpel hover:underline"
+    >
+      <Mail aria-hidden className="size-4" /> {email}
+    </a>
   )
 }
 

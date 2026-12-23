@@ -43,6 +43,13 @@ No global CLI: always `pnpm --filter studio exec sanity …` from the repo root 
 | Backup              | `datasets export production <file>.tar.gz`                                                 |
 | Types               | after schema changes: `pnpm typegen` (repo root)                                           |
 
+**No silent fallbacks.** Everything visitors see (texts, images, addresses, recipients) comes
+from Sanity and is visible there. Never add a hard-coded default in the web code (`?? 'text'`,
+`/public/*.jpg` as substitute image) for a value that could be maintained in the studio. Instead:
+mark the field `required()` in the schema, set the current value in Sanity, and render nothing
+(or throw for server logic) when it is missing. Static assets in `apps/web/public` only for
+branding/technical files (logo, favicon, OG default). Unclear cases: ask the user.
+
 The legacy migration is finished and its script removed (restorable from commit `6b8ed4b`).
 Never re-import legacy data: it would overwrite content maintained in the studio.
 

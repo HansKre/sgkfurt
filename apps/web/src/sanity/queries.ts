@@ -40,6 +40,7 @@ export const SITE_SETTINGS_QUERY = defineQuery(`
     description,
     externalLinks[]{_key, label, url},
     mapLinks[]{_key, label, url},
+    siteMap{"url": asset->url, alt, caption, "dimensions": asset->metadata.dimensions{width, height}},
     memberCount,
     seasonStatusEnabled,
     seasonStatusTitle,

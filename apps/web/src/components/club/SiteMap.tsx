@@ -1,16 +1,25 @@
 import { Maximize2 } from 'lucide-react'
+import type { SITE_SETTINGS_QUERY_RESULT } from '~/sanity/sanity.types'
 
-const SRC = '/lageplan.svg'
+type Props = {
+  siteMap: NonNullable<NonNullable<SITE_SETTINGS_QUERY_RESULT>['siteMap']>
+}
 
-export function SiteMap() {
+export function SiteMap({ siteMap }: Props) {
+  if (!siteMap.url) return null
   return (
     <figure data-testid="site-map">
-      <a href={SRC} target="_blank" rel="noopener" className="group relative block max-w-3xl">
+      <a
+        href={siteMap.url}
+        target="_blank"
+        rel="noopener"
+        className="group relative block max-w-3xl"
+      >
         <img
-          src={SRC}
-          alt="Lageplan: SGK-Gelände am Baggersee Kirchentellinsfurt zwischen B 27 und Neckar"
-          width={800}
-          height={600}
+          src={siteMap.url}
+          alt={siteMap.alt}
+          width={siteMap.dimensions?.width}
+          height={siteMap.dimensions?.height}
           loading="lazy"
           className="h-auto w-full rounded-image bg-white ring-1 ring-kiesgrau-dunkel"
         />
@@ -19,9 +28,9 @@ export function SiteMap() {
           <span className="sr-only">(öffnet neues Fenster)</span>
         </span>
       </a>
-      <figcaption className="mt-2 text-sm text-tinte-leise">
-        Das Vereinsgelände liegt am Baggersee zwischen Kirchentellinsfurt und dem Neckar.
-      </figcaption>
+      {siteMap.caption ? (
+        <figcaption className="mt-2 text-sm text-tinte-leise">{siteMap.caption}</figcaption>
+      ) : null}
     </figure>
   )
 }

@@ -35,7 +35,7 @@ function HomePage() {
   const { data: events } = useSuspenseQuery(upcomingEventsQuery(HOME_EVENT_COUNT))
   return (
     <div data-testid="home-page">
-      <Hero image={settings?.heroImage} description={settings?.description ?? SITE_DESCRIPTION} />
+      <Hero image={settings?.heroImage} description={settings?.description} />
       <LakeStatusBar nextEvent={events[0]} now={new Date()} season={settings} />
       <Section
         title="Neuigkeiten"
