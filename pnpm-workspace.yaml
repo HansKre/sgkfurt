@@ -1,7 +1,6 @@
 packages:
   - apps/*
   - studio
-  - scripts
 allowBuilds:
   esbuild: true
 patchedDependencies:

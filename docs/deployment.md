@@ -24,36 +24,10 @@ Website (`apps/web`, TanStack Start) läuft auf **Netlify**, Inhalte kommen aus 
 
 ## 2. Altdaten importieren
 
-Das Skript liest die alte Seite (live oder aus einer gespiegelten Kopie) und schreibt
-`migration-output/legacy.ndjson` plus `migration-output/_redirects`.
-
-```sh
-pnpm --filter scripts migrate                       # lädt www.sgkfurt.de live
-pnpm --filter scripts migrate --source ./spiegel    # oder lokale Kopie (Galerien unter g/Bilder_*.html)
-```
-
-Vor dem Import Kontingent des Sanity-Plans prüfen (≈ 1 400 Galeriefotos + 3 PDFs).
-Bilder und PDFs lädt die Sanity CLI (`@sanity/import`) beim Import lokal von `www.sgkfurt.de`
-herunter und dann zu Sanity hoch (≈ 370 MB je Richtung) – die alte Seite muss dafür noch
-erreichbar sein. Der alte Server ist langsam (bis 15 s pro Bild), der Import dauert über eine
-Stunde; Bilder, die dabei scheitern, fehlen nur im Dokument (`--allow-failing-assets`). Danach
-auf fehlende Bilder prüfen und betroffene Dokumente einzeln erneut importieren (bereits
-vorhandene Bilder erkennt Sanity am Hash und lädt sie nicht doppelt hoch).
-
-```sh
-cd studio
-pnpm exec sanity dataset import ../migration-output/legacy.ndjson production --replace --allow-failing-assets
-```
-
-- IDs sind deterministisch (`legacy-…`, `page-<key>`, `siteSettings`): ein erneuter Import
-  überschreibt statt zu duplizieren. Achtung: `--replace` überschreibt auch im Studio
-  geänderte Dokumente gleicher ID – inzwischen gesetzt sind u. a. Titelbilder der
-  Neuigkeiten und Galerien sowie deren Alternativtexte.
-- Tippfehler der alten Seite korrigiert das Skript beim Übernehmen
-  (`scripts/migrate-legacy/corrections.ts`); weitere Korrekturen dort ergänzen.
-- Danach prüfen: Datenschutzerklärung (**Entwurf**, vom Vorstand prüfen lassen),
-  Impressum, Beitragstabelle, Bild-Alternativtexte, Titelbilder der Neuigkeiten.
-- Neue `_redirects` nach `apps/web/public/_redirects` kopieren, falls sich Galerien geändert haben.
+Abgeschlossen (Dezember 2026): Alle Inhalte der alten Seite liegen im Dataset `production`.
+Das Migrationsskript wurde danach entfernt, damit kein erneuter Import (`--replace`) die im
+Studio gepflegten Inhalte überschreibt. Wiederherstellen bei Bedarf:
+`git checkout 6b8ed4b -- scripts` (dort auch Import-Befehl und Hinweise).
 
 ## 3. Netlify
 

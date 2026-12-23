@@ -8,7 +8,7 @@
 
 # ---------------------------------------------------------------------------
 # Weiterleitungen der alten Seite (www.sgkfurt.de/*.html) – 301 für SEO.
-# Galerie-Ordner (Bilder_*/) werden vom Migrationsskript in public/_redirects
+# Galerie-Ordner (Bilder_*/) wurden einmalig vom Migrationsskript in public/_redirects
 # auf die jeweiligen /galerie/<slug>-Seiten abgebildet.
 # ---------------------------------------------------------------------------
 [[redirects]]

@@ -168,18 +168,16 @@ flowchart LR
   RD -->|kopieren| WEB["Website"]
 ```
 
-1. Das Skript liest die alte Seite und zerlegt sie in Neuigkeiten, Termine, Regatten,
-   Galerien, Vorstand, Boote, Downloads und feste Seiten.
-2. Diese Inhalte werden mit der Sanity-Kommandozeile importiert. Sie lädt Bilder und PDFs auf
-   dem eigenen Rechner von der alten Seite herunter und dann zu Sanity hoch – **die alte Seite
-   muss dafür noch online sein**.
-3. Jeder Inhalt hat eine feste Kennung. Ein zweiter Import überschreibt daher, statt
-   Dinge doppelt anzulegen – überschreibt aber auch Änderungen, die im Studio gemacht wurden.
-4. Die Datenschutzerklärung wird nur als **Entwurf** angelegt und muss vom Vorstand
-   geprüft werden. Danach auch Impressum, Beitragstabelle, Alternativtexte und Titelbilder
-   prüfen.
+1. Das Skript las die alte Seite und zerlegte sie in Neuigkeiten, Termine, Regatten,
+   Galerien, Vorstand, Boote, Downloads und feste Seiten; Tippfehler wurden dabei korrigiert.
+2. Die Sanity-Kommandozeile importierte die Inhalte und lud Bilder und PDFs von der alten
+   Seite zu Sanity hoch.
+3. Danach wurden im Studio Titelbilder, Alternativtexte und Bildauswahl ergänzt.
 
-Befehle: [docs/deployment.md → Altdaten importieren](docs/deployment.md#2-altdaten-importieren).
+**Die Migration ist abgeschlossen (Dezember 2026).** Das Skript wurde anschließend aus dem
+Repository entfernt, damit ein erneuter Import nicht versehentlich die im Studio gepflegten
+Inhalte überschreibt. Inhalte werden ab jetzt nur noch im Studio gepflegt. Bei Bedarf lässt
+sich das Skript aus der Git-Historie wiederherstellen: `git checkout 6b8ed4b -- scripts`.
 
 ## So funktioniert die Website (Architektur)
 
@@ -265,22 +263,10 @@ pnpm typegen      # Sanity-Typen nach Schemaänderungen neu erzeugen
 - **Feste Weiterleitungen** (alte `.html`-Seiten, Auffangregel `/Bilder_*`, Apex → `www`)
   stehen in `apps/web/netlify.toml` unter `[[redirects]]`.
 - **Galerie-Weiterleitungen** stehen in `apps/web/public/_redirects`. Die Datei erzeugt das
-  Migrationsskript; sie landet beim Build in `dist/client`.
+  (inzwischen entfernten) Migrationsskript; sie landet beim Build in `dist/client`.
 - `force = true` bzw. `301!` heißt: Netlify leitet um, **auch wenn** unter der alten Adresse
   noch eine Datei läge.
 - `apps/web/src/lib/redirects.test.ts` prüft, dass die Regeln vorhanden sind.
-
-### Migration im Code
-
-Skript unter `scripts/migrate-legacy` (Parser pro Inhaltstyp in `parsers/`). Ausgabe:
-`migration-output/legacy.ndjson` und `migration-output/_redirects`.
-
-```sh
-pnpm --filter scripts migrate                       # liest www.sgkfurt.de live
-pnpm --filter scripts migrate --source ./spiegel    # oder eine lokale Kopie
-```
-
-Import und Checkliste: [docs/deployment.md](docs/deployment.md#2-altdaten-importieren).
 
 ## Deployment & Releases
 
@@ -302,7 +288,7 @@ Import und Checkliste: [docs/deployment.md](docs/deployment.md#2-altdaten-import
 ```text
 apps/web/                 Website
   netlify.toml            Build, Weiterleitungen, Sicherheits-Header
-  public/_redirects       generierte Galerie-Weiterleitungen
+  public/_redirects       Galerie-Weiterleitungen (einmalig generiert)
   src/routes/             eine Datei = eine Seite (Adresse)
   src/components/         wiederverwendbare Bausteine, nach Thema sortiert
   src/server/             Server-Funktionen: Inhalte laden, Kontaktformular, Cache
@@ -312,7 +298,6 @@ apps/web/                 Website
 studio/                   Sanity Studio
   schemaTypes/            Aufbau der Inhalte (welche Felder ein Termin hat usw.)
   structure.ts            Menü im Studio
-scripts/migrate-legacy/   Übernahme der alten Seite
 docs/deployment.md        Einrichtung von Sanity, Netlify, Resend, Umami
 .github/workflows/ci.yml  Automatische Prüfungen
 ```

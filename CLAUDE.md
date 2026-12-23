@@ -32,17 +32,19 @@ CORS, webhooks, invites, branches, commits, push, PRs, CI fixes).
 No global CLI: always `pnpm --filter studio exec sanity …` from the repo root (or
 `pnpm exec sanity …` inside `studio/`). Project ID and dataset come from `studio/sanity.cli.ts`.
 
-| Task                 | Command                                                                                    |
-| -------------------- | ------------------------------------------------------------------------------------------ |
-| Projects / datasets  | `projects list`, `datasets list`, `datasets create <name>`                                 |
-| Deploy studio        | `deploy` (hostname `sgkfurt`, `appId` in `sanity.cli.ts`)                                  |
-| CORS                 | `cors list`, `cors add http://localhost:3333 --credentials`                                |
-| Members              | `users list`, `users invite <mail> --role editor` (admin for 1–2 people only)              |
-| Webhooks             | `hooks list`, `hooks create` (target: Netlify build hook), `hooks logs`                    |
-| Import legacy data   | `datasets import ../migration-output/legacy.ndjson production --allow-failing-assets`      |
-| Documents            | `documents query '<GROQ>'`, `documents get <id>`, `documents create`, `documents validate` |
-| Backup before import | `datasets export production <file>.tar.gz`                                                 |
-| Types                | after schema changes: `pnpm typegen` (repo root)                                           |
+| Task                | Command                                                                                    |
+| ------------------- | ------------------------------------------------------------------------------------------ |
+| Projects / datasets | `projects list`, `datasets list`, `datasets create <name>`                                 |
+| Deploy studio       | `deploy` (hostname `sgkfurt`, `appId` in `sanity.cli.ts`)                                  |
+| CORS                | `cors list`, `cors add http://localhost:3333 --credentials`                                |
+| Members             | `users list`, `users invite <mail> --role editor` (admin for 1–2 people only)              |
+| Webhooks            | `hooks list`, `hooks create` (target: Netlify build hook), `hooks logs`                    |
+| Documents           | `documents query '<GROQ>'`, `documents get <id>`, `documents create`, `documents validate` |
+| Backup              | `datasets export production <file>.tar.gz`                                                 |
+| Types               | after schema changes: `pnpm typegen` (repo root)                                           |
+
+The legacy migration is finished and its script removed (restorable from commit `6b8ed4b`).
+Never re-import legacy data: it would overwrite content maintained in the studio.
 
 `hooks create` may be interactive. If it blocks, create the hook via the Sanity API
 (`https://api.sanity.io/v2021-10-04/hooks/projects/<id>`) using the token from
