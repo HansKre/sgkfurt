@@ -4,3 +4,5 @@ packages:
   - scripts
 allowBuilds:
   esbuild: true
+patchedDependencies:
+  '@sanity/cli-build@7.7.5': patches/@sanity__cli-build@7.7.5.patch

@@ -1,0 +1,17 @@
+diff --git a/dist/actions/build/vite/plugin-sanity-vendor-chunks.js b/dist/actions/build/vite/plugin-sanity-vendor-chunks.js
+index 821159c3756200f3fc2a3d2429acf8484c71812c..57d92000a4025e31dc5aa9ffc10ba9173936c86e 100644
+--- a/dist/actions/build/vite/plugin-sanity-vendor-chunks.js
++++ b/dist/actions/build/vite/plugin-sanity-vendor-chunks.js
+@@ -53,12 +53,6 @@ export function sanityVendorChunks({ imports, vendor }) {
+         configEnvironment: (name)=>name === 'client' ? {
+                 build: {
+                     rolldownOptions: {
+-                        // Expose Rolldown's native MagicString on `renderChunk`'s `meta` so
+-                        // the vendor named-exports plugin can edit chunks without a JS
+-                        // dependency.
+-                        experimental: {
+-                            nativeMagicString: true
+-                        },
+                         // App-style builds default to `preserveEntrySignatures: false`, which
+                         // treeshakes the exports off entry chunks. Vendor chunks are loaded by
+                         // the browser via the import map, so their exports must survive (e.g.
