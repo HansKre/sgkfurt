@@ -119,7 +119,7 @@ export const REGATTA_DETAIL_QUERY = defineQuery(`
 `)
 
 export const GALLERY_LIST_QUERY = defineQuery(`
-  *[_type == "gallery" && defined(slug.current)] | order(date desc){
+  *[_type == "gallery" && defined(slug.current) && count(images) > 0] | order(date desc){
     _id,
     title,
     "slug": slug.current,

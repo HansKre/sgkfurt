@@ -303,16 +303,18 @@ const fixtures: FixtureMap = {
     })),
   [REGATTA_DETAIL_QUERY]: (params) =>
     regattas.find((regatta) => regatta.slug === str(params, 'slug')) ?? null,
-  [GALLERY_LIST_QUERY]: () => [
-    {
-      _id: 'g-absegeln-2025',
-      title: 'Absegeln 2025',
-      slug: 'absegeln-2025',
-      date: '2025-10-12',
-      imageCount: 0,
-      cover: null,
-    },
-  ],
+  // Wie die Query: Alben ohne Fotos werden nicht gelistet.
+  [GALLERY_LIST_QUERY]: () =>
+    [
+      {
+        _id: 'g-absegeln-2025',
+        title: 'Absegeln 2025',
+        slug: 'absegeln-2025',
+        date: '2025-10-12',
+        imageCount: 0,
+        cover: null,
+      },
+    ].filter((album) => album.imageCount > 0),
   [GALLERY_DETAIL_QUERY]: (params) =>
     str(params, 'slug') === 'absegeln-2025'
       ? {
