@@ -9,6 +9,7 @@ import { SiteHeader } from '~/components/layout/SiteHeader'
 import { SkipLink } from '~/components/layout/SkipLink'
 import { analyticsScripts } from '~/lib/analytics'
 import { siteUrl } from '~/lib/head'
+import { headCleanupScript } from '~/lib/headCleanup'
 import { organizationJsonLd, serializeJsonLd } from '~/lib/jsonLd'
 import { SITE_NAME } from '~/lib/site'
 import { siteSettingsQuery } from '~/queries/content'
@@ -35,6 +36,7 @@ export const Route = createRootRouteWithContext<RouterContext>()({
       { rel: 'alternate', type: 'text/calendar', href: '/termine.ics', title: 'Termine' },
     ],
     scripts: [
+      { children: headCleanupScript },
       { type: 'application/ld+json', children: serializeJsonLd(organizationJsonLd(siteUrl())) },
       ...analyticsScripts(),
     ],
