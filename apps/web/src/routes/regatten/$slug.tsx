@@ -92,10 +92,11 @@ function RegattaResults({ regatta }: SectionProps) {
 }
 
 function RegattaGalleryLink({ regatta }: SectionProps) {
-  if (!regatta.gallery?.slug) return null
+  const gallery = regatta.gallery
+  if (!gallery?.slug || !gallery.imageCount) return null
   return (
-    <LinkButton to="/galerie/$slug" params={{ slug: regatta.gallery.slug }} variant="secondary">
-      <Images aria-hidden className="size-5" /> Fotos ansehen ({regatta.gallery.imageCount ?? 0})
+    <LinkButton to="/galerie/$slug" params={{ slug: gallery.slug }} variant="secondary">
+      <Images aria-hidden className="size-5" /> Fotos ansehen ({gallery.imageCount})
     </LinkButton>
   )
 }
