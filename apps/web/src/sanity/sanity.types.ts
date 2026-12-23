@@ -829,6 +829,11 @@ export type DOWNLOADS_QUERY_RESULT = Array<{
 }>
 
 // Source: ../apps/web/src/sanity/queries.ts
+// Variable: DOWNLOAD_URL_QUERY
+// Query: *[_type == "download" && _id == $id][0].file.asset->url
+export type DOWNLOAD_URL_QUERY_RESULT = string | null
+
+// Source: ../apps/web/src/sanity/queries.ts
 // Variable: PAGE_QUERY
 // Query: *[_type == "page" && key == $key][0]{    _id,    title,    intro,    heroImage{  asset,  hotspot,  crop,  alt,  "lqip": asset->metadata.lqip,  "dimensions": asset->metadata.dimensions{width, height}},    body[]{  _key,  _type,  _type == "block" => {children, style, listItem, level, markDefs},  _type == "imageWithAlt" => {  asset,  hotspot,  crop,  alt,  "lqip": asset->metadata.lqip,  "dimensions": asset->metadata.dimensions{width, height}, caption}},    seo{description, image{asset, hotspot, crop}}  }
 export type PAGE_QUERY_RESULT = {
@@ -929,6 +934,7 @@ declare global {
     '\n  *[_type == "boardMember"] | order(order asc){\n    _id,\n    role,\n    name,\n    email,\n    phone,\n    photo{\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions{width, height}\n}\n  }\n': BOARD_MEMBERS_QUERY_RESULT
     '\n  *[_type == "boat"] | order(order asc){\n    _id,\n    name,\n    nickname,\n    count,\n    description,\n    photo{\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions{width, height}\n}\n  }\n': BOATS_QUERY_RESULT
     '\n  *[_type == "download" && ($category == null || category == $category)] | order(title asc){\n    _id,\n    title,\n    description,\n    category,\n    "url": file.asset->url,\n    "size": file.asset->size,\n    "extension": file.asset->extension\n  }\n': DOWNLOADS_QUERY_RESULT
+    '\n  *[_type == "download" && _id == $id][0].file.asset->url\n': DOWNLOAD_URL_QUERY_RESULT
     '\n  *[_type == "page" && key == $key][0]{\n    _id,\n    title,\n    intro,\n    heroImage{\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions{width, height}\n},\n    body[]{\n  _key,\n  _type,\n  _type == "block" => {children, style, listItem, level, markDefs},\n  _type == "imageWithAlt" => {\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions{width, height}\n, caption}\n},\n    seo{description, image{asset, hotspot, crop}}\n  }\n': PAGE_QUERY_RESULT
     '{\n  "news": *[_type == "news" && defined(slug.current)]{"slug": slug.current, _updatedAt},\n  "regattas": *[_type == "regatta" && defined(slug.current)]{"slug": slug.current, _updatedAt},\n  "galleries": *[_type == "gallery" && defined(slug.current)]{"slug": slug.current, _updatedAt}\n}': SITEMAP_QUERY_RESULT
     '*[_type == "siteSettings" && _id == "siteSettings"][0].formRecipient': FORM_RECIPIENT_QUERY_RESULT

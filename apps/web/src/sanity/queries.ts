@@ -173,6 +173,10 @@ export const DOWNLOADS_QUERY = defineQuery(`
   }
 `)
 
+export const DOWNLOAD_URL_QUERY = defineQuery(`
+  *[_type == "download" && _id == $id][0].file.asset->url
+`)
+
 export const PAGE_QUERY = defineQuery(`
   *[_type == "page" && key == $key][0]{
     _id,

@@ -15,7 +15,7 @@ const LINKS: QuickLink[] = [
   },
   {
     title: 'Regatten',
-    text: 'An- und Absegeln mit Ergebnistafel seit 2015.',
+    text: 'An- und Absegeln mit Ergebnistafel seit 2014.',
     to: '/regatten',
   },
   {

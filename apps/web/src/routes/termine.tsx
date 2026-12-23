@@ -3,6 +3,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { EmptyState } from '~/components/common/EmptyState'
 import { CalendarSubscribe } from '~/components/events/CalendarSubscribe'
 import { EventMonthGroups } from '~/components/events/EventMonthGroups'
+import { RecurringEvents } from '~/components/events/RecurringEvents'
 import { Container } from '~/components/ui/Container'
 import { PageHeader } from '~/components/ui/PageHeader'
 import { pageHead, siteUrl } from '~/lib/head'
@@ -47,8 +48,9 @@ function EventsPage() {
         ) : (
           <EmptyState message="Aktuell sind keine Termine eingetragen." />
         )}
-        <div className="lg:sticky lg:top-6 lg:self-start">
+        <div data-testid="events-sidebar" className="grid gap-6 lg:sticky lg:top-6 lg:self-start">
           <CalendarSubscribe siteUrl={siteUrl()} />
+          <RecurringEvents />
         </div>
       </Container>
     </div>

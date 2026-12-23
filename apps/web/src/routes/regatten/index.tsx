@@ -14,7 +14,7 @@ export const Route = createFileRoute('/regatten/')({
     pageHead({
       title: 'Regatten',
       description:
-        'Ergebnisse von An- und Absegeln auf dem Baggersee Kirchentellinsfurt seit 2015.',
+        'Ergebnisse von An- und Absegeln auf dem Baggersee Kirchentellinsfurt seit 2014.',
       path: '/regatten',
     }),
   component: RegattaListPage,
