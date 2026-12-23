@@ -170,8 +170,9 @@ flowchart LR
 
 1. Das Skript liest die alte Seite und zerlegt sie in Neuigkeiten, Termine, Regatten,
    Galerien, Vorstand, Boote, Downloads und feste Seiten.
-2. Diese Inhalte werden in Sanity importiert. Bilder und PDFs holt Sanity dabei selbst von
-   der alten Seite – **die alte Seite muss dafür noch online sein**.
+2. Diese Inhalte werden mit der Sanity-Kommandozeile importiert. Sie lädt Bilder und PDFs auf
+   dem eigenen Rechner von der alten Seite herunter und dann zu Sanity hoch – **die alte Seite
+   muss dafür noch online sein**.
 3. Jeder Inhalt hat eine feste Kennung. Ein zweiter Import überschreibt daher, statt
    Dinge doppelt anzulegen – überschreibt aber auch Änderungen, die im Studio gemacht wurden.
 4. Die Datenschutzerklärung wird nur als **Entwurf** angelegt und muss vom Vorstand

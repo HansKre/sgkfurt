@@ -4,12 +4,14 @@
  *   pnpm --filter scripts migrate [--source <gespiegelter Ordner>] [--out <Ordner>]
  *
  * Erzeugt `legacy.ndjson` für `sanity dataset import` und `_redirects` für die
- * Galerie-Ordner. Bilder und PDFs lädt Sanity beim Import direkt von der alten Seite.
+ * Galerie-Ordner. Bilder und PDFs lädt die Sanity CLI beim Import lokal von der alten Seite
+ * herunter und zu Sanity hoch.
  */
 import { mkdir, writeFile } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import { parseArgs } from 'node:util'
 import { resetKeys } from './blocks.ts'
+import { correctDocument } from './corrections.ts'
 import {
   boardMemberDocument,
   boatDocument,
@@ -103,14 +105,19 @@ const externalLinks = anchors(mainContent(pages.verein))
 
 const regattas = parseRegattas(pages.regatta)
 const regattaDates = new Map(regattas.map((regatta) => [regatta.title, regatta.date]))
+const news = parseNews(pages.index, mapLink, new Date(), regattaDates)
+// Regatta-Berichte nennen den Jugendpokal-Sieger; Titel wie „Absegeln 2025“ = Regatta-Titel.
+const youthTrophies = new Map(news.map((item) => [item.title, item.youthTrophy]))
 
-const documents: SanityDocument[] = [
+const rawDocuments: SanityDocument[] = [
   siteSettingsDocument(parseDonationAccount(pages.spenden), externalLinks),
   ...parseBoard(pages.vorstand).map(boardMemberDocument),
   ...parseBoats(pages.verein).map(boatDocument),
   ...galleries.map(galleryDocument),
-  ...regattas.map((regatta) => regattaDocument(regatta, gallerySlugs)),
-  ...parseNews(pages.index, mapLink, new Date(), regattaDates).map(newsDocument),
+  ...regattas.map((regatta) =>
+    regattaDocument(regatta, gallerySlugs, youthTrophies.get(regatta.title) ?? null),
+  ),
+  ...news.map(newsDocument),
   ...parseEvents(pages.events).map(eventDocument),
   ...parseDownloads([
     { html: pages.anleitungen, url: `${source.baseUrl}/anleitungen.html` },
@@ -126,7 +133,7 @@ const documents: SanityDocument[] = [
     key: 'jugend',
     title: 'Jugend & Kindersegeln',
     intro: 'Kindersegeln jeden Freitag ab 15:30 Uhr während der Saison (außer in den Schulferien).',
-    body: youthPageBody(pages.kindersegeln, mapLink),
+    body: youthPageBody(pages.kindersegeln, mapLink, source.baseUrl),
   }),
   pageDocument({
     key: 'ferienprogramm',
@@ -145,6 +152,7 @@ const documents: SanityDocument[] = [
   }),
   pageDocument({ key: 'datenschutz', title: 'Datenschutzerklärung', body: privacyDraft() }),
 ]
+const documents = rawDocuments.map(correctDocument)
 
 const redirects = galleries
   .flatMap((gallery) => [

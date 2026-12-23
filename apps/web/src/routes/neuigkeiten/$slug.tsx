@@ -7,6 +7,7 @@ import { Container } from '~/components/ui/Container'
 import { formatDate } from '~/lib/date'
 import { pageHead, siteUrl } from '~/lib/head'
 import { articleJsonLd, breadcrumbJsonLd } from '~/lib/jsonLd'
+import { startsWithText } from '~/lib/portableText'
 import { newsDetailQuery } from '~/queries/content'
 import { ogImageUrl } from '~/sanity/image'
 import { hasAsset } from '~/sanity/imageTypes'
@@ -65,7 +66,9 @@ function NewsDetailPage() {
       </Container>
       <NewsCover post={post} />
       <Container>
-        <p className="mb-6 max-w-prose text-lg font-semibold">{post.excerpt}</p>
+        {startsWithText(post.body, post.excerpt) ? null : (
+          <p className="mb-6 max-w-prose text-lg font-semibold">{post.excerpt}</p>
+        )}
         <Prose value={post.body} />
       </Container>
     </article>

@@ -8,7 +8,7 @@ import type { LegacyGallery } from './parsers/galleries.ts'
 import type { LegacyNews } from './parsers/news.ts'
 import type { DonationAccount } from './parsers/pages.ts'
 import type { LegacyRegatta } from './parsers/regattas.ts'
-import type { Block, SanityDocument } from './types.ts'
+import type { ContentItem, SanityDocument } from './types.ts'
 
 /** Deterministische IDs: erneuter Import überschreibt statt zu duplizieren. */
 const id = (type: string, key: string) => `legacy-${type}-${slugify(key)}`
@@ -45,7 +45,11 @@ export function galleryDocument(gallery: LegacyGallery): SanityDocument {
   }
 }
 
-export function regattaDocument(regatta: LegacyRegatta, gallerySlugs: Set<string>): SanityDocument {
+export function regattaDocument(
+  regatta: LegacyRegatta,
+  gallerySlugs: Set<string>,
+  youthTrophyFromNews: string | null = null,
+): SanityDocument {
   // Der Wanderpokal wird beim Absegeln vergeben.
   const winner = regatta.title.startsWith('Absegeln')
     ? regatta.results.find((result) => result.place === 1)
@@ -58,6 +62,7 @@ export function regattaDocument(regatta: LegacyRegatta, gallerySlugs: Set<string
     date: regatta.date,
     boats: regatta.results.length,
     trophy: winner?.crew ?? null,
+    youthTrophy: regatta.youthTrophy ?? youthTrophyFromNews,
     results: regatta.results.map((result) => ({
       _type: 'regattaResult',
       _key: nextKey('r'),
@@ -89,7 +94,7 @@ export function eventDocument(event: LegacyEvent): SanityDocument {
     start: event.start,
     end: event.end,
     allDay: event.allDay,
-    location: 'SGK-Gelände, Baggersee Kirchentellinsfurt',
+    location: event.location,
     category: event.category,
     note: event.note,
   }
@@ -113,7 +118,7 @@ export function downloadDocument(download: LegacyDownload): SanityDocument {
   }
 }
 
-type PageInput = { key: string; title: string; intro?: string; body: Block[] }
+type PageInput = { key: string; title: string; intro?: string; body: ContentItem[] }
 
 export function pageDocument({ key, title, intro, body }: PageInput): SanityDocument {
   // IDs wie in der Studio-Struktur (`page-<key>`), damit die fixierten Einträge greifen.

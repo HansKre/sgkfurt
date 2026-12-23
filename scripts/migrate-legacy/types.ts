@@ -8,9 +8,17 @@ export type Block = {
   markDefs: LinkDef[]
 }
 
-/** Sanity lädt Assets beim `dataset import` anhand dieser Kennzeichnung selbst herunter. */
+/** `sanity dataset import` lädt Assets anhand dieser Kennzeichnung lokal herunter und zu Sanity hoch. */
 export type RemoteImage = { _type: string; _sanityAsset: string; alt?: string; _key?: string }
 export type RemoteFile = { _type: 'file'; _sanityAsset: string }
+export type ContentImage = {
+  _type: 'imageWithAlt'
+  _key: string
+  _sanityAsset: string
+  alt: string
+}
+/** Rich-Text-Inhalt: Textblöcke und eingebettete Bilder. */
+export type ContentItem = Block | ContentImage
 
 export type SanityDocument = { _id: string; _type: string } & Record<string, unknown>
 

@@ -3,7 +3,8 @@ import { parseBoard } from '../parsers/board.ts'
 import { parseBoats } from '../parsers/boats.ts'
 import { parseDownloads } from '../parsers/downloads.ts'
 import { ensureUniqueSlugs, parseGallery, parseGalleryLabels } from '../parsers/galleries.ts'
-import { parseNews } from '../parsers/news.ts'
+import { excerptFor, parseNews, youthTrophyFor } from '../parsers/news.ts'
+import { correctDocument } from '../corrections.ts'
 import { parseDonationAccount } from '../parsers/pages.ts'
 import { createLinkMapper } from '../links.ts'
 
@@ -156,6 +157,40 @@ describe('parseDonationAccount', () => {
       iban: 'DE96611616960263741001',
       bic: 'GENODES1NHB',
       bankName: 'Volksbank Filder',
+    })
+  })
+})
+
+describe('news texts', () => {
+  it('builds excerpts from whole sentences and ignores ordinal dots', () => {
+    const text =
+      'am 21.11.2025 fand die Jahreshauptversammlung statt. Bei den Wahlen wurden gewählt: 1. Vorstand: Georg Denninger 2. Vorstand: Roland Bürkle Sport- und Jugendwart: Christian Manthey Regattawart: Arnulf Hämmerle Kassier: Arnim Höchst'
+    expect(excerptFor(text)).toBe('Am 21.11.2025 fand die Jahreshauptversammlung statt.')
+    expect(excerptFor('Kurz und gut.')).toBe('Kurz und gut.')
+  })
+
+  it('finds the youth trophy winner', () => {
+    expect(youthTrophyFor('Der Jugendpokal ging an Otto Schäufele. Er hat')).toBe('Otto Schäufele')
+    expect(youthTrophyFor('den Jugendpokal konnte sich Nicolai Scott auf einer RS Aero')).toBe(
+      'Nicolai Scott',
+    )
+  })
+})
+
+describe('corrections', () => {
+  it('fixes typos in texts but not in ids, slugs or links', () => {
+    const doc = correctDocument({
+      _id: 'legacy-x-bootklassen',
+      _type: 'news',
+      slug: { _type: 'slug', current: 'bootklassen' },
+      title: '10 Bootklassen',
+      body: [{ markDefs: [{ href: '/Bootklassen' }], children: [{ text: 'Vaurian' }] }],
+    })
+    expect(doc).toMatchObject({
+      _id: 'legacy-x-bootklassen',
+      slug: { current: 'bootklassen' },
+      title: '10 Bootsklassen',
+      body: [{ markDefs: [{ href: '/Bootklassen' }], children: [{ text: 'Vaurien' }] }],
     })
   })
 })

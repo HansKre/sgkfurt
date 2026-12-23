@@ -9,7 +9,11 @@ export type LegacyNews = {
   publishedAt: string
   excerpt: string
   body: Block[]
+  /** Sieger des Jugendpokals, falls der Text ihn nennt. */
+  youthTrophy: string | null
 }
+
+const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1)
 
 function titleFor(text: string, year: number | null): string {
   const suffix = year ? ` ${year}` : ''
@@ -18,16 +22,40 @@ function titleFor(text: string, year: number | null): string {
   if (lower.includes('ansegel')) return `Ansegeln${suffix}`
   if (lower.includes('jahreshauptversammlung')) return `Jahreshauptversammlung${suffix}`
   if (lower.includes('schnuppersegeln')) return `Schnuppersegeln${suffix}`
-  const words = collapseWhitespace(text).split(' ').slice(0, 8).join(' ')
-  const title = words.length < collapseWhitespace(text).length ? `${words} …` : words
-  return title.charAt(0).toUpperCase() + title.slice(1)
+  // Sonst der erste Satzteil, z. B. „Wir wünschen … alles Gute“.
+  const clause = collapseWhitespace(text).split(/[,.!?:]\s/)[0] ?? text
+  const words = clause.split(' ')
+  return capitalize(words.length > 12 ? words.slice(0, 12).join(' ') : clause)
 }
 
-function excerptFor(text: string): string {
-  const clean = collapseWhitespace(text)
-  if (clean.length <= 200) return clean
+/** Ganze Sätze bis 200 Zeichen; nur ein einzelner, zu langer Satz wird gekürzt. */
+export function excerptFor(text: string): string {
+  const clean = capitalize(collapseWhitespace(text).replace(/\s+([,.])/g, '$1'))
+  // Satzende: Punkt nach einem Wort (nicht „12. Oktober“, „1. Vorstand“), dann Großbuchstabe.
+  const sentences = clean.split(/(?<=[^\d\s][.!?])\s+(?=[A-ZÄÖÜ])/)
+  let excerpt = ''
+  for (const sentence of sentences) {
+    const next = `${excerpt} ${sentence}`.trim()
+    if (next.length > 200) break
+    excerpt = next
+  }
+  if (excerpt) return excerpt
   const cut = clean.slice(0, 199)
-  return `${cut.slice(0, cut.lastIndexOf(' '))}…`
+  return `${cut.slice(0, cut.lastIndexOf(' '))} …`
+}
+
+const YOUTH_TROPHY =
+  /Jugendpokal\s+(?:ging an|konnte(?: sich)?|erhielt)\s+([A-ZÄÖÜ][\wäöüß]+ [A-ZÄÖÜ][\wäöüß]+)/
+
+export function youthTrophyFor(text: string): string | null {
+  return YOUTH_TROPHY.exec(collapseWhitespace(text))?.[1] ?? null
+}
+
+/** Großschreibung am Anfang: Die Absätze folgten auf die Anrede „Hallo Segler,“. */
+function capitalizeFirstSpan(blocks: Block[]): Block[] {
+  const span = blocks[0]?.children[0]
+  if (span) span.text = capitalize(span.text)
+  return blocks
 }
 
 const DAY_MS = 24 * 60 * 60 * 1000
@@ -75,12 +103,19 @@ export function parseNews(
     let slug = slugify(title)
     while (seenSlugs.has(slug)) slug = `${slug}-${seenSlugs.size}`
     seenSlugs.add(slug)
+    // „Gesamtergebnis“ führt bei Regatta-Berichten direkt zur Ergebnisseite.
+    const regattaPath = known ? `/regatten/${slugify(title)}` : null
+    const mapNewsLink: LinkMapper = (href) => {
+      const mapped = mapLink(href)
+      return regattaPath && mapped === '/regatten' ? regattaPath : mapped
+    }
     return {
       title,
       slug,
       publishedAt: date.toISOString(),
       excerpt: excerptFor(text),
-      body: htmlToBlocks(segment, mapLink),
+      body: capitalizeFirstSpan(htmlToBlocks(segment, mapNewsLink)),
+      youthTrophy: youthTrophyFor(text),
     }
   })
 }

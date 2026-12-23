@@ -31,7 +31,41 @@ describe('parseResultLine', () => {
   })
 })
 
+describe('parseResultLine crews', () => {
+  it('joins tab-separated crew parts without stray commas', () => {
+    expect(parseResultLine(6, 'Christian Manthey und\tOtto').crew).toBe(
+      'Christian Manthey und Otto',
+    )
+    expect(parseResultLine(10, 'Johannes Sprondel,\tKatharina + Mattes Sprondel').crew).toBe(
+      'Johannes Sprondel, Katharina + Mattes Sprondel',
+    )
+    expect(parseResultLine(12, 'Georg Denninger\tund Achim Sieder').crew).toBe(
+      'Georg Denninger und Achim Sieder',
+    )
+  })
+
+  it('takes a trailing boat class from tab-separated lines', () => {
+    expect(parseResultLine(7, 'Martin Handel\tChristan Manthey\t505')).toMatchObject({
+      crew: 'Martin Handel, Christan Manthey',
+      boatClass: '505',
+    })
+    expect(parseResultLine(4, 'Christian Manthey\tJona (J) Otto (J) -\t420er ')).toMatchObject({
+      crew: 'Christian Manthey, Jona (J) Otto (J)',
+      boatClass: '420er',
+    })
+  })
+})
+
 describe('parseRegattas', () => {
+  it('reads the youth trophy note', () => {
+    const [regatta] = parseRegattas(
+      page(`Ansegeln 22. April 2018<br>1. Arnulf Hämmerle - Laser<br>
+        5. Kai und Pia Ortlieb - Teeny - Jugendpokalsieger<br>`),
+    )
+    expect(regatta?.youthTrophy).toBe('Kai und Pia Ortlieb')
+    expect(regatta?.results[1]).toMatchObject({ crew: 'Kai und Pia Ortlieb', boatClass: 'Teeny' })
+  })
+
   it('splits sections into regattas and prefers the section year', () => {
     const regattas = parseRegattas(
       page(`<h3>Ergebnis der Wettfahrten 2019</h3>

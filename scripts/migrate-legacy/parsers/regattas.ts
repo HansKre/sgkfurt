@@ -13,6 +13,21 @@ export type LegacyRegatta = {
   slug: string
   date: string
   results: LegacyResult[]
+  /** Sieger des Jugendpokals, falls in der Ergebnisliste vermerkt. */
+  youthTrophy: string | null
+}
+
+/** Bootsklassen, die ohne Trennzeichen am Ende einer tab-getrennten Zeile stehen. */
+const BOAT_CLASS =
+  /^(\d{3}(?:er)?|RS\s?\d+|Opti|Laser.*|Teeny|Finn|Korsar|Holzboot|Eigenbau|Vaurien)$/i
+
+/** Tab-getrennte Crewteile: „Manthey und⇥Otto“, „Sprondel,⇥Katharina“, „Denninger⇥und Sieder“. */
+function joinCrew(parts: string[]): string {
+  return parts.reduce((crew, part) => {
+    if (!crew) return part
+    if (/(\bund|[,+&])$/.test(crew) || /^(und\b|[+&])/.test(part)) return `${crew} ${part}`
+    return `${crew}, ${part}`
+  }, '')
 }
 
 const HEADER = /^(An|Ab)segeln(?:\s+am)?\s+(\d{1,2})\.\s*([A-Za-zä]+)\s+(\d{4})/i
@@ -21,22 +36,29 @@ const RESULT = /^(\d{1,2})\. ([\s\S]+)$/
 
 /** „Name auf Klasse / Boot“, „Name - Klasse“ oder nur „Name“. */
 export function parseResultLine(place: number, rest: string): LegacyResult {
-  const text = collapseWhitespace(rest).replace(/\s*-\s*$/, '')
-  const onBoat = /^(.+?)\s+auf\s+(.+)$/i.exec(text)
-  const dashed = /^(.+?)\s+-\s*(\S.*)$/.exec(text)
-  // Ohne Bootsangabe trennen Tabs mehrere Crewmitglieder.
-  const crewOnly = rest.split(/\t+/).map(collapseWhitespace).filter(Boolean).join(', ')
+  const raw = rest.replace(/[\s-]+$/, '')
+  // Tabs trennen Crewmitglieder; ohne Trennzeichen kann der letzte Teil die Bootsklasse sein.
+  const tabParts = (segment: string) =>
+    segment
+      .split(/\t+/)
+      .map(collapseWhitespace)
+      .filter((part) => part && part !== '-')
+  const onBoat = /^([\s\S]+?)\s+auf\s+(\S[\s\S]*)$/i.exec(raw)
+  const dashed = /^([\s\S]+?)\s+-\s*(\S[\s\S]*)$/.exec(raw)
+  const parts = tabParts(raw)
+  const trailingClass = parts.length > 1 && BOAT_CLASS.test(parts.at(-1) ?? '') ? parts.pop() : null
   const [crew, boat] = onBoat
-    ? [onBoat[1], onBoat[2]]
+    ? [joinCrew(tabParts(onBoat[1] ?? '')), onBoat[2]]
     : dashed
-      ? [dashed[1], dashed[2]]
-      : [crewOnly, null]
+      ? [joinCrew(tabParts(dashed[1] ?? '')), dashed[2]]
+      : [joinCrew(parts), trailingClass ?? null]
+  const text = collapseWhitespace(raw)
   const [boatClass, boatName] = boat
     ? boat.split(/\s+\/\s+/).map((part) => collapseWhitespace(part))
     : [null, null]
   return {
     place,
-    crew: collapseWhitespace(crew ?? text).replace(/\s+und$/, ''),
+    crew: collapseWhitespace(crew || text).replace(/\s+und$/, ''),
     boatClass: boatClass?.length ? boatClass : null,
     boatName: boatName?.length ? boatName : null,
   }
@@ -76,13 +98,18 @@ export function parseRegattas(html: string): LegacyRegatta[] {
         slug: slugify(title),
         date: toIsoDate({ year, month, day: Number(header[2]) }),
         results: [],
+        youthTrophy: null,
       }
       regattas.push(current)
       continue
     }
     const result = RESULT.exec(line.replace(/^(\d{1,2})\.\t+/, '$1. '))
     if (current && result) {
-      current.results.push(parseResultLine(Number(result[1]), result[2] ?? ''))
+      const youth = /\s+-\s+Jugendpokalsieger\s*$/i
+      const rest = result[2] ?? ''
+      const parsed = parseResultLine(Number(result[1]), rest.replace(youth, ''))
+      if (youth.test(rest)) current.youthTrophy = parsed.crew
+      current.results.push(parsed)
     }
   }
 

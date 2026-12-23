@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { type RichTextInput, toPlainText, toPortableText } from './portableText'
+import { type RichTextInput, startsWithText, toPlainText, toPortableText } from './portableText'
 
 const input: RichTextInput = [
   {
@@ -57,5 +57,14 @@ describe('toPortableText', () => {
 describe('toPlainText', () => {
   it('joins block text', () => {
     expect(toPlainText(input)).toBe('Hallo Punkt')
+  })
+})
+
+describe('startsWithText', () => {
+  it('detects a lead that repeats the beginning of the body', () => {
+    expect(startsWithText(input, 'Hallo  Punkt')).toBe(true)
+    expect(startsWithText(input, 'Hallo …')).toBe(true)
+    expect(startsWithText(input, 'Anderer Vorspann')).toBe(false)
+    expect(startsWithText(input, '')).toBe(false)
   })
 })

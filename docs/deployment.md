@@ -33,8 +33,12 @@ pnpm --filter scripts migrate --source ./spiegel    # oder lokale Kopie (Galerie
 ```
 
 Vor dem Import Kontingent des Sanity-Plans prüfen (≈ 1 400 Galeriefotos + 3 PDFs).
-Bilder und PDFs lädt Sanity beim Import selbst von `www.sgkfurt.de` – die alte Seite muss
-dafür noch erreichbar sein.
+Bilder und PDFs lädt die Sanity CLI (`@sanity/import`) beim Import lokal von `www.sgkfurt.de`
+herunter und dann zu Sanity hoch (≈ 370 MB je Richtung) – die alte Seite muss dafür noch
+erreichbar sein. Der alte Server ist langsam (bis 15 s pro Bild), der Import dauert über eine
+Stunde; Bilder, die dabei scheitern, fehlen nur im Dokument (`--allow-failing-assets`). Danach
+auf fehlende Bilder prüfen und betroffene Dokumente einzeln erneut importieren (bereits
+vorhandene Bilder erkennt Sanity am Hash und lädt sie nicht doppelt hoch).
 
 ```sh
 cd studio
@@ -43,7 +47,10 @@ pnpm exec sanity dataset import ../migration-output/legacy.ndjson production --r
 
 - IDs sind deterministisch (`legacy-…`, `page-<key>`, `siteSettings`): ein erneuter Import
   überschreibt statt zu duplizieren. Achtung: `--replace` überschreibt auch im Studio
-  geänderte Dokumente gleicher ID.
+  geänderte Dokumente gleicher ID – inzwischen gesetzt sind u. a. Titelbilder der
+  Neuigkeiten und Galerien sowie deren Alternativtexte.
+- Tippfehler der alten Seite korrigiert das Skript beim Übernehmen
+  (`scripts/migrate-legacy/corrections.ts`); weitere Korrekturen dort ergänzen.
 - Danach prüfen: Datenschutzerklärung (**Entwurf**, vom Vorstand prüfen lassen),
   Impressum, Beitragstabelle, Bild-Alternativtexte, Titelbilder der Neuigkeiten.
 - Neue `_redirects` nach `apps/web/public/_redirects` kopieren, falls sich Galerien geändert haben.

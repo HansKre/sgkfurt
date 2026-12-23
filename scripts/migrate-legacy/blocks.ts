@@ -1,5 +1,5 @@
 import { collapseWhitespace, decodeEntities, attribute } from './html.ts'
-import type { Block, LinkDef, Span } from './types.ts'
+import type { Block, ContentItem, LinkDef, Span } from './types.ts'
 
 export type LinkMapper = (href: string) => string
 
@@ -18,7 +18,13 @@ function inlineToSpans(
   const pattern = /<a\b([^>]*)>([\s\S]*?)<\/a>|<(b|strong)>([\s\S]*?)<\/\3>/gi
   let cursor = 0
   const pushText = (raw: string, marks: string[]) => {
-    const text = decodeEntities(raw.replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, ''))
+    // Zeilenumbrüche im Quelltext sind nur Formatierung; sichtbar umgebrochen wird mit <br>.
+    const text = decodeEntities(
+      raw
+        .replace(/[\r\n]+/g, ' ')
+        .replace(/<br\s*\/?>/gi, '\n')
+        .replace(/<[^>]+>/g, ''),
+    )
       .replace(/[ \t\r\u00a0]+/g, ' ')
       .replace(/ *\n */g, '\n')
     if (text.trim()) children.push({ _type: 'span', _key: nextKey('s'), text, marks })
@@ -49,18 +55,46 @@ function inlineToSpans(
   return { children: children.filter((span) => span.text !== ''), markDefs }
 }
 
-/** Zerlegt HTML in Absätze/Überschriften und erzeugt Portable-Text-Blöcke. */
-export function htmlToBlocks(html: string, mapLink: LinkMapper = (href) => href): Block[] {
+/** Bild aus `<img src>` oder `null`, um es auszulassen. */
+export type ImageResolver = (src: string) => { url: string; alt: string } | null
+
+const IMAGE_MARKER = /^@@img (\S+)@@$/
+
+/**
+ * Zerlegt HTML in Absätze/Überschriften und erzeugt Portable-Text-Blöcke. Mit `resolveImage`
+ * werden Bilder zu eigenen Bildblöcken, sonst ausgelassen.
+ */
+export function htmlToContent(
+  html: string,
+  mapLink: LinkMapper = (href) => href,
+  resolveImage?: ImageResolver,
+): ContentItem[] {
   const cleaned = html
     .replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/gi, '')
-    .replace(/<img[^>]*>/gi, '')
+    .replace(/<img\b[^>]*>/gi, (tag) => {
+      const src = attribute(tag, 'src')
+      return resolveImage && src ? `<p>@@img ${encodeURIComponent(src)}@@<p>` : ''
+    })
     .replace(/<\/?(div|span|font|center|table|tbody|tr|td|small)[^>]*>/gi, ' ')
   const segments = cleaned.split(
     /(<h[1-4][^>]*>[\s\S]*?<\/h[1-4]>)|<\/?p[^>]*>|(?:<br\s*\/?>\s*){2,}/i,
   )
-  const blocks: Block[] = []
+  const blocks: ContentItem[] = []
   for (const segment of segments) {
     if (!segment) continue
+    const marker = IMAGE_MARKER.exec(segment.trim())
+    if (marker) {
+      const image = resolveImage?.(decodeURIComponent(marker[1] ?? ''))
+      if (image) {
+        blocks.push({
+          _type: 'imageWithAlt',
+          _key: nextKey('img'),
+          _sanityAsset: `image@${image.url}`,
+          alt: image.alt,
+        })
+      }
+      continue
+    }
     const heading = /^<h([1-4])[^>]*>([\s\S]*?)<\/h\1>$/i.exec(segment.trim())
     const style = heading
       ? heading[1] === '4'
@@ -76,6 +110,13 @@ export function htmlToBlocks(html: string, mapLink: LinkMapper = (href) => href)
     blocks.push({ _type: 'block', _key: nextKey('b'), style, children, markDefs })
   }
   return blocks
+}
+
+const isBlock = (item: ContentItem): item is Block => item._type === 'block'
+
+/** Wie `htmlToContent`, nur Textblöcke. */
+export function htmlToBlocks(html: string, mapLink: LinkMapper = (href) => href): Block[] {
+  return htmlToContent(html, mapLink).filter(isBlock)
 }
 
 export function textBlock(text: string, style: Block['style'] = 'normal'): Block {

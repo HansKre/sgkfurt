@@ -30,6 +30,14 @@ export function EventRow({ event }: Props) {
 
 function EventTime({ event }: Props) {
   const date = formatShortDate(event.start)
+  const endDate = event.end ? formatShortDate(event.end) : null
+  if (endDate && endDate !== date) {
+    return (
+      <time dateTime={event.start} className="whitespace-nowrap">
+        {date} – {endDate}
+      </time>
+    )
+  }
   if (event.allDay) {
     return (
       <time dateTime={event.start} className="whitespace-nowrap">

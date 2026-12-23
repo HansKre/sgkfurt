@@ -11,6 +11,17 @@ export type LegacyEvent = {
   allDay: boolean
   category: EventCategory
   note: string | null
+  location: string | null
+}
+
+const CLUB_GROUNDS = 'SGK-Gelände, Baggersee Kirchentellinsfurt'
+
+/** Ort nach Titel: Ausflüge und Gemeindetermine liegen nicht am Vereinsgelände. */
+export function locationFor(title: string, category: EventCategory): string | null {
+  if (/schluchsee/i.test(title)) return 'Schluchsee'
+  if (/dorfstra|gemarkung|gemeinde/i.test(title)) return 'Kirchentellinsfurt'
+  if (category === 'versammlung') return null
+  return CLUB_GROUNDS
 }
 
 const LINE =
@@ -26,12 +37,43 @@ export function categorize(text: string): EventCategory {
 }
 
 function splitTitle(text: string): { title: string; note: string | null } {
-  const cleaned = text.replace(/[,\s]+$/, '')
-  const separator = /^([^:,]+?)\s*[:,]\s+(.+)$/.exec(cleaned)
-  if (separator && (separator[1]?.length ?? 0) >= 4) {
-    return { title: separator[1] ?? cleaned, note: separator[2] ?? null }
+  const cleaned = text
+    .replace(/[,\s]*(\.\.\.|…)?[,\s]*$/, '')
+    // „Abendregatta -12.10.“ → „Abendregatta (bis 12.10.)“
+    .replace(/\s+-\s*(\d{1,2}\.\d{1,2}\.)$/, ' (bis $1)')
+  const separator = /^([^:,]+?)\s*([:,])\s+(.+)$/.exec(cleaned)
+  const [, title = '', mark = '', note = ''] = separator ?? []
+  // Nach einem Komma nur abtrennen, wenn mehr als ein Wort folgt („Auswintern, Bootscheck“).
+  if (separator && title.length >= 4 && (mark === ':' || note.includes(' '))) {
+    return { title, note }
   }
   return { title: cleaned, note: null }
+}
+
+/** „Segelkurs für Unerfahrene jeweils Sa 10.00-12.00 - 17.4./ 24.4./ 8.5./15.5.“ */
+const SERIES =
+  /^(.+?)\s+jeweils\s+(Mo|Di|Mi|Do|Fr|Sa|So)\.?\s+(\d{1,2})[.:](\d{2})\s*-\s*(\d{1,2})[.:](\d{2})\s*-\s*(.+)$/
+
+function parseSeries(line: string, firstYear: number): LegacyEvent[] {
+  const match = SERIES.exec(line)
+  if (!match) return []
+  const [, title = '', weekday = '', startHour, startMinute, endHour, endMinute, dates = ''] = match
+  return [...dates.matchAll(/(\d{1,2})\.(\d{1,2})\./g)].map(([, day, month]) => {
+    const candidates = [firstYear, firstYear + 1, firstYear + 2]
+    const year = resolveYear(Number(day), Number(month), weekdayIndex(weekday), candidates)
+    const date: CalendarDate = { year, month: Number(month), day: Number(day) }
+    const category = categorize(title)
+    return {
+      id: `${toIsoDate(date)}-${slugify(title).slice(0, 40)}`,
+      title,
+      start: berlinToIso(date, Number(startHour), Number(startMinute)),
+      end: berlinToIso(date, Number(endHour), Number(endMinute)),
+      allDay: false,
+      category,
+      note: null,
+      location: locationFor(title, category),
+    }
+  })
 }
 
 /** Liest „Termine 2026/27“-Listen: „Sa 6.03. 9.00 Arbeitseinsatz: …“. */
@@ -43,6 +85,11 @@ export function parseEvents(html: string): LegacyEvent[] {
 
   const events: LegacyEvent[] = []
   for (const line of lines) {
+    const series = parseSeries(line, firstYear)
+    if (series.length > 0) {
+      events.push(...series)
+      continue
+    }
     const match = LINE.exec(line)
     if (!match) continue
     const [
@@ -88,15 +135,17 @@ export function parseEvents(html: string): LegacyEvent[] {
         ? berlinToIso(date, Number(rangeEndHour), Number(rangeEndMinute))
         : null
 
+    const category = categorize(`${title} ${note ?? ''}`)
     events.push({
-      id: `${toIsoDate(date)}-${slugify(title).slice(0, 40)}`,
+      id: `${toIsoDate(date)}-${slugify(rest.replace(/[,:].*$/, '')).slice(0, 40)}`,
       title,
       start,
       end,
       allDay,
-      category: categorize(`${title} ${note ?? ''}`),
+      category,
       note,
+      location: locationFor(title, category),
     })
   }
-  return events
+  return events.sort((a, b) => a.start.localeCompare(b.start))
 }
