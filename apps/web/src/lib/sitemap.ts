@@ -16,6 +16,7 @@ export const STATIC_PATHS: SitemapEntry[] = [
   { path: '/jugend', priority: 0.8 },
   { path: '/mitmachen', priority: 0.8 },
   { path: '/spenden', priority: 0.4 },
+  { path: '/kalender-abo', priority: 0.3 },
   { path: '/impressum', priority: 0.1 },
   { path: '/datenschutz', priority: 0.1 },
 ]

@@ -16,3 +16,9 @@ export function categoryLabel(category: string | null | undefined): string {
 }
 
 export const CALENDAR_FEED_PATH = '/termine.ics'
+
+/** https- und webcal-Adresse des Kalender-Feeds. */
+export function calendarFeedUrls(siteUrl: string) {
+  const httpsUrl = new URL(CALENDAR_FEED_PATH, siteUrl).toString()
+  return { httpsUrl, webcalUrl: httpsUrl.replace(/^https?:/, 'webcal:') }
+}

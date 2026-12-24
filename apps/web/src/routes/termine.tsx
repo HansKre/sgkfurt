@@ -50,7 +50,7 @@ function EventsPage() {
           <EmptyState message="Aktuell sind keine Termine eingetragen." />
         )}
         <div data-testid="events-sidebar" className="grid gap-6 lg:sticky lg:top-6 lg:self-start">
-          <CalendarSubscribe siteUrl={siteUrl()} />
+          <CalendarSubscribe />
           <RecurringEvents items={settings?.recurringEvents} />
         </div>
       </Container>

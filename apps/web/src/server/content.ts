@@ -105,7 +105,14 @@ export const fetchDownloads = createServerFn({ method: 'GET' })
     return sanityFetch(DOWNLOADS_QUERY, { category: data.category })
   })
 
-export const PAGE_KEYS = ['verein', 'jugend', 'spenden', 'impressum', 'datenschutz'] as const
+export const PAGE_KEYS = [
+  'verein',
+  'jugend',
+  'spenden',
+  'kalender',
+  'impressum',
+  'datenschutz',
+] as const
 
 export type PageKey = (typeof PAGE_KEYS)[number]
 

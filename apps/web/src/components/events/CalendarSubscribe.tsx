@@ -1,15 +1,8 @@
 import { CalendarPlus } from 'lucide-react'
-import { ExternalLinkButton } from '~/components/ui/LinkButton'
-import { CALENDAR_FEED_PATH } from '~/lib/events'
+import { LinkButton } from '~/components/ui/LinkButton'
 
-type Props = {
-  siteUrl: string
-}
-
-/** Kalender-Abo per webcal: – funktioniert mit iPhone, Android (Google) und Outlook. */
-export function CalendarSubscribe({ siteUrl }: Props) {
-  const httpsUrl = new URL(CALENDAR_FEED_PATH, siteUrl).toString()
-  const webcalUrl = httpsUrl.replace(/^https?:/, 'webcal:')
+/** Hinweis auf das Kalender-Abo; die Anleitung steht auf /kalender-abo. */
+export function CalendarSubscribe() {
   return (
     <aside
       data-testid="calendar-subscribe"
@@ -23,14 +16,10 @@ export function CalendarSubscribe({ siteUrl }: Props) {
         Abonniere den Vereinskalender – neue Termine erscheinen automatisch auf deinem Handy.
       </p>
       <div className="mt-4 flex flex-wrap gap-3">
-        <ExternalLinkButton href={webcalUrl} data-umami-event="kalender-abonniert">
+        <LinkButton to="/kalender-abo">
           <CalendarPlus aria-hidden className="size-5" /> Kalender abonnieren
-        </ExternalLinkButton>
+        </LinkButton>
       </div>
-      <p className="mt-4 text-sm text-kiesgrau">
-        Adresse zum manuellen Hinzufügen:{' '}
-        <span className="block font-mono break-all select-all">{httpsUrl}</span>
-      </p>
     </aside>
   )
 }
