@@ -1,9 +1,16 @@
 import type { QueryClient } from '@tanstack/react-query'
 import { useSuspenseQuery } from '@tanstack/react-query'
-import { HeadContent, Outlet, Scripts, createRootRouteWithContext } from '@tanstack/react-router'
+import {
+  HeadContent,
+  Outlet,
+  Scripts,
+  createRootRouteWithContext,
+  useRouterState,
+} from '@tanstack/react-router'
 import type { ReactNode } from 'react'
 import { ErrorPage } from '~/components/errors/ErrorPage'
 import { NotFound } from '~/components/errors/NotFound'
+import { NavigationProgress } from '~/components/layout/NavigationProgress'
 import { SiteFooter } from '~/components/layout/SiteFooter'
 import { SiteHeader } from '~/components/layout/SiteHeader'
 import { SkipLink } from '~/components/layout/SkipLink'
@@ -65,15 +72,23 @@ function RootDocument({ children }: Props) {
         <HeadContent />
       </head>
       <body className="flex min-h-dvh flex-col">
+        <NavigationProgress />
         <SkipLink />
         <SiteHeader />
-        <main id="inhalt" data-testid="main-content" className="flex-1">
-          {children}
-        </main>
+        <MainContent>{children}</MainContent>
         <RootFooter />
         <Scripts />
       </body>
     </html>
+  )
+}
+
+function MainContent({ children }: Props) {
+  const isLoading = useRouterState({ select: (state) => state.isLoading })
+  return (
+    <main id="inhalt" data-testid="main-content" aria-busy={isLoading} className="flex-1">
+      {children}
+    </main>
   )
 }
 

@@ -131,3 +131,40 @@
 .rdp-root.rdp-root .rdp-caption_label {
   font-weight: 700;
 }
+
+/* Ladebalken beim Seitenwechsel (NavigationProgress): erst nach 150 ms sichtbar */
+.navigation-progress {
+  opacity: 0;
+  animation: navigation-progress-in 150ms ease-out 150ms forwards;
+}
+
+.navigation-progress-bar {
+  animation: navigation-progress-slide 1.1s ease-in-out infinite;
+}
+
+@keyframes navigation-progress-in {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes navigation-progress-slide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navigation-progress {
+    animation: none;
+    opacity: 1;
+  }
+
+  .navigation-progress-bar {
+    animation: none;
+    width: 100%;
+  }
+}
