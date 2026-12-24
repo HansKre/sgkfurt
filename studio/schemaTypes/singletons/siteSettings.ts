@@ -5,6 +5,7 @@ import {
   defineField,
   defineType,
 } from 'sanity'
+import { linkAnnotation } from '../objects/richText'
 
 const isSeasonStatusOff: ConditionalPropertyCallback = ({ document }) =>
   document?.seasonStatusEnabled === false
@@ -19,6 +20,7 @@ export const siteSettings = defineType({
     { name: 'home', title: 'Startseite' },
     { name: 'membership', title: 'Mitgliedschaft' },
     { name: 'club', title: 'Verein' },
+    { name: 'events', title: 'Termine' },
     { name: 'donation', title: 'Spenden' },
     { name: 'seo', title: 'Vorschau & Links' },
   ],
@@ -119,6 +121,25 @@ export const siteSettings = defineType({
       rows: 2,
       group: 'home',
       hidden: isSeasonStatusOff,
+    }),
+    defineField({
+      name: 'recurringEvents',
+      title: 'Regelmäßige Termine',
+      description:
+        'Box „Regelmäßige Termine“ auf der Termine-Seite. Jeder Absatz wird ein Listenpunkt. Links auf eigene Seiten als Pfad, z. B. /jugend. Leer = Box wird nicht angezeigt.',
+      type: 'array',
+      group: 'events',
+      of: [
+        defineArrayMember({
+          type: 'block',
+          styles: [{ title: 'Normal', value: 'normal' }],
+          lists: [],
+          marks: {
+            decorators: [{ title: 'Fett', value: 'strong' }],
+            annotations: [linkAnnotation],
+          },
+        }),
+      ],
     }),
     defineField({
       name: 'siteMap',

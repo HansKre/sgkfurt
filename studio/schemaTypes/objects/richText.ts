@@ -1,5 +1,21 @@
 import { DownloadIcon } from '@sanity/icons/Download'
-import { defineArrayMember, defineType } from 'sanity'
+import { defineArrayMember, defineField, defineType } from 'sanity'
+
+/** Link-Markierung für Fließtext; relative Pfade wie `/jugend` sind erlaubt. */
+export const linkAnnotation = defineArrayMember({
+  name: 'link',
+  title: 'Link',
+  type: 'object',
+  fields: [
+    defineField({
+      name: 'href',
+      title: 'Adresse',
+      type: 'url',
+      validation: (rule) =>
+        rule.required().uri({ scheme: ['http', 'https', 'mailto', 'tel'], allowRelative: true }),
+    }),
+  ],
+})
 
 export const richText = defineType({
   name: 'richText',
@@ -24,22 +40,7 @@ export const richText = defineType({
           { title: 'Kursiv', value: 'em' },
         ],
         annotations: [
-          {
-            name: 'link',
-            title: 'Link',
-            type: 'object',
-            fields: [
-              {
-                name: 'href',
-                title: 'Adresse',
-                type: 'url',
-                validation: (rule) =>
-                  rule
-                    .required()
-                    .uri({ scheme: ['http', 'https', 'mailto', 'tel'], allowRelative: true }),
-              },
-            ],
-          },
+          linkAnnotation,
           {
             name: 'downloadLink',
             title: 'Download',
