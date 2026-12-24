@@ -1,4 +1,5 @@
 import { cn } from '~/lib/cn'
+import { hotspotPosition } from '~/sanity/hotspot'
 import { buildSrcSet, urlFor } from '~/sanity/image'
 import { type ProjectedImage, hasAsset } from '~/sanity/imageTypes'
 
@@ -43,9 +44,10 @@ export function SanityImage({
       loading={priority ? 'eager' : 'lazy'}
       decoding={priority ? 'sync' : 'async'}
       fetchPriority={priority ? 'high' : 'auto'}
-      style={
-        image.lqip ? { backgroundImage: `url(${image.lqip})`, backgroundSize: 'cover' } : undefined
-      }
+      style={{
+        objectPosition: hotspotPosition(image),
+        ...(image.lqip ? { backgroundImage: `url(${image.lqip})`, backgroundSize: 'cover' } : {}),
+      }}
       className={cn('h-auto w-full bg-kiesgrau-dunkel object-cover', className)}
     />
   )
