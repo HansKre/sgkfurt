@@ -86,7 +86,12 @@ function RootDocument({ children }: Props) {
 function MainContent({ children }: Props) {
   const isLoading = useRouterState({ select: (state) => state.isLoading })
   return (
-    <main id="inhalt" data-testid="main-content" aria-busy={isLoading} className="flex-1">
+    <main
+      id="inhalt"
+      data-testid="main-content"
+      aria-busy={isLoading}
+      className="flex-1 bg-kiesgrau"
+    >
       {children}
     </main>
   )

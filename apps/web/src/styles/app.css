@@ -49,9 +49,9 @@
 
 @layer base {
   /*
-   * Navy als Canvas-Farbe: Safari färbt Overscroll und den Bereich unter der Adressleiste
-   * mit dem html-Hintergrund. So schließt die Seite unten nahtlos an den Footer an.
-   * Der eigentliche Seitenhintergrund liegt auf body.
+   * Navy auf html (Overscroll) und body: Safari ab iOS 26 färbt die Bereiche um Adress- und
+   * Statusleiste mit dem body-Hintergrund. So schließt die Seite unten nahtlos an den Footer an.
+   * Der helle Seitenhintergrund liegt auf <main> (siehe __root.tsx).
    */
   html {
     @apply bg-seegrund font-sans text-base text-tinte antialiased;
@@ -59,7 +59,7 @@
   }
 
   body {
-    @apply bg-kiesgrau;
+    @apply bg-seegrund;
   }
 
   /* Tailwind v4 setzt bei Buttons keinen Hand-Cursor mehr. */
