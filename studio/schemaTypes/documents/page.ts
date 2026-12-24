@@ -10,6 +10,7 @@ export const PAGE_IDS = [
   { title: 'Verein', value: 'verein' },
   { title: 'Jugend', value: 'jugend' },
   { title: 'Spenden', value: 'spenden' },
+  { title: 'Kalender-Abo', value: 'kalender' },
   { title: 'Impressum', value: 'impressum' },
   { title: 'Datenschutz', value: 'datenschutz' },
 ] as const
