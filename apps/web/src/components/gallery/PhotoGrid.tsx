@@ -22,7 +22,7 @@ export function PhotoGrid({ photos, title }: Props) {
             onClick={() => {
               openAt(index)
             }}
-            className="block w-full overflow-hidden rounded-image"
+            className="relative block w-full overflow-hidden rounded-image"
           >
             <SanityImage
               image={photo}
