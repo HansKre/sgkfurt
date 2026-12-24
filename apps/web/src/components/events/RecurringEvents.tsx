@@ -13,6 +13,7 @@ const components: PortableTextComponents = {
   },
   marks: {
     strong: ({ children }) => <strong className="font-bold">{children}</strong>,
+    underline: ({ children }) => <span className="underline underline-offset-4">{children}</span>,
     link: ProseLink,
   },
 }

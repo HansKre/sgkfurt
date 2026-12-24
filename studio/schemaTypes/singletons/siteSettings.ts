@@ -135,7 +135,10 @@ export const siteSettings = defineType({
           styles: [{ title: 'Normal', value: 'normal' }],
           lists: [],
           marks: {
-            decorators: [{ title: 'Fett', value: 'strong' }],
+            decorators: [
+              { title: 'Fett', value: 'strong' },
+              { title: 'Unterstrichen', value: 'underline' },
+            ],
             annotations: [linkAnnotation],
           },
         }),
