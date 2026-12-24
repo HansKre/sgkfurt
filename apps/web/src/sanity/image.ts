@@ -1,6 +1,7 @@
 import { createImageUrlBuilder } from '@sanity/image-url'
 import type { SanityImageSource } from '@sanity/image-url'
 import { publicEnv } from '~/env'
+import type { ImageWithAsset } from './imageTypes'
 
 const builder = createImageUrlBuilder({
   projectId: publicEnv.VITE_SANITY_PROJECT_ID,
@@ -24,4 +25,14 @@ export function buildSrcSet(source: SanityImageSource, aspectRatio?: number): st
 /** 1200×630 für Open Graph / WhatsApp. */
 export function ogImageUrl(source: SanityImageSource): string {
   return urlFor(source).width(1200).height(630).fit('crop').format('jpg').quality(80).url()
+}
+
+/** Dateiendung aus der Asset-Referenz (`image-<hash>-<w>x<h>-<ext>`). */
+export function imageExtension(assetRef: string): string | undefined {
+  return /-([a-z0-9]+)$/i.exec(assetRef)?.[1]?.toLowerCase()
+}
+
+/** Originalbild (ohne Zuschnitt/Konvertierung) mit `Content-Disposition: attachment`. */
+export function imageDownloadUrl(source: ImageWithAsset, filename: string): string {
+  return builder.image(source.asset).forceDownload(filename).url()
 }

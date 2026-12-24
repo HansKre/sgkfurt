@@ -80,7 +80,7 @@ function GalleryDetailPage() {
           <EmptyState message="Diese Galerie enthält noch keine Fotos." />
         )}
       </Container>
-      <PhotoLightbox photos={photos} />
+      <PhotoLightbox photos={photos} downloadName={slug} />
     </div>
   )
 }
