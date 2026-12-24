@@ -44,7 +44,8 @@ export const SITE_SETTINGS_QUERY = defineQuery(`
     memberCount,
     seasonStatusEnabled,
     seasonStatusTitle,
-    seasonStatusText
+    seasonStatusText,
+    recurringEvents[]{${richTextFields}}
   }
 `)
 

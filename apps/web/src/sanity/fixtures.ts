@@ -35,6 +35,35 @@ const block = (key: string, text: string, style: 'normal' | 'h2' | 'h3' = 'norma
   markDefs: [],
 })
 
+type FixtureParagraph = NonNullable<
+  NonNullable<SITE_SETTINGS_QUERY_RESULT>['recurringEvents']
+>[number]
+
+/** Absatz aus Textstücken; `{ text, href }` wird zum Link. */
+function fixtureParagraph(
+  key: string,
+  parts: (string | { text: string; href: string })[],
+): FixtureParagraph {
+  const markDefs: NonNullable<FixtureParagraph['markDefs']> = []
+  const children = parts.map((part, index) => {
+    const spanKey = `${key}s${String(index)}`
+    if (typeof part === 'string')
+      return { _key: spanKey, _type: 'span' as const, text: part, marks: [] }
+    const markKey = `${key}m${String(index)}`
+    markDefs.push({ _key: markKey, _type: 'link', href: part.href })
+    return { _key: spanKey, _type: 'span' as const, text: part.text, marks: [markKey] }
+  })
+  return {
+    _key: key,
+    _type: 'block',
+    style: 'normal',
+    listItem: null,
+    level: null,
+    children,
+    markDefs,
+  }
+}
+
 const settings: NonNullable<SITE_SETTINGS_QUERY_RESULT> = {
   clubName: 'Segler-Gemeinschaft Kirchentellinsfurt e. V.',
   address: 'Am Baggersee\n72138 Kirchentellinsfurt',
@@ -95,6 +124,16 @@ const settings: NonNullable<SITE_SETTINGS_QUERY_RESULT> = {
   seasonStatusEnabled: true,
   seasonStatusTitle: null,
   seasonStatusText: null,
+  recurringEvents: [
+    fixtureParagraph('r1', [
+      'Jedes Jahr zu Saisonbeginn und Ende Ansegel- und Absegelregatta, jeweils als Yardstickregatta.',
+    ]),
+    fixtureParagraph('r2', ['Abendregatta dienstags ab 16:00 Uhr während der Saison.']),
+    fixtureParagraph('r3', [
+      { text: 'Kindersegeln', href: '/jugend' },
+      ' freitags ab 15:30\u00a0Uhr während der Saison (nicht in den Schulferien).',
+    ]),
+  ],
 }
 
 const events: ALL_EVENTS_QUERY_RESULT = [

@@ -8,7 +8,7 @@ import { Container } from '~/components/ui/Container'
 import { PageHeader } from '~/components/ui/PageHeader'
 import { pageHead, siteUrl } from '~/lib/head'
 import { eventJsonLd } from '~/lib/jsonLd'
-import { upcomingEventsQuery } from '~/queries/content'
+import { siteSettingsQuery, upcomingEventsQuery } from '~/queries/content'
 
 const EVENT_LIMIT = 100
 
@@ -39,6 +39,7 @@ export const Route = createFileRoute('/termine')({
 
 function EventsPage() {
   const { data: events } = useSuspenseQuery(upcomingEventsQuery(EVENT_LIMIT))
+  const { data: settings } = useSuspenseQuery(siteSettingsQuery())
   return (
     <div data-testid="events-page">
       <PageHeader title="Termine" intro="Alles, was am Baggersee ansteht." />
@@ -50,7 +51,7 @@ function EventsPage() {
         )}
         <div data-testid="events-sidebar" className="grid gap-6 lg:sticky lg:top-6 lg:self-start">
           <CalendarSubscribe siteUrl={siteUrl()} />
-          <RecurringEvents />
+          <RecurringEvents items={settings?.recurringEvents} />
         </div>
       </Container>
     </div>

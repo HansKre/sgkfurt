@@ -1,30 +1,37 @@
-import { Link } from '@tanstack/react-router'
+import { PortableText, type PortableTextComponents } from '@portabletext/react'
+import { ProseLink } from '~/components/content/Prose'
+import { type RichTextInput, toPortableText } from '~/lib/portableText'
 
-/** Feste Termine im Vereinsjahr, die nicht einzeln im Kalender stehen. */
-export function RecurringEvents() {
+type Props = {
+  /** Gepflegt in Sanity unter Einstellungen → Termine; jeder Absatz ist ein Listenpunkt. */
+  items: RichTextInput | null | undefined
+}
+
+const components: PortableTextComponents = {
+  block: {
+    normal: ({ children }) => <li>{children}</li>,
+  },
+  marks: {
+    strong: ({ children }) => <strong className="font-bold">{children}</strong>,
+    link: ProseLink,
+  },
+}
+
+/** Wiederkehrende Termine im Vereinsjahr, die nicht einzeln im Kalender stehen. */
+export function RecurringEvents({ items }: Props) {
+  const blocks = toPortableText(items)
+  if (blocks.length === 0) return null
   return (
     <aside
       data-testid="recurring-events"
       className="rounded-image bg-white p-6 shadow-sm"
-      aria-labelledby="jedes-jahr"
+      aria-labelledby="regelmaessige-termine"
     >
-      <h2 id="jedes-jahr" className="text-2xl">
-        Jedes Jahr
+      <h2 id="regelmaessige-termine" className="text-2xl">
+        Regelmäßige Termine
       </h2>
-      <ul className="mt-3 list-disc space-y-2 pl-5 text-pretty">
-        <li>Ansegel- und Absegelregatta, jeweils als Yardstickregatta.</li>
-        <li>
-          <Link to="/jugend" className="underline">
-            Kindersegeln
-          </Link>{' '}
-          freitags ab 15:30&nbsp;Uhr während der Saison (nicht in den Schulferien).
-        </li>
-        <li>
-          <Link to="/jugend" hash="ferienprogramm" className="underline">
-            Ferienprogramm
-          </Link>{' '}
-          der Gemeinde am ersten Montag der Sommerferien.
-        </li>
+      <ul data-testid="recurring-events-list" className="mt-3 list-disc space-y-2 pl-5 text-pretty">
+        <PortableText value={blocks} components={components} />
       </ul>
     </aside>
   )

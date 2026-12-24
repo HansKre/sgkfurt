@@ -40,7 +40,7 @@ type ProseLinkProps = {
   value?: { href?: string | null }
 }
 
-function ProseLink({ children, value }: ProseLinkProps) {
+export function ProseLink({ children, value }: ProseLinkProps) {
   if (!value?.href) return <>{children}</>
   const { href } = value
   return (

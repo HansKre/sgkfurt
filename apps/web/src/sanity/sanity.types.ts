@@ -48,6 +48,24 @@ export type SiteSettings = {
   seasonStatusEnabled?: boolean
   seasonStatusTitle?: string
   seasonStatusText?: string
+  recurringEvents?: Array<{
+    children?: Array<{
+      marks?: Array<string>
+      text?: string
+      _type: 'span'
+      _key: string
+    }>
+    style?: 'normal'
+    listItem?: never
+    markDefs?: Array<{
+      href: string
+      _type: 'link'
+      _key: string
+    }>
+    level?: number
+    _type: 'block'
+    _key: string
+  }>
   siteMap: {
     asset?: SanityImageAssetReference
     media?: unknown
@@ -503,7 +521,7 @@ export type AllSanitySchemaTypes =
 
 // Source: ../apps/web/src/sanity/queries.ts
 // Variable: SITE_SETTINGS_QUERY
-// Query: *[_type == "siteSettings" && _id == "siteSettings"][0]{    clubName,    address,    email,    fees[]{_key, label, annual, admission, note},    feesNote,    associations[]{_key, label, url},    bankAccountHolder,    iban,    bic,    bankName,    heroImage{  asset,  hotspot,  crop,  alt,  "lqip": asset->metadata.lqip,  "dimensions": asset->metadata.dimensions{width, height}},    description,    externalLinks[]{_key, label, url},    mapLinks[]{_key, label, url},    siteMap{"url": asset->url, alt, caption, "dimensions": asset->metadata.dimensions{width, height}},    memberCount,    seasonStatusEnabled,    seasonStatusTitle,    seasonStatusText  }
+// Query: *[_type == "siteSettings" && _id == "siteSettings"][0]{    clubName,    address,    email,    fees[]{_key, label, annual, admission, note},    feesNote,    associations[]{_key, label, url},    bankAccountHolder,    iban,    bic,    bankName,    heroImage{  asset,  hotspot,  crop,  alt,  "lqip": asset->metadata.lqip,  "dimensions": asset->metadata.dimensions{width, height}},    description,    externalLinks[]{_key, label, url},    mapLinks[]{_key, label, url},    siteMap{"url": asset->url, alt, caption, "dimensions": asset->metadata.dimensions{width, height}},    memberCount,    seasonStatusEnabled,    seasonStatusTitle,    seasonStatusText,    recurringEvents[]{  _key,  _type,  _type == "block" => {    children, style, listItem, level,    markDefs[]{      _key,      _type,      _type == "link" => {href},      _type == "downloadLink" => {"href": download->file.asset->url}    }  },  _type == "imageWithAlt" => {  asset,  hotspot,  crop,  alt,  "lqip": asset->metadata.lqip,  "dimensions": asset->metadata.dimensions{width, height}, caption}}  }
 export type SITE_SETTINGS_QUERY_RESULT = {
   clubName: string
   address: string | null
@@ -560,6 +578,24 @@ export type SITE_SETTINGS_QUERY_RESULT = {
   seasonStatusEnabled: boolean | null
   seasonStatusTitle: string | null
   seasonStatusText: string | null
+  recurringEvents: Array<{
+    _key: string
+    _type: 'block'
+    children: Array<{
+      marks?: Array<string>
+      text?: string
+      _type: 'span'
+      _key: string
+    }> | null
+    style: 'normal' | null
+    listItem: null
+    level: number | null
+    markDefs: Array<{
+      _key: string
+      _type: 'link'
+      href: string
+    }> | null
+  }> | null
 } | null
 
 // Source: ../apps/web/src/sanity/queries.ts
@@ -1029,7 +1065,7 @@ export type FORM_RECIPIENT_QUERY_RESULT = string | null
 // Query TypeMap
 declare global {
   interface SanityQueries {
-    '\n  *[_type == "siteSettings" && _id == "siteSettings"][0]{\n    clubName,\n    address,\n    email,\n    fees[]{_key, label, annual, admission, note},\n    feesNote,\n    associations[]{_key, label, url},\n    bankAccountHolder,\n    iban,\n    bic,\n    bankName,\n    heroImage{\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions{width, height}\n},\n    description,\n    externalLinks[]{_key, label, url},\n    mapLinks[]{_key, label, url},\n    siteMap{"url": asset->url, alt, caption, "dimensions": asset->metadata.dimensions{width, height}},\n    memberCount,\n    seasonStatusEnabled,\n    seasonStatusTitle,\n    seasonStatusText\n  }\n': SITE_SETTINGS_QUERY_RESULT
+    '\n  *[_type == "siteSettings" && _id == "siteSettings"][0]{\n    clubName,\n    address,\n    email,\n    fees[]{_key, label, annual, admission, note},\n    feesNote,\n    associations[]{_key, label, url},\n    bankAccountHolder,\n    iban,\n    bic,\n    bankName,\n    heroImage{\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions{width, height}\n},\n    description,\n    externalLinks[]{_key, label, url},\n    mapLinks[]{_key, label, url},\n    siteMap{"url": asset->url, alt, caption, "dimensions": asset->metadata.dimensions{width, height}},\n    memberCount,\n    seasonStatusEnabled,\n    seasonStatusTitle,\n    seasonStatusText,\n    recurringEvents[]{\n  _key,\n  _type,\n  _type == "block" => {\n    children, style, listItem, level,\n    markDefs[]{\n      _key,\n      _type,\n      _type == "link" => {href},\n      _type == "downloadLink" => {"href": download->file.asset->url}\n    }\n  },\n  _type == "imageWithAlt" => {\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions{width, height}\n, caption}\n}\n  }\n': SITE_SETTINGS_QUERY_RESULT
     '\n  *[_type == "news" && defined(slug.current)] | order(publishedAt desc) [$start...$end]{\n    _id,\n    title,\n    "slug": slug.current,\n    publishedAt,\n    excerpt,\n    coverImage{\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions{width, height}\n}\n  }\n': NEWS_LIST_QUERY_RESULT
     'count(*[_type == "news" && defined(slug.current)])': NEWS_COUNT_QUERY_RESULT
     '\n  *[_type == "news" && slug.current == $slug][0]{\n    _id,\n    title,\n    "slug": slug.current,\n    publishedAt,\n    excerpt,\n    coverImage{\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions{width, height}\n},\n    body[]{\n  _key,\n  _type,\n  _type == "block" => {\n    children, style, listItem, level,\n    markDefs[]{\n      _key,\n      _type,\n      _type == "link" => {href},\n      _type == "downloadLink" => {"href": download->file.asset->url}\n    }\n  },\n  _type == "imageWithAlt" => {\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions{width, height}\n, caption}\n}\n  }\n': NEWS_DETAIL_QUERY_RESULT
