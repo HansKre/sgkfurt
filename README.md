@@ -78,13 +78,38 @@ So geht's:
 
 Für Inhaltsänderungen ist **kein Entwickler und kein neues Release** nötig.
 
+### Rollen
+
+**Plan:** Das Projekt läuft im kostenlosen **Growth-Trial** bis **22.01.2027**. Danach stellt
+Sanity automatisch auf den **Free-Plan** um. Vorzeitig auf Free wechseln geht nicht. Auf Free
+gibt es nur **Administrator** und **Viewer**. Wer dann eine andere Rolle hat (z. B. Editor),
+wird automatisch Viewer und kann nichts mehr bearbeiten. Den aktuellen Plan zeigt
+[sanity.io/manage](https://www.sanity.io/manage) → Projekt → **Plan**.
+
+| Rolle                   | Inhalte           | Veröffentlichen | Projekteinstellungen                                                          | Für wen                              | Plan      |
+| ----------------------- | ----------------- | --------------- | ----------------------------------------------------------------------------- | ------------------------------------ | --------- |
+| **Administrator**       | lesen + schreiben | ✅              | alles (Mitglieder, Plan, API, CORS, Tokens, Datasets)                         | Vorstand, Technik                    | alle      |
+| **Developer**           | lesen + schreiben | ✅              | Technik (Deploy, CORS, Tokens, Datasets), Mitglieder nicht löschen, kein Plan | Entwickler                           | ab Growth |
+| **Editor**              | lesen + schreiben | ✅              | eingeschränkt (bestehende Datasets ändern, keine neuen anlegen)               | Redaktion                            | ab Growth |
+| **Contributor**         | nur Entwürfe      | ❌              | keine                                                                         | Autoren, Freigabe durch einen Editor | ab Growth |
+| **Viewer**              | nur lesen         | ❌              | keine                                                                         | Mitlesen, Prüfen                     | alle      |
+| **Blueprints Deployer** | keine             | ❌              | nur Blueprints-Stacks (Infrastruktur) deployen                                | Automatisierung (CI/CD)              | neu       |
+
+Eigene Rollen (Custom Roles) gibt es nur im Enterprise-Plan.
+
 ### Andere einladen
 
 - [sanity.io/manage](https://www.sanity.io/manage) → Projekt auswählen → **Members** →
   **Invite members**: E-Mail eingeben und Rolle wählen.
-  - **Editor** für den Vorstand: Inhalte bearbeiten und veröffentlichen.
-  - **Administrator** nur für 1–2 Personen: Mitglieder, API und Einstellungen verwalten.
-- Alternativ über die CLI: `pnpm --filter studio exec sanity users invite <email> --role editor`
+  - **Administrator** für alle, die Inhalte pflegen. Auf Free ist das die einzige Rolle mit
+    Schreibrecht.
+  - **Editor** nur mit Growth-Plan: Inhalte bearbeiten und veröffentlichen, ohne Zugriff auf
+    die Einstellungen.
+  - **Viewer** für alle, die nur mitlesen.
+- Alternativ über die CLI:
+  `pnpm --filter studio exec sanity users invite <email> --role administrator`
+- Rolle eines bestehenden Mitglieds ändern: sanity.io/manage → **Members** → Rolle wählen (die
+  CLI kann das nicht).
 - Die eingeladene Person nimmt die Einladung per Mail an und meldet sich dann unter
   **https://sgkfurt.sanity.studio** an.
 

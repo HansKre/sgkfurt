@@ -32,16 +32,16 @@ CORS, webhooks, invites, branches, commits, push, PRs, CI fixes).
 No global CLI: always `pnpm --filter studio exec sanity …` from the repo root (or
 `pnpm exec sanity …` inside `studio/`). Project ID and dataset come from `studio/sanity.cli.ts`.
 
-| Task                | Command                                                                                    |
-| ------------------- | ------------------------------------------------------------------------------------------ |
-| Projects / datasets | `projects list`, `datasets list`, `datasets create <name>`                                 |
-| Deploy studio       | `deploy` (hostname `sgkfurt`, `appId` in `sanity.cli.ts`)                                  |
-| CORS                | `cors list`, `cors add http://localhost:3333 --credentials`                                |
-| Members             | `users list`, `users invite <mail> --role editor` (admin for 1–2 people only)              |
-| Webhooks            | `hooks list`, `hooks create` (target: Netlify build hook), `hooks logs`                    |
-| Documents           | `documents query '<GROQ>'`, `documents get <id>`, `documents create`, `documents validate` |
-| Backup              | `datasets export production <file>.tar.gz`                                                 |
-| Types               | after schema changes: `pnpm typegen` (repo root)                                           |
+| Task                | Command                                                                                                                              |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Projects / datasets | `projects list`, `datasets list`, `datasets create <name>`                                                                           |
+| Deploy studio       | `deploy` (hostname `sgkfurt`, `appId` in `sanity.cli.ts`)                                                                            |
+| CORS                | `cors list`, `cors add http://localhost:3333 --credentials`                                                                          |
+| Members             | `users list`, `users invite <mail> --role administrator` (Free plan from 2027-01-22: only administrator/viewer; editor needs Growth) |
+| Webhooks            | `hooks list`, `hooks create` (target: Netlify build hook), `hooks logs`                                                              |
+| Documents           | `documents query '<GROQ>'`, `documents get <id>`, `documents create`, `documents validate`                                           |
+| Backup              | `datasets export production <file>.tar.gz`                                                                                           |
+| Types               | after schema changes: `pnpm typegen` (repo root)                                                                                     |
 
 **No silent fallbacks.** Everything visitors see (texts, images, addresses, recipients) comes
 from Sanity and is visible there. Never add a hard-coded default in the web code (`?? 'text'`,
