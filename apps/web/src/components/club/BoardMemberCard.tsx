@@ -61,11 +61,8 @@ function BoardMemberPhoto({ member }: Props) {
     )
   }
   return (
-    <SanityImage
-      image={member.photo}
-      aspectRatio={1}
-      sizes="4rem"
-      className="size-16 shrink-0 rounded-full"
-    />
+    <div data-testid="board-member-photo" className="size-16 shrink-0 overflow-hidden rounded-full">
+      <SanityImage image={member.photo} aspectRatio={1} sizes="4rem" />
+    </div>
   )
 }
