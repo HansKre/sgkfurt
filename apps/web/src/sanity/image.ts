@@ -14,12 +14,18 @@ export function urlFor(source: SanityImageSource) {
 
 export const IMAGE_WIDTHS = [320, 480, 640, 800, 1024, 1280, 1600, 2000] as const
 
-export function buildSrcSet(source: SanityImageSource, aspectRatio?: number): string {
-  return IMAGE_WIDTHS.map((width) => {
-    const image = urlFor(source).width(width)
-    const sized = aspectRatio ? image.height(Math.round(width / aspectRatio)).fit('crop') : image
-    return `${sized.url()} ${width}w`
-  }).join(', ')
+export function buildSrcSet(
+  source: SanityImageSource,
+  aspectRatio?: number,
+  widths: readonly number[] = IMAGE_WIDTHS,
+): string {
+  return widths
+    .map((width) => {
+      const image = urlFor(source).width(width)
+      const sized = aspectRatio ? image.height(Math.round(width / aspectRatio)).fit('crop') : image
+      return `${sized.url()} ${width}w`
+    })
+    .join(', ')
 }
 
 /** 1200×630 für Open Graph / WhatsApp. */

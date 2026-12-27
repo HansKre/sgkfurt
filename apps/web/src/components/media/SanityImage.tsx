@@ -1,6 +1,6 @@
 import { cn } from '~/lib/cn'
 import { hotspotPosition } from '~/sanity/hotspot'
-import { buildSrcSet, urlFor } from '~/sanity/image'
+import { IMAGE_WIDTHS, buildSrcSet, urlFor } from '~/sanity/image'
 import { type ProjectedImage, hasAsset } from '~/sanity/imageTypes'
 
 type Props = {
@@ -11,6 +11,8 @@ type Props = {
   alt?: string
   priority?: boolean
   className?: string
+  /** srcset-Breiten in px; für kleine Bilder (Avatare) passend klein wählen. */
+  widths?: readonly number[]
 }
 
 const DEFAULT_WIDTH = 1024
@@ -22,12 +24,13 @@ export function SanityImage({
   alt,
   priority = false,
   className,
+  widths = IMAGE_WIDTHS,
 }: Props) {
   if (!hasAsset(image)) return null
 
   const ratio =
     aspectRatio ?? (image.dimensions ? image.dimensions.width / image.dimensions.height : 3 / 2)
-  const width = DEFAULT_WIDTH
+  const width = Math.min(DEFAULT_WIDTH, Math.max(...widths))
   const height = Math.round(width / ratio)
   const base = urlFor(image).width(width)
   const src = (aspectRatio ? base.height(height).fit('crop') : base).url()
@@ -36,7 +39,7 @@ export function SanityImage({
     <img
       data-testid="sanity-image"
       src={src}
-      srcSet={buildSrcSet(image, aspectRatio)}
+      srcSet={buildSrcSet(image, aspectRatio, widths)}
       sizes={sizes}
       width={width}
       height={height}

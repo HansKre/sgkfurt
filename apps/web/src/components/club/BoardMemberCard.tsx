@@ -2,6 +2,9 @@ import { Mail, Phone } from 'lucide-react'
 import { SanityImage } from '~/components/media/SanityImage'
 import type { BOARD_MEMBERS_QUERY_RESULT } from '~/sanity/sanity.types'
 
+/** 4rem-Avatar bei 1×/2×/3× Pixeldichte. */
+const AVATAR_WIDTHS = [72, 144, 216] as const
+
 type Props = {
   member: BOARD_MEMBERS_QUERY_RESULT[number]
 }
@@ -62,7 +65,7 @@ function BoardMemberPhoto({ member }: Props) {
   }
   return (
     <div data-testid="board-member-photo" className="size-16 shrink-0 overflow-hidden rounded-full">
-      <SanityImage image={member.photo} aspectRatio={1} sizes="4rem" />
+      <SanityImage image={member.photo} aspectRatio={1} sizes="4rem" widths={AVATAR_WIDTHS} />
     </div>
   )
 }
