@@ -276,6 +276,11 @@ export type Event = {
   start: string
   end?: string
   allDay?: boolean
+  recurrence?: {
+    frequency: 'weekly'
+    until: string
+    exceptions?: Array<string>
+  }
   location?: string
   category: 'regatta' | 'arbeitseinsatz' | 'training' | 'versammlung' | 'sonstiges'
   note?: string
