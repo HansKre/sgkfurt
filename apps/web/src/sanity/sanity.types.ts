@@ -695,13 +695,18 @@ export type NEWS_DETAIL_QUERY_RESULT = {
 
 // Source: ../apps/web/src/sanity/queries.ts
 // Variable: UPCOMING_EVENTS_QUERY
-// Query: *[_type == "event" && coalesce(end, start) >= $now] | order(start asc) [0...$limit]{    _id,    title,    start,    end,    allDay,    location,    category,    note  }
+// Query: *[_type == "event" && (recurrence.until >= $today || coalesce(end, start) >= $now)] | order(start asc){    _id,    title,    start,    end,    allDay,    recurrence,    location,    category,    note  }
 export type UPCOMING_EVENTS_QUERY_RESULT = Array<{
   _id: string
   title: string
   start: string
   end: string | null
   allDay: boolean | null
+  recurrence: {
+    frequency: 'weekly'
+    until: string
+    exceptions?: Array<string>
+  } | null
   location: string | null
   category: 'arbeitseinsatz' | 'regatta' | 'sonstiges' | 'training' | 'versammlung'
   note: string | null
@@ -709,7 +714,7 @@ export type UPCOMING_EVENTS_QUERY_RESULT = Array<{
 
 // Source: ../apps/web/src/sanity/queries.ts
 // Variable: ALL_EVENTS_QUERY
-// Query: *[_type == "event"] | order(start asc){    _id,    _updatedAt,    title,    start,    end,    allDay,    location,    category,    note  }
+// Query: *[_type == "event"] | order(start asc){    _id,    _updatedAt,    title,    start,    end,    allDay,    recurrence,    location,    category,    note  }
 export type ALL_EVENTS_QUERY_RESULT = Array<{
   _id: string
   _updatedAt: string
@@ -717,6 +722,11 @@ export type ALL_EVENTS_QUERY_RESULT = Array<{
   start: string
   end: string | null
   allDay: boolean | null
+  recurrence: {
+    frequency: 'weekly'
+    until: string
+    exceptions?: Array<string>
+  } | null
   location: string | null
   category: 'arbeitseinsatz' | 'regatta' | 'sonstiges' | 'training' | 'versammlung'
   note: string | null
@@ -1074,8 +1084,8 @@ declare global {
     '\n  *[_type == "news" && defined(slug.current)] | order(publishedAt desc) [$start...$end]{\n    _id,\n    title,\n    "slug": slug.current,\n    publishedAt,\n    excerpt,\n    coverImage{\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions{width, height}\n}\n  }\n': NEWS_LIST_QUERY_RESULT
     'count(*[_type == "news" && defined(slug.current)])': NEWS_COUNT_QUERY_RESULT
     '\n  *[_type == "news" && slug.current == $slug][0]{\n    _id,\n    title,\n    "slug": slug.current,\n    publishedAt,\n    excerpt,\n    coverImage{\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions{width, height}\n},\n    body[]{\n  _key,\n  _type,\n  _type == "block" => {\n    children, style, listItem, level,\n    markDefs[]{\n      _key,\n      _type,\n      _type == "link" => {href},\n      _type == "downloadLink" => {"href": download->file.asset->url}\n    }\n  },\n  _type == "imageWithAlt" => {\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions{width, height}\n, caption}\n}\n  }\n': NEWS_DETAIL_QUERY_RESULT
-    '\n  *[_type == "event" && coalesce(end, start) >= $now] | order(start asc) [0...$limit]{\n    _id,\n    title,\n    start,\n    end,\n    allDay,\n    location,\n    category,\n    note\n  }\n': UPCOMING_EVENTS_QUERY_RESULT
-    '\n  *[_type == "event"] | order(start asc){\n    _id,\n    _updatedAt,\n    title,\n    start,\n    end,\n    allDay,\n    location,\n    category,\n    note\n  }\n': ALL_EVENTS_QUERY_RESULT
+    '\n  *[_type == "event" && (recurrence.until >= $today || coalesce(end, start) >= $now)] | order(start asc){\n    _id,\n    title,\n    start,\n    end,\n    allDay,\n    recurrence,\n    location,\n    category,\n    note\n  }\n': UPCOMING_EVENTS_QUERY_RESULT
+    '\n  *[_type == "event"] | order(start asc){\n    _id,\n    _updatedAt,\n    title,\n    start,\n    end,\n    allDay,\n    recurrence,\n    location,\n    category,\n    note\n  }\n': ALL_EVENTS_QUERY_RESULT
     '\n  *[_type == "regatta" && defined(slug.current)] | order(date desc){\n    _id,\n    title,\n    "slug": slug.current,\n    date,\n    participants,\n    boats,\n    trophy,\n    "winner": results[place == 1][0]{crew, boatClass}\n  }\n': REGATTA_LIST_QUERY_RESULT
     '\n  *[_type == "regatta" && slug.current == $slug][0]{\n    _id,\n    title,\n    "slug": slug.current,\n    date,\n    participants,\n    boats,\n    trophy,\n    youthTrophy,\n    results[] | order(place asc){_key, place, crew, boatClass, boatName},\n    report[]{\n  _key,\n  _type,\n  _type == "block" => {\n    children, style, listItem, level,\n    markDefs[]{\n      _key,\n      _type,\n      _type == "link" => {href},\n      _type == "downloadLink" => {"href": download->file.asset->url}\n    }\n  },\n  _type == "imageWithAlt" => {\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions{width, height}\n, caption}\n},\n    gallery->{title, "slug": slug.current, "imageCount": count(images)}\n  }\n': REGATTA_DETAIL_QUERY_RESULT
     '\n  *[_type == "gallery" && defined(slug.current) && count(images) > 0] | order(date desc){\n    _id,\n    title,\n    "slug": slug.current,\n    date,\n    "imageCount": count(images),\n    "cover": coalesce(coverImage, images[0]){\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions{width, height}\n}\n  }\n': GALLERY_LIST_QUERY_RESULT

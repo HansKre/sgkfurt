@@ -98,6 +98,7 @@ function StyleguidePage() {
                 start: '2027-04-11T08:00:00Z',
                 end: null,
                 allDay: false,
+                recurrence: null,
                 location: 'Baggersee Kirchentellinsfurt',
                 category: 'regatta',
                 note: 'Erster Start 11 Uhr',

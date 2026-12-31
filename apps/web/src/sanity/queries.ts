@@ -75,12 +75,13 @@ export const NEWS_DETAIL_QUERY = defineQuery(`
 `)
 
 export const UPCOMING_EVENTS_QUERY = defineQuery(`
-  *[_type == "event" && coalesce(end, start) >= $now] | order(start asc) [0...$limit]{
+  *[_type == "event" && (recurrence.until >= $today || coalesce(end, start) >= $now)] | order(start asc){
     _id,
     title,
     start,
     end,
     allDay,
+    recurrence,
     location,
     category,
     note
@@ -95,6 +96,7 @@ export const ALL_EVENTS_QUERY = defineQuery(`
     start,
     end,
     allDay,
+    recurrence,
     location,
     category,
     note
