@@ -1,4 +1,5 @@
 import { type DateArray, type EventAttributes, createEvents } from 'ics'
+import { berlinParts } from './berlinTime'
 import { categoryLabel } from './events'
 import { SITE_NAME } from './site'
 
@@ -18,14 +19,8 @@ const DEFAULT_DURATION_MS = 2 * 60 * 60 * 1000
 
 /** Datum im Kalender des Vereins (Europe/Berlin) als [Jahr, Monat, Tag]. */
 function toBerlinDateArray(iso: string): DateArray {
-  const parts = new Intl.DateTimeFormat('en-CA', {
-    timeZone: 'Europe/Berlin',
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-  }).format(new Date(iso))
-  const [year, month, day] = parts.split('-').map(Number)
-  return [year ?? 1970, month ?? 1, day ?? 1]
+  const { year, month, day } = berlinParts(iso)
+  return [year, month, day]
 }
 
 function nextDay([year, month, day]: DateArray): DateArray {
