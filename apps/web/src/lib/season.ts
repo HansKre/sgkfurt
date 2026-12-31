@@ -1,3 +1,5 @@
+import { berlinParts } from './berlinTime'
+
 export type SeasonStatus = { kind: 'open'; lastDay: Date } | { kind: 'closed'; opensOn: Date }
 
 /** Kalendertag als 12:00 UTC – bleibt in jeder Zeitzone Europas derselbe Tag. */
@@ -5,15 +7,8 @@ const day = (year: number, monthIndex: number, date: number) =>
   new Date(Date.UTC(year, monthIndex, date, 12))
 
 function berlinYearMonth(now: Date): { year: number; month: number } {
-  const [year, month] = new Intl.DateTimeFormat('en-CA', {
-    timeZone: 'Europe/Berlin',
-    year: 'numeric',
-    month: '2-digit',
-  })
-    .format(now)
-    .split('-')
-    .map(Number)
-  return { year: year ?? now.getUTCFullYear(), month: (month ?? 1) - 1 }
+  const { year, month } = berlinParts(now)
+  return { year, month: month - 1 }
 }
 
 /**

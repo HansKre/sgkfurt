@@ -139,14 +139,7 @@ const settings: NonNullable<SITE_SETTINGS_QUERY_RESULT> = {
 const events: ALL_EVENTS_QUERY_RESULT = [
   ['e1', 'Ansegelregatta', '2027-04-11T08:00:00Z', 'regatta', false, 'Erster Start 11 Uhr'],
   ['e2', 'Arbeitseinsatz: Platzpflege', '2027-03-20T08:00:00Z', 'arbeitseinsatz', false, null],
-  [
-    'e3',
-    'Kinder- und Jugendtraining',
-    '2027-04-16T13:30:00Z',
-    'training',
-    false,
-    'Jeden Freitag bis Mitte Oktober',
-  ],
+  ['e3', 'Kinder- und Jugendtraining', '2027-04-16T13:00:00Z', 'training', false, null],
   ['e4', 'Ferienprogramm', '2027-08-02T07:00:00Z', 'sonstiges', false, null],
   ['e5', 'Absegelregatta', '2027-10-17T08:00:00Z', 'regatta', false, 'Erster Start 11 Uhr'],
   ['e6', 'Jahreshauptversammlung', '2027-11-18T18:00:00Z', 'versammlung', false, null],
@@ -161,6 +154,10 @@ const events: ALL_EVENTS_QUERY_RESULT = [
     location: 'SGK-Gelände, Baggersee Kirchentellinsfurt',
     category: category as ALL_EVENTS_QUERY_RESULT[number]['category'],
     note: note === null ? null : String(note),
+    recurrence:
+      id === 'e3'
+        ? { frequency: 'weekly' as const, until: '2027-10-15', exceptions: ['2027-05-21'] }
+        : null,
   }))
   .sort((a, b) => a.start.localeCompare(b.start))
 
@@ -344,14 +341,18 @@ const fixtures: FixtureMap = {
   [NEWS_DETAIL_QUERY]: (params) => news.find((item) => item.slug === str(params, 'slug')) ?? null,
   [UPCOMING_EVENTS_QUERY]: (params) =>
     events
-      .filter((event) => (event.end ?? event.start) >= (str(params, 'now') ?? ''))
-      .slice(0, num(params, 'limit', 100))
+      .filter(
+        (event) =>
+          (event.recurrence?.until ?? '') >= (str(params, 'today') ?? '') ||
+          (event.end ?? event.start) >= (str(params, 'now') ?? ''),
+      )
       .map((event) => ({
         _id: event._id,
         title: event.title,
         start: event.start,
         end: event.end,
         allDay: event.allDay,
+        recurrence: event.recurrence,
         location: event.location,
         category: event.category,
         note: event.note,

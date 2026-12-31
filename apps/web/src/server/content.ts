@@ -1,5 +1,7 @@
 import { createServerFn } from '@tanstack/react-start'
 import { z } from 'zod/mini'
+import { berlinDateKey } from '~/lib/berlinTime'
+import { upcomingOccurrences } from '~/lib/recurrence'
 import { sanityFetch } from '~/sanity/fetch'
 import {
   ALL_EVENTS_QUERY,
@@ -51,10 +53,12 @@ export const fetchUpcomingEvents = createServerFn({ method: 'GET' })
   .validator(z.object({ limit: z.int().check(z.minimum(1), z.maximum(200)) }))
   .handler(async ({ data }) => {
     setPublicCache()
-    return sanityFetch(UPCOMING_EVENTS_QUERY, {
-      now: new Date().toISOString(),
-      limit: data.limit,
+    const now = new Date()
+    const events = await sanityFetch(UPCOMING_EVENTS_QUERY, {
+      now: now.toISOString(),
+      today: berlinDateKey(now),
     })
+    return upcomingOccurrences(events, now, data.limit)
   })
 
 export const fetchAllEvents = createServerFn({ method: 'GET' }).handler(async () => {
