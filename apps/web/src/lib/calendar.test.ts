@@ -40,4 +40,22 @@ describe('buildCalendar', () => {
     expect(ics).toContain('CATEGORIES:Regatta')
     expect(ics).toContain('X-WR-CALNAME:Segler-Gemeinschaft Kirchentellinsfurt')
   })
+
+  it('emits each occurrence of a series with its own uid', () => {
+    const ics = buildCalendar(
+      [
+        {
+          ...base,
+          start: '2027-10-22T13:00:00Z',
+          end: '2027-10-22T16:00:00Z',
+          recurrence: { frequency: 'weekly', until: '2027-11-05', exceptions: ['2027-10-29'] },
+        },
+      ],
+      siteUrl,
+    )
+    expect(ics).toContain('UID:evt-1:2027-10-22@sgkfurt.de')
+    expect(ics).not.toContain('UID:evt-1:2027-10-29@sgkfurt.de')
+    expect(ics).toContain('UID:evt-1:2027-11-05@sgkfurt.de')
+    expect(ics).toContain('DTSTART:20271105T140000Z')
+  })
 })

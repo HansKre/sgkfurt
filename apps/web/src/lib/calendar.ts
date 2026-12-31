@@ -1,6 +1,7 @@
 import { type DateArray, type EventAttributes, createEvents } from 'ics'
 import { berlinParts } from './berlinTime'
 import { categoryLabel } from './events'
+import { type Recurrence, expandOccurrences } from './recurrence'
 import { SITE_NAME } from './site'
 
 export type CalendarEvent = {
@@ -13,6 +14,7 @@ export type CalendarEvent = {
   location: string | null
   category: string | null
   note: string | null
+  recurrence?: Recurrence | null
 }
 
 const DEFAULT_DURATION_MS = 2 * 60 * 60 * 1000
@@ -59,9 +61,13 @@ export function toIcsEvent(event: CalendarEvent, siteUrl: string): EventAttribut
   }
 }
 
+/**
+ * Serien werden als Einzeltermine ausgegeben: `ics` kennt keine TZID, und eine RRULE auf UTC-Basis
+ * würde sich bei der Zeitumstellung um eine Stunde verschieben.
+ */
 export function buildCalendar(events: CalendarEvent[], siteUrl: string): string {
   const { error, value } = createEvents(
-    events.map((event) => toIcsEvent(event, siteUrl)),
+    events.flatMap(expandOccurrences).map((event) => toIcsEvent(event, siteUrl)),
     { calName: SITE_NAME, productId: 'sgkfurt.de/termine', method: 'PUBLISH' },
   )
   if (error || !value) {
