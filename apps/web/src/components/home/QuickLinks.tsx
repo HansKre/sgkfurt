@@ -21,7 +21,7 @@ const LINKS: QuickLink[] = [
   {
     title: 'Vereinsboote',
     text: 'RS 400, Laser, 420er, Optis und mehr für Mitglieder.',
-    to: '/verein',
+    to: '/vereinsboote',
   },
 ]
 

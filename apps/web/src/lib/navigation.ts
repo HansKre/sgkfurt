@@ -8,11 +8,11 @@ export type NavItem = {
 export const MAIN_NAV: NavItem[] = [
   { label: 'Neuigkeiten', to: '/neuigkeiten' },
   { label: 'Termine', to: '/termine' },
+  { label: 'Verein', to: '/verein' },
+  { label: 'Vereinsboote', to: '/vereinsboote' },
+  { label: 'Jugend', to: '/jugend' },
   { label: 'Regatten', to: '/regatten' },
   { label: 'Galerie', to: '/galerie' },
-  { label: 'Jugend', to: '/jugend' },
-  { label: 'Verein', to: '/verein' },
-  { label: 'Mitmachen', to: '/mitmachen' },
 ]
 
 export const FOOTER_NAV: NavItem[] = [

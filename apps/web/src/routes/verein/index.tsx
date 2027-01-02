@@ -1,30 +1,28 @@
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { createFileRoute } from '@tanstack/react-router'
+import { z } from 'zod/mini'
 import { BoardSection } from '~/components/club/BoardSection'
-import { BoatsSection } from '~/components/club/BoatsSection'
 import { ClubFacts } from '~/components/club/ClubFacts'
-import { ManualsSection } from '~/components/club/ManualsSection'
+import { MembershipSection } from '~/components/club/MembershipSection'
 import { SiteMapSection } from '~/components/club/SiteMapSection'
 import { CmsPageBody } from '~/components/content/CmsPageBody'
 import { CmsSections } from '~/components/content/CmsSections'
 import { PageHeader } from '~/components/ui/PageHeader'
 import { Section, alternatingTone, type SectionTone } from '~/components/ui/Section'
 import { pageHead } from '~/lib/head'
-import {
-  boardMembersQuery,
-  boatsQuery,
-  downloadsQuery,
-  pageQuery,
-  siteSettingsQuery,
-} from '~/queries/content'
+import { REQUEST_TYPE_KEYS } from '~/lib/requestTypes'
+import { boardMembersQuery, pageQuery, siteSettingsQuery } from '~/queries/content'
+
+const searchSchema = z.object({
+  anliegen: z.catch(z.optional(z.enum(REQUEST_TYPE_KEYS)), undefined),
+})
 
 export const Route = createFileRoute('/verein/')({
+  validateSearch: searchSchema,
   loader: async ({ context }) => {
     const [page] = await Promise.all([
       context.queryClient.query({ ...pageQuery('verein'), staleTime: 'static' }),
-      context.queryClient.query({ ...boatsQuery(), staleTime: 'static' }),
       context.queryClient.query({ ...boardMembersQuery(), staleTime: 'static' }),
-      context.queryClient.query({ ...downloadsQuery('vereinsboote'), staleTime: 'static' }),
     ])
     return page
   },
@@ -33,7 +31,7 @@ export const Route = createFileRoute('/verein/')({
       title: 'Verein & Revier',
       description:
         loaderData?.seo?.description ??
-        'Seit 1969 segeln wir auf dem Baggersee Kirchentellinsfurt: Revier, Vorstand, Vereinsboote, Lageplan und Aufbauanleitungen.',
+        'Seit 1969 segeln wir auf dem Baggersee Kirchentellinsfurt: Revier, Vorstand, Lageplan, Beiträge und Mitgliedschaft.',
       path: '/verein',
       image: loaderData?.heroImage,
     }),
@@ -41,10 +39,9 @@ export const Route = createFileRoute('/verein/')({
 })
 
 function ClubPage() {
+  const { anliegen } = Route.useSearch()
   const { data: page } = useSuspenseQuery(pageQuery('verein'))
-  const { data: boats } = useSuspenseQuery(boatsQuery())
   const { data: members } = useSuspenseQuery(boardMembersQuery())
-  const { data: manuals } = useSuspenseQuery(downloadsQuery('vereinsboote'))
   const { data: settings } = useSuspenseQuery(siteSettingsQuery())
   return (
     <div data-testid="club-page">
@@ -69,12 +66,15 @@ function ClubPage() {
               tone={tone}
             />
           ),
-          boats.length > 0
-            ? (tone) => <BoatsSection key="boats" boats={boats} tone={tone} />
-            : null,
-          manuals.length > 0
-            ? (tone) => <ManualsSection key="manuals" manuals={manuals} tone={tone} />
-            : null,
+          (tone) => (
+            <MembershipSection
+              key="membership"
+              tone={tone}
+              initialType={anliegen}
+              fees={settings?.fees ?? []}
+              feesNote={settings?.feesNote}
+            />
+          ),
         ]}
       />
     </div>

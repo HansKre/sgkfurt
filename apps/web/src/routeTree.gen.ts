@@ -14,7 +14,6 @@ import { Route as DatenschutzRouteImport } from './routes/datenschutz'
 import { Route as ImpressumRouteImport } from './routes/impressum'
 import { Route as JugendRouteImport } from './routes/jugend'
 import { Route as KalenderAboRouteImport } from './routes/kalender-abo'
-import { Route as MitmachenRouteImport } from './routes/mitmachen'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SpendenRouteImport } from './routes/spenden'
@@ -53,11 +52,6 @@ const JugendRoute = JugendRouteImport.update({
 const KalenderAboRoute = KalenderAboRouteImport.update({
   id: '/kalender-abo',
   path: '/kalender-abo',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MitmachenRoute = MitmachenRouteImport.update({
-  id: '/mitmachen',
-  path: '/mitmachen',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
@@ -137,7 +131,6 @@ export interface FileRoutesByFullPath {
   '/impressum': typeof ImpressumRoute
   '/jugend': typeof JugendRoute
   '/kalender-abo': typeof KalenderAboRoute
-  '/mitmachen': typeof MitmachenRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/spenden': typeof SpendenRoute
@@ -159,7 +152,6 @@ export interface FileRoutesByTo {
   '/impressum': typeof ImpressumRoute
   '/jugend': typeof JugendRoute
   '/kalender-abo': typeof KalenderAboRoute
-  '/mitmachen': typeof MitmachenRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/spenden': typeof SpendenRoute
@@ -182,7 +174,6 @@ export interface FileRoutesById {
   '/impressum': typeof ImpressumRoute
   '/jugend': typeof JugendRoute
   '/kalender-abo': typeof KalenderAboRoute
-  '/mitmachen': typeof MitmachenRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/spenden': typeof SpendenRoute
@@ -206,7 +197,6 @@ export interface FileRouteTypes {
     | '/impressum'
     | '/jugend'
     | '/kalender-abo'
-    | '/mitmachen'
     | '/robots.txt'
     | '/sitemap.xml'
     | '/spenden'
@@ -228,7 +218,6 @@ export interface FileRouteTypes {
     | '/impressum'
     | '/jugend'
     | '/kalender-abo'
-    | '/mitmachen'
     | '/robots.txt'
     | '/sitemap.xml'
     | '/spenden'
@@ -250,7 +239,6 @@ export interface FileRouteTypes {
     | '/impressum'
     | '/jugend'
     | '/kalender-abo'
-    | '/mitmachen'
     | '/robots.txt'
     | '/sitemap.xml'
     | '/spenden'
@@ -273,7 +261,6 @@ export interface RootRouteChildren {
   ImpressumRoute: typeof ImpressumRoute
   JugendRoute: typeof JugendRoute
   KalenderAboRoute: typeof KalenderAboRoute
-  MitmachenRoute: typeof MitmachenRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SpendenRoute: typeof SpendenRoute
@@ -325,13 +312,6 @@ declare module '@tanstack/react-router' {
       path: '/kalender-abo'
       fullPath: '/kalender-abo'
       preLoaderRoute: typeof KalenderAboRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/mitmachen': {
-      id: '/mitmachen'
-      path: '/mitmachen'
-      fullPath: '/mitmachen'
-      preLoaderRoute: typeof MitmachenRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/robots.txt': {
@@ -441,7 +421,6 @@ const rootRouteChildren: RootRouteChildren = {
   ImpressumRoute: ImpressumRoute,
   JugendRoute: JugendRoute,
   KalenderAboRoute: KalenderAboRoute,
-  MitmachenRoute: MitmachenRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SpendenRoute: SpendenRoute,

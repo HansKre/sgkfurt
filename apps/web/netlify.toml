@@ -31,13 +31,13 @@
 
 [[redirects]]
   from = "/beitraege.html"
-  to = "/mitmachen"
+  to = "/verein#mitglied-werden"
   status = 301
   force = true
 
 [[redirects]]
   from = "/kontakt.html"
-  to = "/mitmachen"
+  to = "/verein#mitglied-werden"
   status = 301
   force = true
 
@@ -67,11 +67,11 @@
 
 [[redirects]]
   from = "/anleitungen.html"
-  to = "/verein#anleitungen"
+  to = "/vereinsboote#downloads"
   status = 301
   force = true
 
-# Frühere Unterseiten, jetzt Abschnitte auf /verein
+# Frühere Unterseiten, jetzt Abschnitte auf /verein bzw. /vereinsboote
 [[redirects]]
   from = "/verein/vorstand"
   to = "/verein#vorstand"
@@ -80,7 +80,7 @@
 
 [[redirects]]
   from = "/anleitungen"
-  to = "/verein#anleitungen"
+  to = "/vereinsboote#downloads"
   status = 301
   force = true
 
@@ -93,13 +93,13 @@
 
 [[redirects]]
   from = "/Aufbauanleitung_Laser_V2.pdf"
-  to = "/verein#anleitungen"
+  to = "/vereinsboote#downloads"
   status = 301
   force = true
 
 [[redirects]]
   from = "/Aufbauanleitung_TigerEnte.pdf"
-  to = "/verein#anleitungen"
+  to = "/vereinsboote#downloads"
   status = 301
   force = true
 

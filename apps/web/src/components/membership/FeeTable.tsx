@@ -1,3 +1,5 @@
+import { cn } from '~/lib/cn'
+
 type Fee = {
   _key: string
   label: string
@@ -9,6 +11,7 @@ type Fee = {
 type Props = {
   fees: Fee[]
   note?: string | null
+  onWhite?: boolean
 }
 
 const euro = (value: number | null) =>
@@ -20,9 +23,15 @@ const euro = (value: number | null) =>
         maximumFractionDigits: 0,
       })
 
-export function FeeTable({ fees, note }: Props) {
+export function FeeTable({ fees, note, onWhite = false }: Props) {
   return (
-    <div data-testid="fee-table" className="overflow-x-auto rounded-image bg-white shadow-sm">
+    <div
+      data-testid="fee-table"
+      className={cn(
+        'overflow-x-auto rounded-image shadow-sm ring-1 ring-kiesgrau-dunkel/60',
+        onWhite ? 'bg-kiesgrau/50' : 'bg-white',
+      )}
+    >
       <table className="w-full text-left">
         <caption className="sr-only">Mitgliedsbeiträge</caption>
         <thead className="border-b-2 border-seegrund text-sm text-tinte-leise">
