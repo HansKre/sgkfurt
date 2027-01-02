@@ -11,7 +11,7 @@ function rows(values: ContactFormValues): Row[] {
     ['Anliegen', REQUEST_TYPES[values.type]],
     ['Name', values.name],
     ['E-Mail', values.email],
-    ['Telefon', values.phone],
+    ['Mobiltelefon', values.phone],
     ['Mitgliedschaft', values.membershipType ? MEMBERSHIP_TYPES[values.membershipType] : ''],
     ['Geburtsdatum', values.birthDate],
     ['Anschrift', formatAddress(values)],

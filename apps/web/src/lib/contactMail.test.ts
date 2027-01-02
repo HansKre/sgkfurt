@@ -22,9 +22,18 @@ describe('buildContactMail', () => {
   })
 
   it('omits empty fields', () => {
-    expect(mail.text).not.toContain('Telefon')
+    expect(mail.text).not.toContain('Mobiltelefon')
     expect(mail.text).not.toContain('Anschrift')
     expect(mail.text).toContain('Nachricht: Hallo')
+  })
+
+  it('includes mobile phone number when provided', () => {
+    const withPhone = buildContactMail({
+      ...EMPTY_CONTACT_FORM,
+      name: 'Erika Muster',
+      phone: '+49 170 1234567',
+    })
+    expect(withPhone.text).toContain('Mobiltelefon: +49 170 1234567')
   })
 
   it('joins the address fields', () => {

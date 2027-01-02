@@ -121,9 +121,9 @@ export function ContactForm({ initialType = 'mitgliedschaft' }: Props) {
       <form.Field name="phone">
         {(field) => (
           <TextField
-            id="kontakt-telefon"
+            id="kontakt-mobiltelefon"
             name={field.name}
-            label="Telefon"
+            label="Mobiltelefon"
             type="tel"
             autoComplete="tel"
             hint="Optional – für Rückfragen."

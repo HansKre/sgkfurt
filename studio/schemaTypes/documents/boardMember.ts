@@ -20,7 +20,7 @@ export const boardMember = defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({ name: 'email', title: 'E-Mail', type: 'email' }),
-    defineField({ name: 'phone', title: 'Telefon', type: 'string' }),
+    defineField({ name: 'phone', title: 'Mobiltelefon', type: 'string' }),
     defineField({ name: 'photo', title: 'Foto', type: 'imageWithAlt' }),
     defineField({
       name: 'order',
