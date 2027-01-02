@@ -1,7 +1,10 @@
 import type { ReactNode } from 'react'
 import { BlockElementIcon } from '@sanity/icons/BlockElement'
 import { defineField, defineType } from 'sanity'
+import { createFixedAspectCropInput } from '../../components/FixedAspectCropInput'
 import { isYouTubeUrl } from '../../lib/validation'
+
+const BoatPhotoInput = createFixedAspectCropInput({ aspectRatio: 4 / 3, label: '4:3' })
 
 export const boat = defineType({
   name: 'boat',
@@ -52,12 +55,9 @@ export const boat = defineType({
         title: 'Foto',
         type: 'imageWithAlt',
         description:
-          'Wird auf der Bootskarte im 4:3-Format zugeschnitten – Ausschnitt und Fokus (Hotspot) lassen sich über das Stift-/Crop-Symbol festlegen.',
-        options: {
-          hotspot: {
-            previews: [{ title: 'Bootskarte (4:3)', aspectRatio: 4 / 3 }],
-          },
-        },
+          'Wird auf der Bootskarte im 4:3-Format angezeigt – Ausschnitt unten direkt verschieben und zoomen.',
+        options: { hotspot: false },
+        components: { input: BoatPhotoInput },
       },
       { aliasFor: 'image' },
     ),
