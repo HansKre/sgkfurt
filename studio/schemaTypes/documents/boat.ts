@@ -46,7 +46,21 @@ export const boat = defineType({
       description: 'Ein bis zwei kurze Sätze.',
       validation: (rule) => rule.max(220),
     }),
-    defineField({ name: 'photo', title: 'Foto', type: 'imageWithAlt' }),
+    defineField(
+      {
+        name: 'photo',
+        title: 'Foto',
+        type: 'imageWithAlt',
+        description:
+          'Wird auf der Bootskarte im 4:3-Format zugeschnitten – Ausschnitt und Fokus (Hotspot) lassen sich über das Stift-/Crop-Symbol festlegen.',
+        options: {
+          hotspot: {
+            previews: [{ title: 'Bootskarte (4:3)', aspectRatio: 4 / 3 }],
+          },
+        },
+      },
+      { aliasFor: 'image' },
+    ),
     defineField({
       name: 'videoUrl',
       title: 'Erklärvideo (YouTube-Link)',
