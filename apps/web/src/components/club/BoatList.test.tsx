@@ -76,7 +76,16 @@ describe('BoatList', () => {
     expect(link).toHaveAttribute('href', 'https://www.youtube.com/watch?v=dQw4w9WgXcQ')
     expect(link).toHaveAttribute('target', '_blank')
     expect(link).toHaveAttribute('rel', 'noopener noreferrer')
-    expect(screen.getByTestId('sanity-image')).toBeInTheDocument()
+    expect(link).toHaveClass('flex-col')
+    expect(link).toHaveTextContent('Erklärvideo')
+    expect(link).toHaveTextContent('YouTube')
+    const img = screen.getByTestId('sanity-image')
+    expect(img).toHaveAttribute(
+      'sizes',
+      '(min-width: 1024px) 22rem, (min-width: 640px) 50vw, 100vw',
+    )
+    expect(img.getAttribute('srcset')).toContain('640w')
+    expect(img.getAttribute('srcset')).toContain('1024w')
   })
 
   it('omits the video link when the thumbnail is missing', () => {
