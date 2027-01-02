@@ -34,29 +34,40 @@ function BoatItem({ boat, onWhite }: ItemProps) {
     <li
       data-testid="boat-item"
       className={cn(
-        'flex items-start gap-3 rounded-image p-5 ring-1 ring-kiesgrau-dunkel/60',
+        'flex flex-col overflow-hidden rounded-image ring-1 ring-kiesgrau-dunkel/60',
         onWhite ? 'bg-kiesgrau/50' : 'bg-white',
       )}
     >
-      <Sailboat aria-hidden className="mt-1 size-6 shrink-0 text-wassertiefe" />
-      <div className="min-w-0 flex-1">
-        <h3 className="font-display text-2xl font-semibold text-seegrund">
-          {boat.name}
-          {boat.count > 1 ? (
-            <span className="font-sans text-base font-normal text-tinte-leise">
-              {' '}
-              · {boat.count}×
-            </span>
-          ) : null}
-        </h3>
-        {boat.nickname ? <p className="text-sm text-tinte-leise">„{boat.nickname}“</p> : null}
-        <BoatFacts crew={boat.crew} suitableFor={boat.suitableFor} onWhite={onWhite} />
-        {boat.description ? <p className="mt-2 text-pretty">{boat.description}</p> : null}
-        <BoatVideoLink
-          boatName={boat.name}
-          videoUrl={boat.videoUrl}
-          thumbnail={boat.videoThumbnail}
-        />
+      {hasAsset(boat.photo) ? (
+        <div data-testid="boat-photo" className="overflow-hidden bg-kiesgrau">
+          <SanityImage
+            image={boat.photo}
+            aspectRatio={3 / 2}
+            sizes="(min-width: 1024px) 22rem, (min-width: 640px) 50vw, 100vw"
+          />
+        </div>
+      ) : null}
+      <div className="flex flex-1 items-start gap-3 p-5">
+        <Sailboat aria-hidden className="mt-1 size-6 shrink-0 text-wassertiefe" />
+        <div className="flex min-w-0 flex-1 flex-col">
+          <h3 className="font-display text-2xl font-semibold text-seegrund">
+            {boat.name}
+            {boat.count > 1 ? (
+              <span className="font-sans text-base font-normal text-tinte-leise">
+                {' '}
+                · {boat.count}×
+              </span>
+            ) : null}
+          </h3>
+          {boat.nickname ? <p className="text-sm text-tinte-leise">„{boat.nickname}“</p> : null}
+          <BoatFacts crew={boat.crew} suitableFor={boat.suitableFor} onWhite={onWhite} />
+          {boat.description ? <p className="mt-2 text-pretty">{boat.description}</p> : null}
+          <BoatVideoLink
+            boatName={boat.name}
+            videoUrl={boat.videoUrl}
+            thumbnail={boat.videoThumbnail}
+          />
+        </div>
       </div>
     </li>
   )

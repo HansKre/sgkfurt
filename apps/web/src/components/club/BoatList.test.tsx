@@ -26,6 +26,34 @@ const sampleThumbnail: BOATS_QUERY_RESULT[number]['videoThumbnail'] = {
 }
 
 describe('BoatList', () => {
+  it('renders the boat photo when a photo asset is present', () => {
+    render(
+      <BoatList
+        boats={[
+          {
+            ...baseBoat,
+            photo: {
+              asset: { _ref: 'image-boat123456-800x600-jpg', _type: 'reference' },
+              hotspot: null,
+              crop: null,
+              alt: 'Laser auf dem Baggersee',
+              lqip: null,
+              dimensions: { width: 800, height: 600 },
+            },
+          },
+        ]}
+        onWhite={false}
+      />,
+    )
+    expect(screen.getByTestId('boat-photo')).toBeInTheDocument()
+    expect(screen.getByAltText('Laser auf dem Baggersee')).toBeInTheDocument()
+  })
+
+  it('omits the boat photo container when no photo is present', () => {
+    render(<BoatList boats={[baseBoat]} onWhite={false} />)
+    expect(screen.queryByTestId('boat-photo')).not.toBeInTheDocument()
+  })
+
   it('renders a YouTube video thumbnail link when URL and thumbnail are present', () => {
     render(
       <BoatList
