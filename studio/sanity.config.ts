@@ -33,11 +33,25 @@ export default defineConfig({
           title: params.title,
         }),
       },
+      {
+        id: 'download-by-category',
+        title: 'Download',
+        schemaType: 'download',
+        parameters: [{ name: 'category', type: 'string' }],
+        value: (params: { category: string }) => ({
+          category: params.category,
+        }),
+      },
     ],
   },
   document: {
     newDocumentOptions: (prev) =>
-      prev.filter(({ templateId }) => !FIXED_TYPES.has(templateId) && templateId !== 'page-by-key'),
+      prev.filter(
+        ({ templateId }) =>
+          !FIXED_TYPES.has(templateId) &&
+          templateId !== 'page-by-key' &&
+          templateId !== 'download-by-category',
+      ),
     actions: (prev, { schemaType }) =>
       FIXED_TYPES.has(schemaType)
         ? prev.filter(({ action }) => action !== undefined && SINGLETON_ACTIONS.has(action))

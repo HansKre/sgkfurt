@@ -1,6 +1,11 @@
 import { DownloadIcon } from '@sanity/icons/Download'
 import { defineField, defineType } from 'sanity'
 
+const CATEGORY_LABELS: Record<string, string> = {
+  vereinsboote: 'Vereinsboote',
+  jugend: 'Jugend',
+}
+
 export const download = defineType({
   name: 'download',
   title: 'Download',
@@ -18,7 +23,6 @@ export const download = defineType({
       name: 'file',
       title: 'Datei',
       type: 'file',
-      options: { accept: '.pdf' },
       validation: (rule) => rule.required(),
     }),
     defineField({
@@ -27,13 +31,19 @@ export const download = defineType({
       type: 'string',
       options: {
         list: [
-          { title: 'Anleitungen', value: 'anleitung' },
+          { title: 'Vereinsboote', value: 'vereinsboote' },
           { title: 'Jugend', value: 'jugend' },
         ],
       },
-      initialValue: 'anleitung',
+      initialValue: 'vereinsboote',
       validation: (rule) => rule.required(),
     }),
   ],
-  preview: { select: { title: 'title', subtitle: 'category' } },
+  preview: {
+    select: { title: 'title', category: 'category' },
+    prepare: ({ title, category }: { title?: string; category?: string }) => ({
+      title,
+      subtitle: category ? (CATEGORY_LABELS[category] ?? category) : undefined,
+    }),
+  },
 })

@@ -8,6 +8,7 @@ import {
 
 export const PAGE_IDS = [
   { title: 'Verein', value: 'verein' },
+  { title: 'Vereinsboote', value: 'vereinsboote' },
   { title: 'Jugend', value: 'jugend' },
   { title: 'Spenden', value: 'spenden' },
   { title: 'Kalender-Abo', value: 'kalender' },

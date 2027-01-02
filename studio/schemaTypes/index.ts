@@ -3,6 +3,7 @@ import { boat } from './documents/boat'
 import { download } from './documents/download'
 import { event } from './documents/event'
 import { gallery } from './documents/gallery'
+import { memberDocument } from './documents/memberDocument'
 import { news } from './documents/news'
 import { page } from './documents/page'
 import { regatta } from './documents/regatta'
@@ -32,6 +33,7 @@ export const schemaTypes = [
   boardMember,
   boat,
   download,
+  memberDocument,
   page,
   // singletons
   siteSettings,
