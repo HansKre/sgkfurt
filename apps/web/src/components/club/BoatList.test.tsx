@@ -26,7 +26,7 @@ const sampleThumbnail: BOATS_QUERY_RESULT[number]['videoThumbnail'] = {
 }
 
 describe('BoatList', () => {
-  it('renders the uncropped boat photo when a photo asset is present', () => {
+  it('renders the boat photo with 4:3 cover crop when a photo asset is present', () => {
     render(
       <BoatList
         boats={[
@@ -47,9 +47,40 @@ describe('BoatList', () => {
     )
     expect(screen.getByTestId('boat-photo')).toBeInTheDocument()
     const img = screen.getByAltText('Laser auf dem Baggersee')
-    expect(img).toHaveClass('object-contain')
-    expect(img.getAttribute('src')).not.toContain('fit=crop')
+    expect(img).toHaveClass('object-cover', 'h-full')
+    expect(img).not.toHaveClass('object-contain')
+    const src = img.getAttribute('src') ?? ''
+    expect(src).toContain('fit=crop')
+    expect(src).toContain('w=1024')
+    expect(src).toContain('h=768')
+    expect(img.getAttribute('srcset')).toContain('fit=crop')
     expect(screen.queryByTestId('boat-photo-placeholder')).not.toBeInTheDocument()
+  })
+
+  it('applies Sanity studio crop and hotspot to the boat photo', () => {
+    render(
+      <BoatList
+        boats={[
+          {
+            ...baseBoat,
+            photo: {
+              asset: { _ref: 'image-boat999-1200x1600-jpg', _type: 'reference' },
+              crop: { _type: 'sanity.imageCrop', top: 0.1, bottom: 0.1, left: 0.1, right: 0.1 },
+              hotspot: { _type: 'sanity.imageHotspot', x: 0.5, y: 0.25, width: 0.3, height: 0.2 },
+              alt: 'Laser im Zuschnitt',
+              lqip: null,
+              dimensions: { width: 1200, height: 1600 },
+            },
+          },
+        ]}
+        onWhite={false}
+      />,
+    )
+    const img = screen.getByAltText('Laser im Zuschnitt')
+    const src = img.getAttribute('src') ?? ''
+    expect(src).toContain('rect=120,160,960,720')
+    expect(src).toContain('fit=crop')
+    expect(img.style.objectPosition).toBe('50% 18.75%')
   })
 
   it('renders the placeholder when no boat photo is present', () => {

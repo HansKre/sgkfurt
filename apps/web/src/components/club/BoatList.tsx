@@ -84,11 +84,8 @@ function BoatPhoto({ photo }: PhotoProps) {
     )
   }
   return (
-    <div
-      data-testid="boat-photo"
-      className="flex aspect-4/3 items-center justify-center overflow-hidden bg-seegrund/5"
-    >
-      <SanityImage image={photo} fit="contain" sizes={CARD_IMAGE_SIZES} />
+    <div data-testid="boat-photo" className="aspect-4/3 overflow-hidden bg-kiesgrau">
+      <SanityImage image={photo} aspectRatio={4 / 3} sizes={CARD_IMAGE_SIZES} className="h-full" />
     </div>
   )
 }

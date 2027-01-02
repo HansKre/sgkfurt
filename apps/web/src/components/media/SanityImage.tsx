@@ -13,8 +13,6 @@ type Props = {
   className?: string
   /** srcset-Breiten in px; für kleine Bilder (Avatare) passend klein wählen. */
   widths?: readonly number[]
-  /** Zuschnitt-Modus: `contain` zeigt das gesamte Motiv ohne Beschnitt. */
-  fit?: 'cover' | 'contain'
 }
 
 const DEFAULT_WIDTH = 1024
@@ -27,7 +25,6 @@ export function SanityImage({
   priority = false,
   className,
   widths = IMAGE_WIDTHS,
-  fit = 'cover',
 }: Props) {
   if (!hasAsset(image)) return null
 
@@ -52,15 +49,9 @@ export function SanityImage({
       fetchPriority={priority ? 'high' : 'auto'}
       style={{
         objectPosition: hotspotPosition(image),
-        ...(fit === 'cover' && image.lqip
-          ? { backgroundImage: `url(${image.lqip})`, backgroundSize: 'cover' }
-          : {}),
+        ...(image.lqip ? { backgroundImage: `url(${image.lqip})`, backgroundSize: 'cover' } : {}),
       }}
-      className={cn(
-        'w-full',
-        fit === 'contain' ? 'h-full object-contain' : 'h-auto bg-kiesgrau-dunkel object-cover',
-        className,
-      )}
+      className={cn('h-auto w-full bg-kiesgrau-dunkel object-cover', className)}
     />
   )
 }
