@@ -19,14 +19,12 @@ function makeDeps(overrides: Partial<MemberDocumentDeps> = {}): MemberDocumentDe
     projectId: 'proj123',
     dataset: 'production',
     fetchDocument: vi.fn().mockResolvedValue(baseDoc),
-    fetchFile: vi
-      .fn()
-      .mockResolvedValue(
-        new Response('hello-world', {
-          status: 200,
-          headers: { 'content-type': 'application/pdf' },
-        }),
-      ),
+    fetchFile: vi.fn().mockResolvedValue(
+      new Response('hello-world', {
+        status: 200,
+        headers: { 'content-type': 'application/pdf' },
+      }),
+    ),
     log: vi.fn(),
     ...overrides,
   }
