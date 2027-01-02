@@ -100,7 +100,7 @@ export const fetchBoats = createServerFn({ method: 'GET' }).handler(async () => 
   return sanityFetch(BOATS_QUERY)
 })
 
-const downloadCategory = z.nullable(z.enum(['anleitung', 'jugend', 'verein']))
+const downloadCategory = z.nullable(z.enum(['vereinsboote', 'jugend']))
 
 export const fetchDownloads = createServerFn({ method: 'GET' })
   .validator(z.object({ category: downloadCategory }))
@@ -111,6 +111,7 @@ export const fetchDownloads = createServerFn({ method: 'GET' })
 
 export const PAGE_KEYS = [
   'verein',
+  'vereinsboote',
   'jugend',
   'spenden',
   'kalender',

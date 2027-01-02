@@ -83,7 +83,7 @@ export const boatsQuery = () =>
     queryFn: () => fetchBoats(),
   })
 
-export const downloadsQuery = (category: 'anleitung' | 'jugend' | 'verein' | null) =>
+export const downloadsQuery = (category: 'vereinsboote' | 'jugend' | null) =>
   queryOptions({
     queryKey: ['downloads', category],
     queryFn: () => fetchDownloads({ data: { category } }),

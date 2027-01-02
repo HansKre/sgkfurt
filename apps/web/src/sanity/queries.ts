@@ -173,7 +173,20 @@ export const BOATS_QUERY = defineQuery(`
     crew,
     suitableFor,
     description,
-    photo{${imageFields}}
+    photo{${imageFields}},
+    videoUrl,
+    videoThumbnail{${imageFields}}
+  }
+`)
+
+export const MEMBER_DOCUMENT_BY_SLUG_QUERY = defineQuery(`
+  *[_type == "memberDocument" && slug.current == $slug][0]{
+    title,
+    "url": file.asset->url,
+    "originalFilename": file.asset->originalFilename,
+    "mimeType": file.asset->mimeType,
+    "extension": file.asset->extension,
+    "size": file.asset->size
   }
 `)
 

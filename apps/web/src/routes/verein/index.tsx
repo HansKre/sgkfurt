@@ -24,7 +24,7 @@ export const Route = createFileRoute('/verein/')({
       context.queryClient.query({ ...pageQuery('verein'), staleTime: 'static' }),
       context.queryClient.query({ ...boatsQuery(), staleTime: 'static' }),
       context.queryClient.query({ ...boardMembersQuery(), staleTime: 'static' }),
-      context.queryClient.query({ ...downloadsQuery('anleitung'), staleTime: 'static' }),
+      context.queryClient.query({ ...downloadsQuery('vereinsboote'), staleTime: 'static' }),
     ])
     return page
   },
@@ -44,7 +44,7 @@ function ClubPage() {
   const { data: page } = useSuspenseQuery(pageQuery('verein'))
   const { data: boats } = useSuspenseQuery(boatsQuery())
   const { data: members } = useSuspenseQuery(boardMembersQuery())
-  const { data: manuals } = useSuspenseQuery(downloadsQuery('anleitung'))
+  const { data: manuals } = useSuspenseQuery(downloadsQuery('vereinsboote'))
   const { data: settings } = useSuspenseQuery(siteSettingsQuery())
   return (
     <div data-testid="club-page">

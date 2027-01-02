@@ -180,6 +180,35 @@ export type RichText = Array<
     } & ImageWithAlt)
 >
 
+export type SanityFileAssetReference = {
+  _ref: string
+  _type: 'reference'
+  _weak?: boolean
+  [internalGroqTypeReferenceTo]?: 'sanity.fileAsset'
+}
+
+export type MemberDocument = {
+  _id: string
+  _type: 'memberDocument'
+  _createdAt: string
+  _updatedAt: string
+  _rev: string
+  title: string
+  slug: Slug
+  file: {
+    asset?: SanityFileAssetReference
+    media?: unknown
+    _type: 'file'
+  }
+  note?: string
+}
+
+export type Slug = {
+  _type: 'slug'
+  current: string
+  source?: string
+}
+
 export type Boat = {
   _id: string
   _type: 'boat'
@@ -193,6 +222,14 @@ export type Boat = {
   suitableFor?: 'Kinder' | 'Jugend' | 'Einsteiger' | 'Fortgeschrittene'
   description?: string
   photo?: ImageWithAlt
+  videoUrl?: string
+  videoThumbnail?: {
+    asset?: SanityImageAssetReference
+    media?: unknown
+    hotspot?: SanityImageHotspot
+    crop?: SanityImageCrop
+    _type: 'image'
+  }
   order: number
 }
 
@@ -260,12 +297,6 @@ export type Gallery = {
   }>
 }
 
-export type Slug = {
-  _type: 'slug'
-  current: string
-  source?: string
-}
-
 export type Event = {
   _id: string
   _type: 'event'
@@ -331,13 +362,6 @@ export type FeeRow = {
   note?: string
 }
 
-export type SanityFileAssetReference = {
-  _ref: string
-  _type: 'reference'
-  _weak?: boolean
-  [internalGroqTypeReferenceTo]?: 'sanity.fileAsset'
-}
-
 export type Download = {
   _id: string
   _type: 'download'
@@ -351,7 +375,7 @@ export type Download = {
     media?: unknown
     _type: 'file'
   }
-  category: 'anleitung' | 'jugend'
+  category: 'vereinsboote' | 'jugend'
 }
 
 export type SanityReleaseMetadata = {
@@ -499,19 +523,20 @@ export type AllSanitySchemaTypes =
   | Seo
   | DownloadReference
   | RichText
+  | SanityFileAssetReference
+  | MemberDocument
+  | Slug
   | Boat
   | BoardMember
   | GalleryReference
   | Regatta
   | Gallery
-  | Slug
   | Event
   | News
   | PageSection
   | SocialLink
   | RegattaResult
   | FeeRow
-  | SanityFileAssetReference
   | Download
   | SanityReleaseMetadata
   | SystemRelease
@@ -897,7 +922,7 @@ export type BOARD_MEMBERS_QUERY_RESULT = Array<{
 
 // Source: ../apps/web/src/sanity/queries.ts
 // Variable: BOATS_QUERY
-// Query: *[_type == "boat"] | order(order asc){    _id,    name,    nickname,    count,    crew,    suitableFor,    description,    photo{  asset,  hotspot,  crop,  alt,  "lqip": asset->metadata.lqip,  "dimensions": asset->metadata.dimensions{width, height}}  }
+// Query: *[_type == "boat"] | order(order asc){    _id,    name,    nickname,    count,    crew,    suitableFor,    description,    photo{  asset,  hotspot,  crop,  alt,  "lqip": asset->metadata.lqip,  "dimensions": asset->metadata.dimensions{width, height}},    videoUrl,    videoThumbnail{  asset,  hotspot,  crop,  alt,  "lqip": asset->metadata.lqip,  "dimensions": asset->metadata.dimensions{width, height}}  }
 export type BOATS_QUERY_RESULT = Array<{
   _id: string
   name: string
@@ -917,7 +942,31 @@ export type BOATS_QUERY_RESULT = Array<{
       height: number
     } | null
   } | null
+  videoUrl: string | null
+  videoThumbnail: {
+    asset: SanityImageAssetReference | null
+    hotspot: SanityImageHotspot | null
+    crop: SanityImageCrop | null
+    alt: null
+    lqip: string | null
+    dimensions: {
+      width: number
+      height: number
+    } | null
+  } | null
 }>
+
+// Source: ../apps/web/src/sanity/queries.ts
+// Variable: MEMBER_DOCUMENT_BY_SLUG_QUERY
+// Query: *[_type == "memberDocument" && slug.current == $slug][0]{    title,    "url": file.asset->url,    "originalFilename": file.asset->originalFilename,    "mimeType": file.asset->mimeType,    "extension": file.asset->extension,    "size": file.asset->size  }
+export type MEMBER_DOCUMENT_BY_SLUG_QUERY_RESULT = {
+  title: string
+  url: string | null
+  originalFilename: string | null
+  mimeType: string | null
+  extension: string | null
+  size: number | null
+} | null
 
 // Source: ../apps/web/src/sanity/queries.ts
 // Variable: DOWNLOADS_QUERY
@@ -926,7 +975,7 @@ export type DOWNLOADS_QUERY_RESULT = Array<{
   _id: string
   title: string
   description: string | null
-  category: 'anleitung' | 'jugend'
+  category: 'jugend' | 'vereinsboote'
   url: string | null
   size: number | null
   extension: string | null
@@ -1091,7 +1140,8 @@ declare global {
     '\n  *[_type == "gallery" && defined(slug.current) && count(images) > 0] | order(date desc){\n    _id,\n    title,\n    "slug": slug.current,\n    date,\n    "imageCount": count(images),\n    "cover": coalesce(coverImage, images[0]){\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions{width, height}\n}\n  }\n': GALLERY_LIST_QUERY_RESULT
     '\n  *[_type == "gallery" && slug.current == $slug][0]{\n    _id,\n    title,\n    "slug": slug.current,\n    date,\n    images[]{_key, \n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions{width, height}\n}\n  }\n': GALLERY_DETAIL_QUERY_RESULT
     '\n  *[_type == "boardMember"] | order(order asc){\n    _id,\n    role,\n    name,\n    email,\n    phone,\n    photo{\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions{width, height}\n}\n  }\n': BOARD_MEMBERS_QUERY_RESULT
-    '\n  *[_type == "boat"] | order(order asc){\n    _id,\n    name,\n    nickname,\n    count,\n    crew,\n    suitableFor,\n    description,\n    photo{\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions{width, height}\n}\n  }\n': BOATS_QUERY_RESULT
+    '\n  *[_type == "boat"] | order(order asc){\n    _id,\n    name,\n    nickname,\n    count,\n    crew,\n    suitableFor,\n    description,\n    photo{\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions{width, height}\n},\n    videoUrl,\n    videoThumbnail{\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions{width, height}\n}\n  }\n': BOATS_QUERY_RESULT
+    '\n  *[_type == "memberDocument" && slug.current == $slug][0]{\n    title,\n    "url": file.asset->url,\n    "originalFilename": file.asset->originalFilename,\n    "mimeType": file.asset->mimeType,\n    "extension": file.asset->extension,\n    "size": file.asset->size\n  }\n': MEMBER_DOCUMENT_BY_SLUG_QUERY_RESULT
     '\n  *[_type == "download" && ($category == null || category == $category)] | order(title asc){\n    _id,\n    title,\n    description,\n    category,\n    "url": file.asset->url,\n    "size": file.asset->size,\n    "extension": file.asset->extension\n  }\n': DOWNLOADS_QUERY_RESULT
     '\n  *[_type == "page" && key == $key][0]{\n    _id,\n    title,\n    intro,\n    heroImage{\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions{width, height}\n},\n    body[]{\n  _key,\n  _type,\n  _type == "block" => {\n    children, style, listItem, level,\n    markDefs[]{\n      _key,\n      _type,\n      _type == "link" => {href},\n      _type == "downloadLink" => {"href": download->file.asset->url}\n    }\n  },\n  _type == "imageWithAlt" => {\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions{width, height}\n, caption}\n},\n    sections[]{\n      _key,\n      title,\n      "anchor": anchor.current,\n      intro,\n      image{\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions{width, height}\n},\n      body[]{\n  _key,\n  _type,\n  _type == "block" => {\n    children, style, listItem, level,\n    markDefs[]{\n      _key,\n      _type,\n      _type == "link" => {href},\n      _type == "downloadLink" => {"href": download->file.asset->url}\n    }\n  },\n  _type == "imageWithAlt" => {\n  asset,\n  hotspot,\n  crop,\n  alt,\n  "lqip": asset->metadata.lqip,\n  "dimensions": asset->metadata.dimensions{width, height}\n, caption}\n}\n    },\n    seo{description}\n  }\n': PAGE_QUERY_RESULT
     '{\n  "news": *[_type == "news" && defined(slug.current)]{"slug": slug.current, _updatedAt},\n  "regattas": *[_type == "regatta" && defined(slug.current)]{"slug": slug.current, _updatedAt},\n  "galleries": *[_type == "gallery" && defined(slug.current)]{"slug": slug.current, _updatedAt}\n}': SITEMAP_QUERY_RESULT

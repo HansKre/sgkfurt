@@ -7,6 +7,7 @@ import {
   FORM_RECIPIENT_QUERY,
   GALLERY_DETAIL_QUERY,
   GALLERY_LIST_QUERY,
+  MEMBER_DOCUMENT_BY_SLUG_QUERY,
   NEWS_COUNT_QUERY,
   NEWS_DETAIL_QUERY,
   NEWS_LIST_QUERY,
@@ -257,6 +258,16 @@ const pages: Record<string, NonNullable<PAGE_QUERY_RESULT>> = {
     sections: null,
     seo: null,
   },
+  vereinsboote: {
+    _id: 'page-vereinsboote',
+    title: 'Vereinsboote',
+    intro:
+      'Für Mitglieder stehen auf dem SGK-Gelände vereinseigene Boote zur Verfügung. Außerdem haben wir einen zugelassenen Trailer, der bei Bedarf geliehen werden kann.',
+    heroImage: null,
+    body: null,
+    sections: null,
+    seo: null,
+  },
   jugend: {
     _id: 'page-jugend',
     title: 'Jugend & Kindersegeln',
@@ -422,6 +433,8 @@ const fixtures: FixtureMap = {
       description:
         'Sportliche Zweimann-Jolle mit Gennaker – schnell, spritzig und ideal für Regatten.',
       photo: null,
+      videoUrl: null,
+      videoThumbnail: null,
     },
     {
       _id: 'boat1',
@@ -433,6 +446,8 @@ const fixtures: FixtureMap = {
       description:
         'Moderne Einhandjolle mit Gennaker für alle, die allein richtig Fahrt aufnehmen wollen.',
       photo: null,
+      videoUrl: null,
+      videoThumbnail: null,
     },
     {
       _id: 'boat2',
@@ -444,6 +459,8 @@ const fixtures: FixtureMap = {
       description:
         'Zweimann-Jolle mit Trapez und Spinnaker – der nächste Schritt nach der Ausbildung.',
       photo: null,
+      videoUrl: null,
+      videoThumbnail: null,
     },
     {
       _id: 'boat3',
@@ -455,6 +472,8 @@ const fixtures: FixtureMap = {
       description:
         'Klassische Ausbildungs- und Regattajolle mit Fock und Spinnaker, bei Jugendlichen sehr beliebt.',
       photo: null,
+      videoUrl: null,
+      videoThumbnail: null,
     },
     {
       _id: 'boat4',
@@ -465,6 +484,8 @@ const fixtures: FixtureMap = {
       suitableFor: 'Einsteiger',
       description: 'Gutmütige, stabile Jolle für die ersten Schläge – auch für Familien geeignet.',
       photo: null,
+      videoUrl: null,
+      videoThumbnail: null,
     },
     {
       _id: 'boat5',
@@ -476,6 +497,8 @@ const fixtures: FixtureMap = {
       description:
         'Die weltweit verbreitete olympische Einhandjolle (heute ILCA) – schlicht und sportlich.',
       photo: null,
+      videoUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+      videoThumbnail: null,
     },
     {
       _id: 'boat6',
@@ -486,20 +509,33 @@ const fixtures: FixtureMap = {
       suitableFor: 'Kinder',
       description: 'Das klassische Einsteigerboot für Kinder bis etwa 15 Jahre.',
       photo: null,
+      videoUrl: null,
+      videoThumbnail: null,
     },
   ],
   [DOWNLOADS_QUERY]: (params) =>
     [
       {
-        _id: 'download-laser',
-        title: 'Aufbauanleitung Laser',
-        description: 'Geschrieben von Arnulf – zum Ausdrucken und Mitnehmen an den See.',
-        category: 'anleitung' as const,
-        url: 'https://example.org/aufbauanleitung-laser.pdf',
+        _id: 'download-bootsinfos',
+        title: 'Revierinfos & Bootsnutzung',
+        description: 'Wichtige Hinweise zur Nutzung der Vereinsboote am Baggersee.',
+        category: 'vereinsboote' as const,
+        url: 'https://example.org/revierinfos-bootsnutzung.pdf',
         size: 774927,
         extension: 'pdf',
       },
     ].filter((download) => (str(params, 'category') ?? download.category) === download.category),
+  [MEMBER_DOCUMENT_BY_SLUG_QUERY]: (params) =>
+    str(params, 'slug') === 'beispiel-mitgliedsantrag'
+      ? {
+          title: 'Beispiel-Mitgliedsantrag (Dummy)',
+          url: 'https://cdn.sanity.io/files/placeholder/production/dummy.pdf',
+          originalFilename: 'beispiel-mitgliedsantrag.pdf',
+          mimeType: 'application/pdf',
+          extension: 'pdf',
+          size: 512,
+        }
+      : null,
   [PAGE_QUERY]: (params) => pages[str(params, 'key') ?? ''] ?? null,
   [SITEMAP_QUERY]: () => ({
     news: news.map((item) => ({ slug: item.slug, _updatedAt: item.publishedAt })),

@@ -14,3 +14,6 @@ export const sanityClient = createClient({
   useCdn: true,
   perspective: 'published',
 })
+
+/** Direktabfrage ohne Edge-CDN, damit aktualisierte Mitgliedsdokumente sofort gelten. */
+export const sanityFreshClient = sanityClient.withConfig({ useCdn: false })
