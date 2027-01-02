@@ -21,9 +21,10 @@ describe('buildSitemap', () => {
 })
 
 describe('buildRobots', () => {
-  it('points to the sitemap and hides the styleguide', () => {
+  it('points to the sitemap and hides the styleguide and member documents', () => {
     const robots = buildRobots(siteUrl)
     expect(robots).toContain('Sitemap: https://www.sgkfurt.de/sitemap.xml')
     expect(robots).toContain('Disallow: /styleguide')
+    expect(robots).toContain('Disallow: /dokumente/')
   })
 })

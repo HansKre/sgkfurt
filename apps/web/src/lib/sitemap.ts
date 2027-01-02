@@ -41,6 +41,7 @@ export function buildRobots(siteUrl: string): string {
     'User-agent: *',
     'Allow: /',
     'Disallow: /styleguide',
+    'Disallow: /dokumente/',
     '',
     `Sitemap: ${new URL('/sitemap.xml', siteUrl).toString()}`,
     '',
