@@ -1,6 +1,12 @@
-import { Sailboat, Users } from 'lucide-react'
+import { ExternalLink, Play, Sailboat, Users } from 'lucide-react'
+import { SanityImage } from '~/components/media/SanityImage'
 import { cn } from '~/lib/cn'
+import { isYouTubeUrl } from '~/lib/youtube'
+import { hasAsset } from '~/sanity/imageTypes'
 import type { BOATS_QUERY_RESULT } from '~/sanity/sanity.types'
+
+/** Kompaktes 16:9-Vorschaubild bei 1×/2×/3× Pixeldichte (7rem = 112px). */
+const VIDEO_THUMB_WIDTHS = [120, 240, 360] as const
 
 type Props = {
   boats: BOATS_QUERY_RESULT
@@ -33,7 +39,7 @@ function BoatItem({ boat, onWhite }: ItemProps) {
       )}
     >
       <Sailboat aria-hidden className="mt-1 size-6 shrink-0 text-wassertiefe" />
-      <div className="min-w-0">
+      <div className="min-w-0 flex-1">
         <h3 className="font-display text-2xl font-semibold text-seegrund">
           {boat.name}
           {boat.count > 1 ? (
@@ -46,8 +52,60 @@ function BoatItem({ boat, onWhite }: ItemProps) {
         {boat.nickname ? <p className="text-sm text-tinte-leise">„{boat.nickname}“</p> : null}
         <BoatFacts crew={boat.crew} suitableFor={boat.suitableFor} onWhite={onWhite} />
         {boat.description ? <p className="mt-2 text-pretty">{boat.description}</p> : null}
+        <BoatVideoLink
+          boatName={boat.name}
+          videoUrl={boat.videoUrl}
+          thumbnail={boat.videoThumbnail}
+        />
       </div>
     </li>
+  )
+}
+
+type VideoLinkProps = {
+  boatName: string
+  videoUrl: string | null
+  thumbnail: BOATS_QUERY_RESULT[number]['videoThumbnail']
+}
+
+function BoatVideoLink({ boatName, videoUrl, thumbnail }: VideoLinkProps) {
+  if (!videoUrl || !isYouTubeUrl(videoUrl) || !hasAsset(thumbnail)) return null
+  return (
+    <a
+      href={videoUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      data-testid="boat-video-link"
+      aria-label={`Erklärvideo zu ${boatName} auf YouTube ansehen (öffnet in neuem Tab)`}
+      className="group -mx-1.5 mt-4 flex min-h-11 items-center gap-3 rounded-control p-1.5 transition-colors hover:bg-kiesgrau/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-seegrund"
+    >
+      <span className="relative aspect-video w-28 shrink-0 overflow-hidden rounded-control bg-seegrund">
+        <SanityImage
+          image={thumbnail}
+          aspectRatio={16 / 9}
+          sizes="7rem"
+          widths={VIDEO_THUMB_WIDTHS}
+          alt=""
+          className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-105"
+        />
+        <span
+          aria-hidden
+          className="absolute inset-0 flex items-center justify-center bg-seegrund/30 transition-colors group-hover:bg-seegrund/45"
+        >
+          <span className="flex size-8 items-center justify-center rounded-full bg-white/95 text-seegrund shadow-sm">
+            <Play className="size-4 translate-x-0.5 fill-current" />
+          </span>
+        </span>
+      </span>
+      <span className="min-w-0">
+        <span className="block text-sm font-bold text-signal-dunkel group-hover:underline">
+          Erklärvideo
+        </span>
+        <span className="mt-0.5 inline-flex items-center gap-1 text-xs text-tinte-leise">
+          YouTube <ExternalLink aria-hidden className="size-3.5 shrink-0" />
+        </span>
+      </span>
+    </a>
   )
 }
 

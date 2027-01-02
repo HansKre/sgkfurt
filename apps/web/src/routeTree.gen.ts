@@ -21,6 +21,7 @@ import { Route as SpendenRouteImport } from './routes/spenden'
 import { Route as StyleguideRouteImport } from './routes/styleguide'
 import { Route as TermineRouteImport } from './routes/termine'
 import { Route as TermineDoticsRouteImport } from './routes/termine[.]ics'
+import { Route as VereinsbooteRouteImport } from './routes/vereinsboote'
 import { Route as GalerieIndexRouteImport } from './routes/galerie/index'
 import { Route as GalerieSlugRouteImport } from './routes/galerie/$slug'
 import { Route as NeuigkeitenIndexRouteImport } from './routes/neuigkeiten/index'
@@ -89,6 +90,11 @@ const TermineDoticsRoute = TermineDoticsRouteImport.update({
   path: '/termine.ics',
   getParentRoute: () => rootRouteImport,
 } as any)
+const VereinsbooteRoute = VereinsbooteRouteImport.update({
+  id: '/vereinsboote',
+  path: '/vereinsboote',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const GalerieIndexRoute = GalerieIndexRouteImport.update({
   id: '/galerie/',
   path: '/galerie/',
@@ -138,6 +144,7 @@ export interface FileRoutesByFullPath {
   '/styleguide': typeof StyleguideRoute
   '/termine': typeof TermineRoute
   '/termine.ics': typeof TermineDoticsRoute
+  '/vereinsboote': typeof VereinsbooteRoute
   '/galerie/$slug': typeof GalerieSlugRoute
   '/neuigkeiten/$slug': typeof NeuigkeitenSlugRoute
   '/regatten/$slug': typeof RegattenSlugRoute
@@ -159,6 +166,7 @@ export interface FileRoutesByTo {
   '/styleguide': typeof StyleguideRoute
   '/termine': typeof TermineRoute
   '/termine.ics': typeof TermineDoticsRoute
+  '/vereinsboote': typeof VereinsbooteRoute
   '/galerie/$slug': typeof GalerieSlugRoute
   '/neuigkeiten/$slug': typeof NeuigkeitenSlugRoute
   '/regatten/$slug': typeof RegattenSlugRoute
@@ -181,6 +189,7 @@ export interface FileRoutesById {
   '/styleguide': typeof StyleguideRoute
   '/termine': typeof TermineRoute
   '/termine.ics': typeof TermineDoticsRoute
+  '/vereinsboote': typeof VereinsbooteRoute
   '/galerie/$slug': typeof GalerieSlugRoute
   '/neuigkeiten/$slug': typeof NeuigkeitenSlugRoute
   '/regatten/$slug': typeof RegattenSlugRoute
@@ -204,6 +213,7 @@ export interface FileRouteTypes {
     | '/styleguide'
     | '/termine'
     | '/termine.ics'
+    | '/vereinsboote'
     | '/galerie/$slug'
     | '/neuigkeiten/$slug'
     | '/regatten/$slug'
@@ -225,6 +235,7 @@ export interface FileRouteTypes {
     | '/styleguide'
     | '/termine'
     | '/termine.ics'
+    | '/vereinsboote'
     | '/galerie/$slug'
     | '/neuigkeiten/$slug'
     | '/regatten/$slug'
@@ -246,6 +257,7 @@ export interface FileRouteTypes {
     | '/styleguide'
     | '/termine'
     | '/termine.ics'
+    | '/vereinsboote'
     | '/galerie/$slug'
     | '/neuigkeiten/$slug'
     | '/regatten/$slug'
@@ -268,6 +280,7 @@ export interface RootRouteChildren {
   StyleguideRoute: typeof StyleguideRoute
   TermineRoute: typeof TermineRoute
   TermineDoticsRoute: typeof TermineDoticsRoute
+  VereinsbooteRoute: typeof VereinsbooteRoute
   GalerieSlugRoute: typeof GalerieSlugRoute
   NeuigkeitenSlugRoute: typeof NeuigkeitenSlugRoute
   RegattenSlugRoute: typeof RegattenSlugRoute
@@ -363,6 +376,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermineDoticsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/vereinsboote': {
+      id: '/vereinsboote'
+      path: '/vereinsboote'
+      fullPath: '/vereinsboote'
+      preLoaderRoute: typeof VereinsbooteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/galerie/': {
       id: '/galerie/'
       path: '/galerie'
@@ -428,6 +448,7 @@ const rootRouteChildren: RootRouteChildren = {
   StyleguideRoute: StyleguideRoute,
   TermineRoute: TermineRoute,
   TermineDoticsRoute: TermineDoticsRoute,
+  VereinsbooteRoute: VereinsbooteRoute,
   GalerieSlugRoute: GalerieSlugRoute,
   NeuigkeitenSlugRoute: NeuigkeitenSlugRoute,
   RegattenSlugRoute: RegattenSlugRoute,
