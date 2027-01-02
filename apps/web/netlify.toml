@@ -31,13 +31,13 @@
 
 [[redirects]]
   from = "/beitraege.html"
-  to = "/verein#mitglied-werden"
+  to = "/verein#anfrage"
   status = 301
   force = true
 
 [[redirects]]
   from = "/kontakt.html"
-  to = "/verein#mitglied-werden"
+  to = "/verein#anfrage"
   status = 301
   force = true
 

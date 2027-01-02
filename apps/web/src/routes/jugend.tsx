@@ -36,7 +36,7 @@ function YouthPage() {
     <div data-testid="youth-page">
       <PageHeader title={page?.title} intro={page?.intro}>
         <div className="mb-6">
-          <LinkButton to="/verein" search={{ anliegen: 'schnuppersegeln' }} hash="mitglied-werden">
+          <LinkButton to="/verein" search={{ anliegen: 'schnuppersegeln' }} hash="anfrage">
             Schnuppersegeln anfragen
           </LinkButton>
         </div>

@@ -15,7 +15,7 @@ type Props = {
 
 export function MembershipSection({ tone, initialType, fees, feesNote }: Props) {
   return (
-    <Section title="Mitglied werden" titleId="mitglied-werden" tone={tone}>
+    <Section title="Anfrage & Mitgliedsantrag" titleId="anfrage" tone={tone}>
       <p className="mb-8 max-w-prose text-lg text-tinte-leise">
         Ob Mitgliedschaft, Schnuppersegeln oder eine Frage: Schreib uns, wir melden uns.
       </p>
@@ -23,10 +23,7 @@ export function MembershipSection({ tone, initialType, fees, feesNote }: Props) 
         data-testid="membership-section"
         className="grid grid-cols-1 gap-12 lg:grid-cols-[1fr_24rem]"
       >
-        <div aria-labelledby="anfrage">
-          <h3 id="anfrage" className="mb-6 text-2xl sm:text-3xl">
-            Anfrage & Mitgliedsantrag
-          </h3>
+        <div>
           <ContactForm key={initialType ?? 'default'} initialType={initialType} />
         </div>
         {fees.length > 0 ? (

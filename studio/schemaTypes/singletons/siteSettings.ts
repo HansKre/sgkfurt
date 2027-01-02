@@ -69,7 +69,7 @@ export const siteSettings = defineType({
     defineField({
       name: 'fees',
       title: 'Beiträge',
-      description: 'Erscheint im Bereich „Verein → Mitglied werden“.',
+      description: 'Erscheint im Bereich „Verein → Anfrage & Mitgliedsantrag“.',
       type: 'array',
       of: [defineArrayMember({ type: 'feeRow' })],
       group: 'membership',
@@ -77,7 +77,8 @@ export const siteSettings = defineType({
     defineField({
       name: 'feesNote',
       title: 'Hinweis zu Beiträgen',
-      description: 'Optionaler Hinweis unter der Beitragstabelle in „Verein → Mitglied werden“.',
+      description:
+        'Optionaler Hinweis unter der Beitragstabelle in „Verein → Anfrage & Mitgliedsantrag“.',
       type: 'text',
       rows: 2,
       group: 'membership',
