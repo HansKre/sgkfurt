@@ -26,7 +26,7 @@ const sampleThumbnail: BOATS_QUERY_RESULT[number]['videoThumbnail'] = {
 }
 
 describe('BoatList', () => {
-  it('renders the boat photo when a photo asset is present', () => {
+  it('renders the uncropped boat photo when a photo asset is present', () => {
     render(
       <BoatList
         boats={[
@@ -46,12 +46,17 @@ describe('BoatList', () => {
       />,
     )
     expect(screen.getByTestId('boat-photo')).toBeInTheDocument()
-    expect(screen.getByAltText('Laser auf dem Baggersee')).toBeInTheDocument()
+    const img = screen.getByAltText('Laser auf dem Baggersee')
+    expect(img).toHaveClass('object-contain')
+    expect(img.getAttribute('src')).not.toContain('fit=crop')
+    expect(screen.queryByTestId('boat-photo-placeholder')).not.toBeInTheDocument()
   })
 
-  it('omits the boat photo container when no photo is present', () => {
+  it('renders the placeholder when no boat photo is present', () => {
     render(<BoatList boats={[baseBoat]} onWhite={false} />)
     expect(screen.queryByTestId('boat-photo')).not.toBeInTheDocument()
+    expect(screen.getByTestId('boat-photo-placeholder')).toBeInTheDocument()
+    expect(screen.getByText('Foto folgt')).toBeInTheDocument()
   })
 
   it('renders a YouTube video thumbnail link when URL and thumbnail are present', () => {

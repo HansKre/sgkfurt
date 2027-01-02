@@ -38,15 +38,7 @@ function BoatItem({ boat, onWhite }: ItemProps) {
         onWhite ? 'bg-kiesgrau/50' : 'bg-white',
       )}
     >
-      {hasAsset(boat.photo) ? (
-        <div data-testid="boat-photo" className="overflow-hidden bg-kiesgrau">
-          <SanityImage
-            image={boat.photo}
-            aspectRatio={3 / 2}
-            sizes="(min-width: 1024px) 22rem, (min-width: 640px) 50vw, 100vw"
-          />
-        </div>
-      ) : null}
+      <BoatPhoto photo={boat.photo} />
       <div className="flex flex-1 items-start gap-3 p-5">
         <Sailboat aria-hidden className="mt-1 size-6 shrink-0 text-wassertiefe" />
         <div className="flex min-w-0 flex-1 flex-col">
@@ -70,6 +62,37 @@ function BoatItem({ boat, onWhite }: ItemProps) {
         </div>
       </div>
     </li>
+  )
+}
+
+type PhotoProps = {
+  photo: BOATS_QUERY_RESULT[number]['photo']
+}
+
+function BoatPhoto({ photo }: PhotoProps) {
+  if (!hasAsset(photo)) {
+    return (
+      <div
+        data-testid="boat-photo-placeholder"
+        aria-hidden
+        className="flex aspect-4/3 flex-col items-center justify-center gap-2 bg-linear-to-br from-kiesgrau to-wassertiefe/15 text-tinte-leise"
+      >
+        <Sailboat className="size-12 text-wassertiefe/45" />
+        <span className="text-sm font-medium">Foto folgt</span>
+      </div>
+    )
+  }
+  return (
+    <div
+      data-testid="boat-photo"
+      className="flex aspect-4/3 items-center justify-center overflow-hidden bg-seegrund/5"
+    >
+      <SanityImage
+        image={photo}
+        fit="contain"
+        sizes="(min-width: 1024px) 22rem, (min-width: 640px) 50vw, 100vw"
+      />
+    </div>
   )
 }
 
