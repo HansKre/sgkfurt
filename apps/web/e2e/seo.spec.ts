@@ -9,8 +9,8 @@ const ROUTES = [
   '/regatten/absegeln-2025',
   '/galerie',
   '/verein',
+  '/vereinsboote',
   '/jugend',
-  '/mitmachen',
 ]
 
 const meta = (html: string, attribute: 'name' | 'property', key: string) =>
@@ -53,9 +53,18 @@ test('sitemap, robots and calendar feed are served', async ({ request }) => {
   expect(await sitemap.text()).toContain('https://www.sgkfurt.de/regatten/absegeln-2025')
 
   const robots = await request.get('/robots.txt')
-  expect(await robots.text()).toContain('Sitemap: https://www.sgkfurt.de/sitemap.xml')
+  const robotsText = await robots.text()
+  expect(robotsText).toContain('Sitemap: https://www.sgkfurt.de/sitemap.xml')
+  expect(robotsText).toContain('Disallow: /dokumente/')
 
   const ics = await request.get('/termine.ics')
   expect(ics.headers()['content-type']).toContain('text/calendar')
   expect(await ics.text()).toContain('BEGIN:VEVENT')
+})
+
+test('unknown member document returns 404 with noindex and no-store', async ({ request }) => {
+  const response = await request.get('/dokumente/gibt-es-nicht')
+  expect(response.status()).toBe(404)
+  expect(response.headers()['x-robots-tag']).toContain('noindex')
+  expect(response.headers()['cache-control']).toContain('no-store')
 })

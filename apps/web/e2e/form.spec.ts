@@ -1,20 +1,21 @@
 import { expect, test } from '@playwright/test'
 
 test('shows validation errors for an empty submission', async ({ page }) => {
-  await page.goto('/mitmachen')
+  await page.goto('/verein#mitglied-werden')
+  await expect(page.getByLabel('Mobiltelefon')).toBeVisible()
   await page.getByRole('button', { name: 'Absenden' }).click()
   await expect(page.getByText('Bitte gib deinen Namen an.')).toBeVisible()
   await expect(page.getByText('Bitte stimme der Datenverarbeitung zu.')).toBeVisible()
 })
 
 test('preselects the request type from the url', async ({ page }) => {
-  await page.goto('/mitmachen?anliegen=schnuppersegeln')
+  await page.goto('/verein?anliegen=schnuppersegeln#mitglied-werden')
   await expect(page.getByLabel('Anliegen')).toHaveValue('schnuppersegeln')
   await expect(page.getByTestId('membership-fields')).toBeHidden()
 })
 
 test('sends a question successfully', async ({ page }) => {
-  await page.goto('/mitmachen')
+  await page.goto('/verein#mitglied-werden')
   await page.getByLabel('Anliegen').selectOption('frage')
   await page.getByLabel('Name').fill('Erika Muster')
   await page.getByLabel('E-Mail').fill('erika@example.org')
@@ -27,7 +28,7 @@ test('sends a question successfully', async ({ page }) => {
 })
 
 test('sends a membership request with birth date and address', async ({ page }) => {
-  await page.goto('/mitmachen')
+  await page.goto('/verein#mitglied-werden')
   await page.getByLabel('Name').fill('Erika Muster')
   await page.getByLabel('E-Mail').fill('erika@example.org')
   await page.getByLabel('Art der Mitgliedschaft').selectOption('ordentlich')

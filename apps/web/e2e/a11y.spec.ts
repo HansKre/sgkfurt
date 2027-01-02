@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
-const ROUTES = ['/', '/termine', '/regatten/absegeln-2025', '/verein', '/mitmachen', '/spenden']
+const ROUTES = ['/', '/termine', '/regatten/absegeln-2025', '/verein', '/vereinsboote', '/spenden']
 
 for (const route of ROUTES) {
   test(`no serious accessibility violations on ${route}`, async ({ page }) => {
